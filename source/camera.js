@@ -1,16 +1,14 @@
 const world=$('#world'), ctx=world.getContext('2d',{alpha:false}), reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let W=0,H=0,D=1,unit,raf=0,room=0,fromMap=0,mapTime=0,cam,fly=null,scene,zoomCache=0,stamp=0,current=0;
+let W=0,H=0,D=1,unit,raf=0,room=0,cam,scene,zoomCache=0,current=0;
 const screen=$('#inside'),cap=$('#caption'),cover=$('#cover'),labels=$('#labels'),step=$('#step'),legend=$('#mapLegend');
-let mapOn=false,oldScroll=0,manualScroll=0;
+let mapOn=false;
 const num=i=>String(i).padStart(2,'0');
 const ease=(t,a,b)=>ramp(t,a,b);
+const streetScale=()=>min(W/278,H/(H<520?796:700));
 const routePos=()=>clamp(scrollY/unit,0,18);
-const partial=(i,p)=>{const t=ease(p,.13,.64);return sectionPoint(i,t)};
-const districtLinks=[
- 'The road to the harbor','A day becomes a mark.','Can you see a motive in a gesture?','What else could the person be doing?','Which side must change?','What can a pin prove?','Which way does the fit run?','What would prove you wrong?','Does a blank mean a missed day?','Whose words did you hear?','How many witnesses are there?','When does an answer become advice?','Who must move the chairs?','Whose clock decides?','Does a trace promise a way back?','Did the picture finish the job?','Who gave away the answer?','Who chose this route?','What did the map leave out?'];
 function resize(){
  W=world.clientWidth;H=world.clientHeight;D=min(devicePixelRatio||1,2,2900/W);world.width=W*D;world.height=H*D;
- const old=unit,progress=old?scrollY/old:0;unit=max(760,H*1.86);
+ const old=unit,progress=old?scrollY/old:0;unit=max(890,H*1.86);
  $('#distance').style.height=18*unit+innerHeight+'px';
  if(old&&abs(old-unit)>1)window.scrollTo(0,progress*unit);
  const tile=plate(230,230,1,()=>{
@@ -19,7 +17,7 @@ function resize(){
   c.putImageData(t,0,0)
  });
  $('#grain').style.backgroundImage='url('+tile.toDataURL()+')';
- zoomCache=0;fly=null;tick();if(room)requestAnimationFrame(fitRoom)
+ zoomCache=0;tick();if(room)requestAnimationFrame(fitRoom)
 }
 function locate(i){
  if(i===0)return [975,485];
@@ -30,130 +28,100 @@ function measure(i,Z,aperture,t,part){
  return {i,u:x,v:y,z:Z,open:aperture,hero:0,t,part}
 }
 function overview(){return {u:PW*.5,v:PH*.5+(W<=H?H*.165/(W/PW):0),z:min(W/PW,H*(W<=H?.51:.81)/PH),open:0,hero:0,i:0,t:0,part:0}}
-function project(pos){
- const n=max(1,Math.ceil(pos)),f=pos-n+1,first=n===1;
- let intro=first?1-ease(f,.015,.32):0;
- const start=first?0:1-ease(f,.088,.29),finish=ease(f,.56,.855);
- const i=(f<.4&&!first)?n-1:n;
- const [x,y]=partial(n,f);
- const walkScale=min(W/390,H/349,3.6);
- const heroScale=max(W/1820,min(H*.00064,W/722));
- const heroY=PH-H*.486/heroScale+H*.028/heroScale;
- const bright=first?ease(f,.03,.38):1;
- let sx=mix(979,x,bright),sy=mix(heroY,y-(H*.07)/walkScale,bright);
- if(first)sy=mix(PH-H*.512/heroScale,y-(H*.07)/walkScale,bright);
- let z=mix(heroScale,walkScale,bright),r=start+finish;
- const [u,v]=locate(i);
- let angle=first?1-ease(f,.03,.37):0;
- const endZoom=min(W/29,H/39);
- z=z*Math.pow(max(1.01,endZoom/z),r);
- return {i,u:mix(sx,u,1-(1-r)**3),v:mix(sy,v,1-(1-r)**3),z,open:r,hero:intro,t:ease(f,.13,.64),part:n,first:angle}
+
+let view=0,viewKey=-1,readyForWork=false;
+const home=$('#home'),startButton=$('#begin');
+function stepTo(direction){
+ const n=round(routePos()*2);
+ go(n===36&&direction===1?0:(n+direction)*.5)
 }
-function cameraMix(a,b,t){
- const k={...a};for(let key of ['u','v','hero','first','open'])k[key]=mix(a[key]||0,b[key]||0,t);
- k.z=a.z*Math.pow(b.z/a.z,t);
- // Pull clear of the door before moving across the plan.
- const travel=ramp(t,0,.4);
- k.open=a.open*(1-travel);
- k.u=mix(a.u,b.u,t*t);k.v=mix(a.v,b.v,t*t);
- return k
-}
-function render(ts=performance.now()){
- raf=0;
- let pos=routePos(),base=project(pos);
- if(reduced.matches)base=project(round(pos));
- let mixMap=mapOn?1:0;
- if(fly){
-  let progress=clamp((ts-fly.at)/fly.ms);
-  mixMap=fly.reverse?1-smooth(progress):smooth(progress);
-  if(progress>=1)fly=null;else tick()
+function preload(i){
+ if(one||navigator.connection?.saveData)return;
+ const key=i<=9?'view4-1':i<=14?'view0-9':'view2-1';
+ loadPart(key).catch(()=>{});
+ if(i>=4&&i<=9){
+  const n=S.case;
+  for(let k of [n<10?'view9-'+n:'view12-'+(n+15),n<10?'view10-'+n+'L':'view12-'+(n+15)+'L','view13-'+(n+1)])loadPart(k).catch(()=>{})
  }
- let K=mixMap?cameraMix(base,overview(),mixMap):base;
- cam=K;
- let {i,u,v,z,open,hero,t,part}=K;
- const [dx,dy]=locate(i);
- const ax=W*.5+(dx-u)*z,ay=H*.5+(dy-v)*z;
- const reveal=ramp(open,.38,.96);
- const rx=mix(29*z,W,reveal),ry=mix(39*z,H,reveal);
+}
+function render(){
+ raf=0;
+ let pos=routePos();
+ if(reduced.matches)pos=round(pos*2)/2;
+ let nearest=round(pos*2)/2;
+ const part=max(1,Math.ceil(pos)),f=pos-part+1;
+ const entry=part===1?0:1-ramp(f,.115,.34),exit=ramp(f,.652,.89);
+ const open=entry+exit;
+ const i=open>.56&&entry?part-1:part;
+ const hero=part===1?1-ramp(f,.06,.33):0;
+ const walking=1-ramp(open,.02,.58);
+ const heroOn=hero>.46,inside=open>.56;
+ view=nearest;current=i;
+ readyForWork=open>.81&&!mapOn&&bookPanel.hidden;
  c=ctx;c.setTransform(D,0,0,D,0,0);c.lineCap=c.lineJoin='round';
  box(0,0,W,H,paper);
- if(open<.999){
-  c.save();c.translate(W/2-u*z,H/2-v*z);c.scale(z,z);
+ if(mapOn){
+  const K=overview();cam=K;
+  if(!chart)makeChart();
+  at(W/2-K.u*K.z,H/2-K.v*K.z,K.z);
   c.drawImage(chart,0,0,PW,PH);
-  if(K.first>0&&PH< v+H/(2*z)){
-    c.save();c.translate(0,PH*2);c.scale(1,-1);c.drawImage(chart,0,0,PW,PH);end()
-  }
-  for(let j=1;j<=18;j++){
-    let k=K.first>.6?1:j<part?1:j>part?0:t;
-    if(mixMap)k=j<=round(pos)?1:0;
-    streetLine(j,1,paper,max(7,3/z));
-    if(k<1){c.setLineDash([5/z,5/z]);streetLine(j,1,teal,max(2,1.45/z));c.setLineDash([])}
-    if(k>0)streetLine(j,k,red,max(3.5,min(8,2.8/z)));
-    if(j===4&&state.detour===0){
-     const [a,b]=sectionPoint(4,.56);
-     line(a-5,b+4,a+5,b-4,rust,max(2,1.2/z));line(a+5,b+4,a-5,b-4,rust,max(2,1.2/z))
-    }
-    if(j===4&&state.detour===2){for(let d=0;d<3;d++){let [a,b]=sectionPoint(4,.55+.03*d);line(a,b-5,a+2,b+5,ink,1)}}
-  }
-  // At street level the façades replace the low-resolution plan at identical coordinates.
-  if(z>2.12){
-   for(let j=1;j<=18;j++){
-    let [X,Y]=cityPath[j];if(abs(X-u)>W/z*.5+145||Y<v-H/z*.5||Y>v+H/z*.5+265)continue;
-    if(!facades[j])facades[j]=plate(310,245,4,()=>{seed=j*123;c.translate(155,240);landmark(0,0,j)});
-    c.drawImage(facades[j],X-155,Y-240,310,245)
-   }
-  }
-  // The walk to each door is part of the same line.
-  if(mixMap<.99&&K.first<.75){
-   let [px,py]=sectionPoint(part,t);
-   let enter=ramp(pos-part+1,.6,.734),exit=1-ramp(pos-part+1,.17,.28);
-   if(part===1)exit=0;
-   py-=14*(enter+exit);c.save();c.globalAlpha=(1-mixMap)*(1-ramp(open,.3,.58))*(1-ramp(K.first,.28,.75));c.translate(px,py);
-   let dir=cityPath[part][0]<cityPath[part-1][0]?-1:1;c.scale(dir,1);
-   walker(0,0,t*46+exit*5-enter*4,.52,red);end();
-  }
-  end();
-  feather(K.first||0,mixMap);
+  for(let l=1;l<=18;l++)streetLine(l,1,l<=nearest+.5?red:teal,max(3,2/K.z));
+  end();showLabels(K,1)
+ }else if(open<1){
+  const pace=ramp(f,.135,.50),stepX=(part-1+pace)*spacing;
+  const heroZ=min(W/456,H/830),streetZ=streetScale();
+  const z=mix(streetZ,heroZ,hero);
+  const X=part===1?spacing:stepX;
+  const baseY=H*mix(.661,.796,hero);
+  const swing=mix(-79,2,ramp(f,.562,.78));
+  const jx=mix((part-1)*spacing,part*spacing+swing,pace);
+  const jo=part===1?X+swing-52*hero:jx;
+  const scale=z*Math.pow(2.3,open);
+  const y=mix(baseY,H*.58,open);
+  paintStreet(X,scale,y,jo,(jo-250)*.099,hero,i,open);
+  cam={u:X,z:scale,baseY:y,hero,open};
  }
- if(open>.22&&i>0){
-  c.save();c.translate(ax,ay);c.scale(rx/W,ry/H);
-  let f=ramp(open,.22,.44);c.globalAlpha=f;
-  c.drawImage(interior(i),-W/2,-H/2,W,H);end()
+ if(!mapOn&&open>.055){
+  const i=entry?part-1:part;
+  const a=ramp(open,.06,.97),w=mix(57*streetScale(),W,a),h=mix(97*streetScale(),H,a);
+  const cx=W*.5,cy=H*mix(.602,.5,a);
+  c.save();c.globalAlpha=ramp(open,.06,.39);c.drawImage(interior(i),cx-w/2,cy-h/2,w,h);end();
+  if(i&&room!==i){room=i;ghost=null;present(i)}
+  screen.style.transform='translate3d(0,'+(cy-H/2)+'px,0) scale('+w/W+','+h/H+')';
+  screen.style.opacity=ramp(open,.33,.82)
  }
- if(i&&open>.22&&room!==i){room=i;ghost=null;present(i)}
- const canUse=open>.84&&bookPanel.hidden&&!mapOn&&!fly;
- screen.style.transform='translate3d('+(ax-W/2)+'px,'+(ay-H/2)+'px,0) scale('+(rx/W)+','+(ry/H)+')';
- screen.style.opacity=ramp(open,.36,.72);screen.inert=!canUse;
- screen.style.visibility=open>.3?'visible':'hidden';
- cover.style.opacity=hero;cover.hidden=hero<.01;
- $('#begin').hidden=hero<.38;$('#home').style.visibility=hero>.5?'hidden':'visible';
- let caption=(1-ramp(open,.04,.49))*(1-ramp(hero,0,.6))*(1-mixMap);
- if(cap.dataset.i!=part||cap.dataset.case!=S.case||cap.dataset.pin!=S.j){
-  cap.dataset.case=S.case;cap.dataset.pin=S.j;
-  cap.dataset.i=part;cap.querySelector('small').textContent=num(part)+'  /  '+STOPS[part-1].site;const chosen=screens[S.case],item=chosen.parts[S.j][1];
-  cap.querySelector('p').textContent=({5:'What does '+screens[S.case].product+' show?',6:'Can the same mark teach a habit?',7:'What would prove you wrong?',9:'What did the person see in '+chosen.product+'?',10:'When does a chorus sound like proof?',11:'Did the assistant learn anything new?',14:'Can yesterday’s walk get you across today?',15:'What has to move first?',18:'Who changes when the mark is wrong?'})[part]||districtLinks[part]
+ screen.inert=!readyForWork;
+ screen.style.visibility=open>.23&&!mapOn?'visible':'hidden';
+ const alpha=walking*(1-hero);
+ cap.hidden=pulse.hidden=mapOn||alpha<.03;
+ if(alpha>.01&&!mapOn){narrate(part);cap.style.opacity=pulse.style.opacity=alpha}
+ cover.style.opacity=hero;cover.hidden=mapOn||hero<.01;
+ startButton.hidden=mapOn||!heroOn;
+ home.style.visibility=heroOn&&!mapOn?'hidden':'visible';
+ step.hidden=mapOn||heroOn;
+ const key=[part,i,inside,heroOn,mapOn,S.case].join(':');
+ if(key!==viewKey){
+  viewKey=key;
+  const name=STOPS[i-1].site;
+  $('#building').textContent=inside?num(i)+' / 18   ·   '+name:'Enter '+name;
+  $('#building').setAttribute('aria-label',inside?'Back to the street at '+name:'Enter '+name);
+  $('#prev').setAttribute('aria-label',inside?'Return to street':'Previous stop');
+  $('#next').setAttribute('aria-label',inside?(i===18?'Back to the beginning':'Walk to next stop'):'Enter building');
+  $('#next').textContent=inside&&i===18?'↺':'→';
+  $('#overview span').textContent=mapOn?'Close':'Map';
+  $('#overview').setAttribute('aria-expanded',String(mapOn));
+  labels.hidden=legend.hidden=!mapOn;
+  $('#showIndex').hidden=mapOn;
+  if(!mapOn&&(!heroOn||i>1))preload(i);
  }
- cap.style.opacity=caption;
- let n=canUse?i:part;current=n;
- $('#building').textContent=num(n)+'  ·  '+STOPS[n-1].site;
- step.hidden=mapOn||hero>.4||!!fly;$('#next').textContent=n===18?'↺':'→';
- $('#next').setAttribute('aria-label',n===18?'Return to the waterfront':'Next building');
- $('#prev').setAttribute('aria-label',n===1?'Return to the waterfront':'Previous building');
- $('#overview span').textContent=mapOn?'Close':'City';
- $('#overview').setAttribute('aria-expanded',String(mapOn));
- showLabels(K,mixMap);legend.hidden=!mapOn||!!fly;
- if(mapOn&&!fly)$('#home').style.visibility='visible';if(!bookPanel.hidden)screen.inert=true
+ portal.hidden=alpha<.86||mapOn;
+ if(!portal.hidden){
+  const w=cam.z*195;
+  Object.assign(portal.style,{left:(W/2-134*cam.z)+'px',top:(cam.baseY-272*cam.z)+'px',width:w+'px',height:(265*cam.z)+'px'});
+  portal.setAttribute('aria-label','Enter '+STOPS[part-1].site+' · '+screens[episode(part)[0]].product+' · '+signAt(part)[1]);
+ }
 }
-function feather(hero,m){
- if(m>.98)return;
- let h=hero>.01?mix(H*.29,H*.56,hero):H*.295;
- let g=c.createLinearGradient(0,0,0,h);
- g.addColorStop(0,paper);g.addColorStop(.44+hero*.18,paper+'fb');g.addColorStop(1,'#fff1d900');
- c.save();c.globalAlpha=1-m;box(0,0,W,h,g);
- if(!hero){let b=c.createLinearGradient(0,H-85,0,H);b.addColorStop(0,'#fff1d900');b.addColorStop(.9,paper);box(0,H-85,W,85,b)}
- end()
-}
-const facades={},buttons=[];
+const buttons=[];
 function showLabels(K,m){
  buttons.forEach((b,j)=>{
   let [x,y]=locate(j+1);x=W/2+(x-K.u)*K.z;y=H/2+(y-K.v)*K.z;
@@ -167,6 +135,7 @@ function showLabels(K,m){
  })
 }
 function interior(i){
+ if(!chart)makeChart();
  if(zoomCache===i)return scene;
  zoomCache=i;
  scene=plate(W,H,D,()=>{
@@ -207,41 +176,74 @@ function interior(i){
  return scene
 }
 function tick(){if(!raf)raf=requestAnimationFrame(render)}
-function lock(){document.documentElement.classList.toggle('locked',mapOn||!$('#paper').hidden)}
+
+function lock(){document.documentElement.classList.toggle('locked',mapOn||directory.open||!bookPanel.hidden)}
 function toggleMap(v){
- if(!$('#paper').hidden)return;
- if(v===mapOn)return;$("#stage").classList.toggle("planning",v);
- mapOn=v;lock();fly={at:performance.now(),ms:reduced.matches?1:650,reverse:!v};tick()
+ if(!bookPanel.hidden||mapOn===v)return;
+ mapOn=v;$('#stage').classList.toggle('planning',v);lock();tick()
 }
-function go(n){
- n=clamp(n,0,18);
- const wide=mapOn;
+function go(n,instant=false){
+ n=clamp(n,0,18);const wide=mapOn;
  if(wide)toggleMap(false);
- const jump=wide||reduced.matches||abs(routePos()-n)>1.42;
+ const jump=instant||wide||reduced.matches||abs(routePos()-n)>.8;
  window.scrollTo({top:n*unit,behavior:jump?'instant':'smooth'});tick()
 }
 function boot(){
  for(let i=1;i<=18;i++){
-  const b=document.createElement('button');b.textContent=num(i);b.dataset.name=STOPS[i-1].site;b.setAttribute('aria-label',num(i)+' '+STOPS[i-1].site);b.onclick=()=>go(i);buttons.push(b);labels.append(b);
-  let dest=document.createElement('button');dest.innerHTML='<b>'+num(i)+'</b> '+esc(STOPS[i-1].site);dest.onclick=()=>go(i);legend.append(dest)
+  const b=document.createElement('button');b.textContent=num(i);b.dataset.name=STOPS[i-1].site;b.setAttribute('aria-label',num(i)+' '+STOPS[i-1].site);b.onclick=()=>go(i-.5);buttons.push(b);labels.append(b);
+  let dest=document.createElement('button');dest.innerHTML='<b>'+num(i)+'</b> '+esc(STOPS[i-1].site);dest.onclick=()=>go(i-.5);legend.append(dest)
  }
- $('#overview').onclick=()=>toggleMap(!mapOn);$('#home').onclick=()=>go(0);
- $('#prev').onclick=()=>go(current-1);$('#next').onclick=()=>go(current===18?0:current+1);$('#begin').onclick=()=>go(1);
- addEventListener('scroll',tick,{passive:true});addEventListener('resize',resize);
+ $('#overview').onclick=()=>toggleMap(!mapOn);home.onclick=()=>go(0);
+ $('#prev').onclick=()=>stepTo(-1);$('#next').onclick=()=>stepTo(1);
+ $('#building').onclick=()=>go(current-(readyForWork?.5:0));portal.onclick=()=>go(current);
+ startButton.onclick=()=>go(.5);
+ // Settle only if the reader stops between views. Leave scroll and touch native.
+ let settle=0,touching=false,lastPosition=0,direction=1;
+ function onScroll(){
+  tick();clearTimeout(settle);
+  const now=routePos();
+  if(abs(now-lastPosition)>.0001)direction=now>lastPosition?1:-1;
+  lastPosition=now;
+  if(touching||mapOn||directory.open||!bookPanel.hidden||reduced.matches)return;
+  settle=setTimeout(()=>{
+   const pos=routePos(),near=round(pos*2)/2;
+   if(!touching&&!mapOn&&!directory.open&&bookPanel.hidden&&abs(pos-near)>.106)go((direction>0?Math.ceil(pos*2):floor(pos*2))/2)
+  },280)
+ }
+ addEventListener('touchstart',()=>{touching=true;clearTimeout(settle)},{passive:true});
+ for(let ev of ['touchend','touchcancel'])addEventListener(ev,()=>{touching=false;onScroll()},{passive:true});
+ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',resize);
  addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(!$('#paper').hidden)closeBook();else if(mapOn)toggleMap(false);return}
+  if(directory.open)return;
+  if(e.key==='Escape'){if(!bookPanel.hidden)closeBook();else if(mapOn)toggleMap(false);return}
   if(e.target.closest('textarea,input,select,[contenteditable]'))return;
-  if(!$('#paper').hidden){if(['ArrowLeft','ArrowRight'].includes(e.key))pageBy(e.key==='ArrowLeft'?-1:1);return}
+  if(!bookPanel.hidden){if(['ArrowLeft','ArrowRight'].includes(e.key))pageBy(e.key==='ArrowLeft'?-1:1);return}
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.key.toLowerCase()==='m')toggleMap(!mapOn);
-  if(!mapOn&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();go(e.key==='ArrowLeft'?current-1:(routePos()<.4?1:current+1))}
+  if(e.key.toLowerCase()==='i'&&!mapOn)openIndex();
+  if(!mapOn&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();stepTo(e.key==='ArrowLeft'?-1:1)}
  });
- world.parentNode.addEventListener('click',e=>{
+ $('#stage').addEventListener('click',e=>{
   if(e.target!==world&&e.target!==$('#stage'))return;
-  if(!cam||cam.open>.24||cam.hero>.1||fly||!bookPanel.hidden)return;
-  const px=cam.u+(e.clientX-W/2)/cam.z,py=cam.v+(e.clientY-H/2)/cam.z;
-  const i=cityPath.findIndex(([x,y],i)=>i>0&&abs(x-px)<100&&py>y-167&&py<y+7);
-  if(i>0)go(i)
+  if(!cam||!bookPanel.hidden)return;
+  if(mapOn){
+   const px=cam.u+(e.clientX-W/2)/cam.z,py=cam.v+(e.clientY-H/2)/cam.z;
+   const i=cityPath.findIndex(([x,y],i)=>i>0&&abs(x-px)<100&&py>y-167&&py<y+7);
+   if(i>0)go(i-.5);return
+  }
+  if(cam.open>.18)return;
+  const at=cam.u+(e.clientX-W/2)/cam.z;
+  const target=round(at/spacing);
+  if(abs(at-target*spacing)<90&&e.clientY>cam.baseY-275*cam.z&&e.clientY<cam.baseY){
+    if(target<1||target>18){
+      S.case=target<1?[2,6,12,14,3,5][(-target)%6]:[2,6,12,14,3,5][target%6];S.j=0;room=0;go(5,true)
+    }else go(target-.5)
+  }
  });
- makeChart();resize();render()
+ resize();render();
+ if(!one){
+  const warm=()=>{if(!chart&&!navigator.connection?.saveData)makeChart();preload(1)};
+  if('requestIdleCallback'in window)requestIdleCallback(warm,{timeout:1600});else setTimeout(warm,600)
+ }
 }
 if(one)addEventListener('DOMContentLoaded',boot);else boot()

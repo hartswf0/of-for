@@ -193,3 +193,82 @@ output{color:var(--red)}
 #detail{position:absolute;outline:2px solid var(--signal);outline-offset:1px;animation:trace 2.4s both}
 @keyframes trace{0%,21%{opacity:0}34%,68%{opacity:1}100%{opacity:.15}}
 @media(prefers-reduced-motion:reduce){#detail{animation:none;opacity:.45}}
+#caption{top:8.5%;width:90%;left:5%}
+#caption p{font-size:clamp(22px,min(3.34vw,5.25svh),61px);max-width:34ch;line-height:1.09}
+#cover{top:6.9%}
+#cover svg{width:min(51vw,74svh);margin-bottom:.35em}
+#cover p{font-size:min(1.9vw,2.9svh);font-style:italic;margin:.55em auto 0;max-width:38ch;color:var(--sea);text-wrap:balance}
+#compass{justify-content:flex-end;gap:23px}
+#home{margin-right:auto}
+#showIndex{font-size:18px}
+#threshold{position:absolute;min-height:0;background:transparent;border:0}
+#pulse{position:absolute;top:77%;width:min(88%,880px);margin:auto;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;pointer-events:none}
+#pulse div{text-align:right;padding:0 7%}
+#pulse div+div{text-align:left;border-left:1px solid var(--line)}
+#pulse span{display:block;text-wrap:balance;font-size:clamp(17px,min(2.2vw,3.25svh),35px);line-height:1.07;margin-top:.21em}
+#pulse div:first-child small{color:var(--sea)}
+#pulse small{font-size:clamp(11px,1.4svh,16px)}
+#begin{bottom:1.4%;font-size:25px;color:var(--ink);text-shadow:none;line-height:1}
+#begin span{font-size:21px}
+#step #building{width:auto;padding:0 3px;color:var(--ink);font-size:19px}
+#step{z-index:2}
+#step #building:hover,#begin:hover,#threshold:focus-visible{color:var(--red)}
+#directory{width:min(860px,96vw);padding:0;border:none;color:var(--ink);background:var(--paper);max-height:92svh;overscroll-behavior:contain;overflow:hidden}
+#directory::backdrop{background:#052f32d6}
+#directory[open]{display:flex;flex-direction:column}
+.listHead{display:flex;align-items:center;gap:1em;padding:.6em 5%;border-bottom:1.5px solid var(--ink)}
+.listHead button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.28em}
+#exitIndex{margin-left:auto;font-size:17px}
+#entries{overflow:auto;display:grid;grid-template-columns:1fr 1fr;overscroll-behavior:contain;padding:0 5% 2%;column-gap:4%}
+#entries button{display:grid;grid-template-columns:30px 1fr auto;text-align:left;border-bottom:1px solid var(--line);align-items:center;padding:.57em 0}
+#entries em{display:block;font-size:.74em;color:var(--sea)}
+#entries small{align-self:start;margin-top:.37em}
+.pending:after{content:"Loading illustration…";position:absolute;top:49%;left:0;right:0;text-align:center;font-style:italic;color:var(--sea);font-size:16px}
+@media(max-aspect-ratio:1/1){
+ #compass{gap:14px;left:8%;right:8%}
+ #cover{top:13%}#cover svg{width:82vw}
+ #cover h1{font-size:min(7.6vw,5svh)}
+ #cover p{width:88%;font-size:min(4.9vw,2.6svh)}
+ #caption{top:8.5%}#caption p{font-size:clamp(20px,min(6.5vw,3.65svh),36px)}
+ #caption small{font-size:11px}
+ #pulse{top:76.5%;width:95%}#pulse div{padding:0 6%}
+ #pulse span{font-size:min(4.85vw,2.57svh)}
+ #step #building{font-size:16px}
+ #begin{bottom:2%}
+}
+@media(max-width:680px){#entries{grid-template-columns:1fr}.listHead{gap:.69em;font-size:18px}}
+@media(max-height:610px){
+ #pulse{top:73.5%}#pulse span{font-size:15px}#pulse small{font-size:10px}
+ #caption{top:9%}#caption p{font-size:min(5.2svh,5.8vw);margin-top:0}
+ #cover p{font-size:max(14px,3svh)}
+ #step #building{font-size:15px}#step{bottom:1%}
+ #begin{font-size:18px;bottom:0}#begin span{font-size:16px}
+}
+#cover p{max-width:44ch}
+#begin{width:max-content}
+@media(max-aspect-ratio:1/1){
+ #cover{top:12%}
+ #cover svg{width:min(82vw,62svh)}
+ #cover p{width:min(84%,29ch)}
+}
+@media(max-height:610px){
+ #cover svg{width:min(56svh,62vw)}
+ #cover h1{font-size:min(5svh,7vw)}
+ #cover p{font-size:min(3.35svh,4.8vw);margin-top:.2em}
+ #compass{top:1px}
+ #caption{top:10%}
+}
+@media(min-aspect-ratio:2/3) and (max-aspect-ratio:1/1){
+ #cover{top:8%}#cover svg{width:52svh}
+ #cover p{width:94%;max-width:46ch}
+}
+@media(min-aspect-ratio:1/1){
+ #caption{top:7.45%}
+ #caption p{margin-top:.13em;font-size:min(3.2vw,4.94svh,61px)}
+}
+@media(max-height:510px){
+ #caption{top:6%}#caption small{font-size:10px}
+ #caption p{margin-top:0}
+ #pulse span{font-size:min(3.6svh,16px)}
+ #pulse div{padding:0 4%}
+}

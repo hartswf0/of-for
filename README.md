@@ -2,9 +2,13 @@
 
 OF/FOR is an interactive essay about how a symbol can describe a world and guide action in it. The street is both a record of your walk and a plan for where you might go next.
 
+[Walk with Jo](https://hartswf0.github.io/of-for/). A ferry leaves. Jo logs a feeling. The next day, that choice appears in a chart. Each storefront shows a screenshot from the collection. A line picks out one sign on the phone. Jo describes a possible mood and a reason to act. Jo is a fictional traveler. The screens come from the archived studies and may differ from current products.
+
 Download and extract the repository or clone it. Open **index.html** in a current browser. Everything on the street works offline. External credit links in archived editions need internet access.
 
-Scroll to walk. Stop inside a doorway to work with the drawing. Scroll back to retrace the route. Use City or M for the plan. Choose a numbered door to go there. The left and right arrows move one building at a time. Reduced motion switches to stops without moving the camera between them.
+Scroll to follow the red line. Tap a phone or its sign to enter the building. Tap the building name inside to return to the street. The arrows move between a street and its room. Reduced motion skips the intervening camera movement.
+
+Use **Index** or **I** to jump straight to any of the 18 rooms or 30 phone cases. Use **Map** or **M** to choose a street. Escape closes the plan, index or paper.
 
 ## A route to try
 
@@ -27,9 +31,12 @@ The readings propose hypotheses. A gesture alone cannot establish a person's moo
 
 ## Run and edit
 
-- [Watch the 28-second walkthrough](streetwalk.mp4).
+- [Watch the previous 28-second walkthrough](streetwalk.mp4).
 - The root [index.html](index.html) works from disk and on a static web server. To serve the repository locally, run `python3 -m http.server 8000` in its root and visit `http://localhost:8000/`.
-- Edit [the street plan](source/plan.js), [the camera](source/camera.js), [the rooms](source/rooms.js) or [the typography and layout](source/look.css). Run `python3 source/build.py` to rebuild the root page.
+- Edit [the street plan](source/plan.js), [the storefronts and story](source/street.js), [the camera](source/camera.js), [the rooms](source/rooms.js) or [the typography and layout](source/look.css). Run `python3 source/build.py` to rebuild the root page.
 - Run `python3 source/build.py --single` to generate an optional offline City.html. It embeds the page images and archived editions. Keep the full repository for the downloadable PDFs.
 - The [books](books/) directory contains 18 PDFs. Colere AI uses a compressed web copy. Interface Pattern Atlas and Reading the Tap use lossless image compression. The reader uses 272 page reproductions made from the original papers.
 - [plates](plates/) and [bank](bank/) group the images, 40 previous HTML editions, and the short film for loading on demand. [The bundle index](source/bundles.json) maps each item to its file. Earlier editions may link to external sources or companion materials.
+
+- The opening view includes the first illustrations and phone crops. [Street previews](streets/) supply smaller details on demand. The reader loads full sheets and transcripts separately.
+- To regenerate the previews from the original archive and plates, install Pillow with WebP support. Run `python3 source/previews.py`, then `python3 source/build.py`. Normal edits to the story or typography only need the second command.

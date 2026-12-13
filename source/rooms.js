@@ -1,11 +1,11 @@
 const $=s=>document.querySelector(s),one=@ONE@,baseDir='./';
 const {stops:STOPS,social,screens,patterns,quote,pages,files}=DATA;
 let state={score:2,detour:0};
-const bank=new Map(),inflight=new Map();
+const bank=new Map(Object.entries(DATA.first)),inflight=new Map();
 function supply(id,data){bank.set(id,data)}
 async function loadPart(id){
- if(one)return document.getElementById('w'+id).textContent;
  if(bank.has(id))return bank.get(id);
+ if(one)return document.getElementById('w'+id).textContent;
  const path=DATA.bundles[id];
  if(!path)throw Error('Unknown asset '+id);
  // Several details can request the same file while the camera is moving.
@@ -37,14 +37,15 @@ async function sourceFile(key){
 async function showPlate(img,id,n){
  const key='pg'+id+'-'+n;
  img.dataset.plate=key;
- if(!bank.has(key)&&img===sheetImg)img.removeAttribute('src');
+ if(!bank.has(key)&&img===sheetImg){img.removeAttribute('src');$('#folio').classList.add('pending')}
+ img.onload=()=>{if(img===sheetImg)$('#folio').classList.remove('pending');else if(img===docImage){$('.picture').classList.remove('pending');paintSheet()}};
  try {
   const data=await loadPart(key);
   if(img.dataset.plate===key&&(img===docImage||img===sheetImg))img.src='data:image/webp;base64,'+data
  }catch(err){
   if(img.dataset.plate!==key)return;
   if(img===docImage)$('#showPaper').textContent='Image unavailable · Open paper to retry';
-  if(img===sheetImg)img.alt='Page unavailable. Check the connection and reopen the paper.'
+  if(img===sheetImg)$('#folio').classList.remove('pending');if(img===sheetImg)img.alt='Page unavailable. Check the connection and reopen the paper.'
  }
 }
 function paperName(k){
@@ -180,11 +181,11 @@ function present(i){
  }
  case 17:{
   d=-1;desc='The complete street plan';label='Explore the plan';
-  txt=header('Who chose this route?')+p('The line joins eighteen buildings. A walk makes them look like steps in a single argument. Try a different order.')+'<div class="actions"><button data-map>Choose a building</button></div><p class="fine">Archive · 40 interactive editions and one film</p>'+choices('history',versions.map(v=>v[1]),'Archived edition')+'<div class="actions"><button id="download">Save original</button></div><output id="progress"></output>';break
+  txt=header('Who chose this route?')+p('These eighteen stops tell the story of my walk. If I start at a different door, what changes?')+'<div class="actions"><button data-map>Choose a building</button></div><p class="fine">Archive · 40 interactive editions and one film</p>'+choices('history',versions.map(v=>v[1]),'Archived edition')+'<div class="actions"><button id="download">Save original</button></div><output id="progress"></output>';break
  }
  case 18:{
   d=-1;desc='Your street plan';label='Return to the map';
-  txt=header('What did the map leave out?')+p(road())+rsp(a.product+' · '+part[1])+p('If this mark were wrong, who would have to change what?')+memo('home','My answer','The mark changes when … I change when …')+'<div class="actions"><button id="notes">Save my walk</button><button data-go="0">Walk again</button></div>';break
+  txt=header('What did the map leave out?')+p('My log says “'+scales[S.score]+'.” I tell my sister I was proud of her. I tell her I missed her, too.')+rsp(road())+p('If this mark were wrong, who would have to change what?')+memo('home','My answer','The mark changes when … I change when …')+'<div class="actions"><button id="notes">Save my walk</button><button data-go="0">Walk again</button></div>';break
  }}
  focusSheet={d,b,crop};
  let [x,y,r,h]=crop,[iw,ih]=d>=0?pages[d][1][b]:[PW,PH];
@@ -192,7 +193,20 @@ function present(i){
  const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></svg>';
  $('#workspace').innerHTML='<div id="bench"><div id="artifact"><div id="visual" class="'+(inked?'tint':'')+'" style="--ratio:'+ratio+'"><div id="artpiece"><button class="picture" aria-label="'+esc(desc)+' · '+(d>=0?'See full paper':'Explore city')+'"><canvas></canvas></button>'+over+'</div></div><div id="tag"><button id="showPaper">'+icon+(label||paperName(d)+' · p. '+(b+1))+'</button>'+extra+'</div></div><div id="readingDesk">'+txt+'</div></div>';
  let img=d<0?chart:new Image();docImage=img;
- if(d>=0){img.onload=()=>{if(docImage===img)paintSheet()};showPlate(img,d,b)}else paintSheet();
+ if(d>=0){
+  const key='view'+d+'-'+b+({6:S.side?'R':'L',7:'j'+j,15:S.axle?'b':'a'}[i]||'');
+  const picture=$('.picture');
+  picture.classList.add('pending');
+  img.onload=()=>{if(docImage===img){picture.classList.remove('pending');paintSheet()}};
+  const original=()=>{img.partial=false;showPlate(img,d,b)};
+  const place=data=>{
+   if(img!==docImage)return;
+   img.partial=i!==12&&i!==14;
+   img.onerror=()=>{img.onerror=null;original()};
+   img.src='data:image/webp;base64,'+data
+  };
+  if(bank.has(key))place(bank.get(key));else loadPart(key).then(place).catch(original)
+ }else paintSheet();
  fitRoom();liveText();
  if(i===14)wireBridge();
  if(i===15&&S.axle&&S.drive&&!reduced.matches)$('#artpiece').animate([{transform:'translateX(-7%)'},{transform:'translateX(6%)'},{transform:'translateX(0)'}],{duration:760});
@@ -225,7 +239,7 @@ let ghost=null,passTime=0;
 function paintSheet(){
  const el=$('.picture canvas'),im=docImage;if(!el||!im?.width)return;
  const {d,crop:[x,y,r,h]}=focusSheet;
- const sx=x*im.width,sy=y*im.height,sw=(r-x)*im.width,sh=(h-y)*im.height;
+ const sx=im.partial?0:x*im.width,sy=im.partial?0:y*im.height,sw=im.partial?im.width:(r-x)*im.width,sh=im.partial?im.height:(h-y)*im.height;
  el.width=round(sw);el.height=round(sh);const g=el.getContext('2d');
  g.drawImage(im,sx,sy,sw,sh,0,0,el.width,el.height);
  const rect=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h)};
@@ -378,9 +392,10 @@ function showLeaf(id,n){
  $('#leaves').max=len;$('#leaves').value=leaf+1;$('#turn').hidden=len===1;
  $('#leaf').textContent=(leaf+1)+' / '+len;$('#left').disabled=!leaf;$('#right').disabled=leaf===len-1;
  $('#savepdf').hidden=one;$('#savepdf').href=baseDir+'books/'+pages[id][0];
- $('#text').hidden=!text.trim()||[7,8].includes(id);
+ $('#text').hidden=!text||[7,8].includes(id);
  if($('#text').hidden)$('#words').hidden=true;
- $('#words').textContent=text;$('#words').scrollTop=0;setView();
+ $('#words').textContent='';$('#words').scrollTop=0;setView();
+ if(!$('#words').hidden)transcript();
 }
 function setView(){
  sheetImg.hidden=!$('#words').hidden;
@@ -432,7 +447,16 @@ function closeBook(){
  if(room){present(room);screen.inert=false;$('#showPaper').focus({preventScroll:true})}
  tick()
 }
-$('#lens').onclick=()=>magnify();$('#text').onclick=()=>{$('#words').hidden=!$('#words').hidden;setView()};
+let bookText;
+async function transcript(){
+ const target=$('#words');
+ target.textContent='Loading text…';
+ try{
+  bookText??=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(await loadPart('transcripts')),v=>v.charCodeAt(0))));
+  target.textContent=bookText[volume][leaf]
+ }catch{target.textContent='Text unavailable. Select Image to return to the page.'}
+}
+$('#lens').onclick=()=>magnify();$('#text').onclick=()=>{$('#words').hidden=!$('#words').hidden;setView();if(!$('#words').hidden)transcript()};
 $('#close').onclick=closeBook;$('#leaves').oninput=e=>showLeaf(volume,e.target.value-1);
 $('#left').onclick=()=>pageBy(-1);$('#right').onclick=()=>pageBy(1);
 paperList.onchange=e=>showLeaf(+e.target.value,0);
