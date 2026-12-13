@@ -8,6 +8,7 @@ def data(n):return json.loads(read(n+'.json'))
 def b64(n):return base64.b64encode(Path(n).read_bytes()).decode()
 def run():
  o={k:data(k) for k in ['quote','patterns','stops','social','screens','pages','critique','ys','bundles','views','first']}
+ for i in range(len(o['screens'])):o['bundles']['phone'+str(i)]=f'streets/phone-{i//3}.js'
  o['files']=json.loads((base/'lookup.json').read_text())
  for key,group in o['views'].items():o['bundles'][key]='streets/'+group+'.js'
  for _,book in o['pages']:
@@ -26,7 +27,7 @@ def run():
  clauses=''.join(f'<li><span class="num">({j+1})</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>{title}</strong>{reading}</div></li>' for j,(title,reading) in enumerate(readings))
  sentence='“A religion is '+ ' '.join(f'<span>({j+1})</span> {clause}' for j,clause in enumerate(o['quote']))+'”'
  s=read('base.html').replace('@APPROACH@',read('approach.html').replace('@CLAUSES@',clauses).replace('@SENTENCE@',sentence)).replace('@TEACH@',read('figures.js')+read('approach.js'))
- for k,v in {'STYLE':read('look.css')+read('approach.css'),'MARK':read('mark.svg'),'MARK2':read('mark.svg').replace('id="o"','id="oo"').replace('id="f"','id="ff"').replace('#o"','#oo"').replace('#f"','#ff"'),'ROMAN':b64('book.woff'),'ITALIC':b64('italic.woff'),'ICO':b64('icon.svg'),'ART':read('art.js'),'PLAN':read('plan.js'),'DATA':json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'),'INSTRUMENT':read('rooms.js'),'STREET':read('street.js'),'CAMERA':read('camera.js'),'LICENSE':read('OFL.txt').replace('--','—')}.items():s=s.replace('@'+k+'@',v)
+ for k,v in {'STYLE':read('look.css')+read('approach.css'),'MARK':read('mark.svg'),'MARK2':read('mark.svg').replace('id="o"','id="oo"').replace('id="f"','id="ff"').replace('#o"','#oo"').replace('#f"','#ff"'),'ROMAN':b64('book.woff'),'ITALIC':b64('italic.woff'),'ICO':b64('icon.svg'),'ART':read('art.js'),'PLAN':read('plan.js'),'DATA':json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'),'INSTRUMENT':read('rooms.js')+'\n'+read('detail.js'),'STREET':read('street.js'),'CAMERA':read('camera.js'),'LICENSE':read('OFL.txt').replace('--','—')}.items():s=s.replace('@'+k+'@',v)
  for single in [False,True]:
   name='City.html' if single else 'index.html'
   out=base/name

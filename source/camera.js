@@ -44,12 +44,8 @@ function stepTo(direction){
 }
 function preload(i){
  if(one||navigator.connection?.saveData)return;
- const key=i<=9?'view4-1':i<=14?'view0-9':'view2-1';
- loadPart(key).catch(()=>{});
- if(i>=4&&i<=9){
-  const n=S.case;
-  for(let k of [n<10?'view9-'+n:'view12-'+(n+15),n<10?'view10-'+n+'L':'view12-'+(n+15)+'L','view13-'+(n+1)])loadPart(k).catch(()=>{})
- }
+ if(i>=4&&i<=9)loadPart('phone'+S.case).catch(()=>{});
+ if(i>=10)loadPart(i<=14?'view0-9':'view2-1').catch(()=>{})
 }
 function render(){
  raf=0;
@@ -193,7 +189,7 @@ function interior(i){
 }
 function tick(){if(!raf)raf=requestAnimationFrame(render)}
 
-function lock(){document.documentElement.classList.toggle('locked',mapOn||directory.open||!bookPanel.hidden)}
+function lock(){document.documentElement.classList.toggle('locked',mapOn||directory.open||phoneView.open||!bookPanel.hidden)}
 function toggleMap(v){
  if(!bookPanel.hidden||mapOn===v)return;
  mapOn=v;$('#stage').classList.toggle('planning',v);lock();tick()
@@ -221,7 +217,7 @@ function boot(){
   const now=routePos();
   if(abs(now-lastPosition)>.0001)direction=now>lastPosition?1:-1;
   lastPosition=now;
-  if(onApproach()||touching||mapOn||directory.open||!bookPanel.hidden||reduced.matches)return;
+  if(onApproach()||touching||mapOn||directory.open||phoneView.open||!bookPanel.hidden||reduced.matches)return;
   settle=setTimeout(()=>{
    const pos=routePos(),near=round(pos*2)/2;
    if(!onApproach()&&!touching&&!mapOn&&!directory.open&&bookPanel.hidden&&abs(pos-near)>.106)go((direction>0?Math.ceil(pos*2):floor(pos*2))/2)
@@ -231,7 +227,7 @@ function boot(){
  for(let ev of ['touchend','touchcancel'])addEventListener(ev,()=>{touching=false;onScroll()},{passive:true});
  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',resize);
  addEventListener('keydown',e=>{
-  if(directory.open)return;
+  if(directory.open||phoneView.open)return;
   if(e.key==='Escape'){if(!bookPanel.hidden)closeBook();else if(mapOn)toggleMap(false);return}
   if(e.target.closest('textarea,input,select,[contenteditable]'))return;
   if(!bookPanel.hidden){if(['ArrowLeft','ArrowRight'].includes(e.key))pageBy(e.key==='ArrowLeft'?-1:1);return}
@@ -258,6 +254,18 @@ function boot(){
   }
  });
  resize();render();document.fonts.ready.then(tick);
+ // Link directly to an interview without changing the normal scroll entry.
+ function visitInterview(){
+  const found=/^#interview-(\d+)-([1-5])$/.exec(location.hash);
+  if(!found||!screens[+found[1]-1])return;
+  if(phoneView.open)phoneView.close();
+  if(directory.open)directory.close();
+  if(!bookPanel.hidden)closeBook();
+  Object.assign(S,{case:+found[1]-1,j:+found[2]-1,thought:0,pick:-1});
+  room=0;go(9,true)
+ }
+ document.fonts.ready.then(visitInterview);
+ addEventListener('hashchange',visitInterview);
  if(window.ResizeObserver)new ResizeObserver(tick).observe(introduction);
  if(!one){
   const warm=()=>{if(!chart&&!navigator.connection?.saveData)makeChart()};

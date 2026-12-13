@@ -15,8 +15,8 @@ Use **Index** or **I** to revisit the two models, read the five clauses or jump 
 1. At the Landing, move the slider. Remember what the log leaves out.
 2. At the Lamplighter’s house, apply each of the five clauses to the log. In the Reading room, compare the lamp and the mood log. Read the passage on printed page 17. Each of the eight pages has a selected excerpt, a separate interpretation and space for an optional note. Choose Scan to inspect the original.
 3. At the Surveyor’s yard, decide who should correct the mismatch. Look at the road on the plan.
-4. Choose a number on the phone in the Print shop. Follow it through Mirror lane and the Watchtower.
-5. At the Market, choose one of three printed details. The Interview room will open on that case. Record the answer before you reveal the hypotheses.
+4. In the Print shop, choose a number to enlarge one detail. Tap the detail to see its position on the full phone. Follow it through Mirror lane and the Watchtower.
+5. At the Market, select the app you want to take into the interview. The Interview room will open on that case. Record the answer before you reveal the hypotheses.
 6. Compare rival accounts in the Public square. The Observatory uses a scripted reply to the harbor label. No service receives the entry.
 7. In the Assembly hall, try counting the chairs, planning the room and requesting two chairs. In the Clock tower, try the same submission with different receipt times.
 8. At the Ferry, fit the plank, cross and lift it again. The line remains. In the Workshop, test the axle. Compare the edits in the Proofing room.
@@ -25,7 +25,9 @@ Use **Index** or **I** to revisit the two models, read the five clauses or jump 
 
 ## Read the papers
 
-Select the italic title under an illustration to see its full sheet. Use the outline to locate the working detail. Tap to zoom, drag to pan, and tap again to fit. The page slider, arrow keys, and horizontal swipe turn pages. The selector lists all 18 volumes. The down arrow saves a PDF. Back or Escape returns to the building. The current case follows you across related studies.
+[Open the Apple Health interview at the fourth detail](https://hartswf0.github.io/of-for/#interview-1-4). A direct link takes the form `#interview-CASE-PART`, with cases 1–30 and parts 1–5. Tap the detail to see the full phone. The Interview room opens *Reading the Tap* at the selected passage in large type. Choose **Image** to inspect the printed sheet.
+
+Select the italic title in any room to read its source. Use the outline to locate the working detail. Tap to zoom, drag to pan, and tap again to fit. The page slider, arrow keys, and horizontal swipe turn pages. The selector lists all 18 volumes. The down arrow saves a PDF. Back or Escape returns to the building. The current case follows you across related studies.
 
 The readings propose hypotheses. A gesture alone cannot establish a person's mood or motive. The opening vignette and the trials are illustrative. Notes stay in memory until you reload or close the site. Use **Save my walk** in the last building to download them.
 
@@ -39,7 +41,7 @@ The readings propose hypotheses. A gesture alone cannot establish a person's moo
 - [plates](plates/) and [bank](bank/) group the images, 40 previous HTML editions, and the short film for loading on demand. [The bundle index](source/bundles.json) maps each item to its file. Earlier editions may link to external sources or companion materials.
 
 - The opening view includes the first illustrations and phone crops. [Street previews](streets/) supply smaller details on demand. The reader loads full sheets and transcripts separately.
-- To regenerate the previews from the original archive and plates, install Pillow with WebP support. Run `python3 source/previews.py`, then `python3 source/build.py`. Normal edits to the story or typography only need the second command.
+- To regenerate the previews from the original archive and plates, install Pillow with WebP support. Run `python3 source/previews.py` for the street, `python3 source/phones.py` for the large phone details, then `python3 source/build.py`. Normal edits to the story or typography only need the last command.
 
 ## Why the walk starts with a closed road
 

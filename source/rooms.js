@@ -132,44 +132,38 @@ function present(i){
   if(S.detour)txt+='<div class="actions"><button data-map>See the street</button>'+press('detour',0,'Undo')+'</div>';break
  }
  case 5:{
-  let v=n,u=screens[v],pt=u.parts[j];
-  if(v<10){set(9,v,[.005,.122,.385,.818],u.alt);
-  const pins={...pages[9][1][v][3],...({6:{1:[.025,.369]},8:{4:[.023,.709]},9:{1:[.023,.194],4:[.023,.48]}}[v]||{})};
-  over=u.parts.map((el,k)=>{const [x,y]=pins[k+1];return pin(k,(x-.005)/.38,(y-.122)/.696,el[1])}).join('');
-  }else{
-   set(12,v+15,[.38,.085,.62,.431],u.alt);
-   over=u.parts.map((el,k)=>{const [x,y]=pages[12][1][v+15][3][k+1];return pin(k,k%2?.92:.08,(y-.085)/.346,el[1])}).join('');
-  }
-  txt=cases()+header(pt[1])+nums()+pair(pt[3],pt[5]);break
+  const body=pair(part[3],part[5]);
+  return studyRoom(i,cases(),body,n<10?9:12,n<10?n:n+15,n<10?[.005,.122,.385,.818]:[.38,.085,.62,.431])
  }
  case 6:{
-  const v=n,u=screens[v];
-  if(v<10)set(10,v,S.side?[.384,.141,.972,.737]:[.028,.141,.616,.737],u.alt);
-  else set(12,v+15,S.side?[.416,.086,.98,.431]:[.02,.086,.584,.431],u.alt);
-  txt=cases()+header(u.heads[S.side])+row('side',['Model of','Model for'],'halves')+'<p>'+u.twins[S.side].map((t,k)=>press('j',k,'('+ (k+1)+') '+t,'class="clause"')).join(' ')+'</p>';
-  break
+  const sentence=a.twins[S.side].map((t,k)=>press('j',k,'('+ (k+1)+') '+t,'class="clause"')).join(' ');
+  const body=row('side',['Model of','Model for'],'halves')+header(a.heads[S.side])+'<p>'+sentence+'</p>';
+  const region=n<10?(S.side?[.384,.141,.972,.737]:[.028,.141,.616,.737]):(S.side?[.416,.086,.98,.431]:[.02,.086,.584,.431]);
+  return studyRoom(i,cases(),body,n<10?10:12,n<10?n:n+15,region)
  }
  case 7:{
-  let y=.467+.0876*j;
-  set(n<10?11:12,n<10?n:n+15,[.389,y,.611,y+.085],part[1]);
-  txt=cases()+header(part[1])+nums()+row('lens',['Model of','Model for','Rival'])+(S.lens===2?rsp(note[5])+p(note[6]):'<p class="readout"><b>Possible mood</b>'+esc(note[2*S.lens])+'</p><p class="readout"><b>Possible motive</b>'+esc(note[2*S.lens+1])+'</p>'+rsp('Watch for this. '+note[4]));break
+  const y=.467+.0876*j;
+  const reading=S.lens===2?rsp(note[5])+p(note[6]):'<p class="readout"><b>Possible mood</b>'+esc(note[2*S.lens])+'</p><p class="readout"><b>Possible motive</b>'+esc(note[2*S.lens+1])+'</p><p class="readout"><b>Watch for</b>'+esc(note[4])+'</p>';
+  return studyRoom(i,cases(),row('lens',['Model of','Model for','Rival'])+reading,n<10?11:12,n<10?n:n+15,[.389,y,.611,y+.085])
  }
  case 8:{
   const pat=patterns[S.group];
-  set(12,S.group,[.03,.192,.97,.638],pat.caps.join(' / '));
-  over=pat.locs.map(([a,l],k)=>zone('pick',k,k/3+.012,.01,.308,.974,screens[a-1].product)).join('');
-  txt=choices('group',patterns.map(x=>x.name),'Pattern')+header(pat.q)+p(pat.concept)+row('pick',pat.locs.map(([id])=>screens[id-1].product))+rsp(S.pick>=0?pat.caps[S.pick]+'. '+pat.test:'Pick a detail to take into the interview.');break
+  return studyRoom(i,choices('group',patterns.map(x=>x.name),'Pattern'),header(pat.q)+p(pat.concept)+rsp(S.pick>=0?pat.test:'Choose a detail to take into the interview.'),12,S.group,[.03,.192,.97,.638])
  }
  case 9:{
-  set(13,n+1,[.031,.136,.221,.88],a.parts.map(x=>x[1]).join(', '));
-  over=a.parts.map((el,k)=>zone('j',k,0,k*.207,1,.172,el[1])).join('');
-  txt=cases()+header(part[1])+nums()+p(note[6])+memo(who,'Field note','What did the person say or do?')+action('thought',+!S.thought,S.thought?'Hide hypotheses':'Compare hypotheses')+(S.thought?pair(note[0]+' · '+note[1],note[2]+' · '+note[3]):'');break
+  const fields=memo(who,'Field note','What did the person say or do?');
+  const compare='<button class="compare" data-key="thought" data-value="'+(+!S.thought)+'" aria-expanded="'+!!S.thought+'">'+(S.thought?'Hide hypotheses':'Compare hypotheses')+'</button>';
+  const reading=S.thought?'<section id="ideas">'+hypotheses(note)+'<p class="readout"><b>Another explanation</b>'+esc(note[5])+'</p></section>':'';
+  const ask=n===0&&j===3?'How would you describe that feeling to a friend?':note[6];
+  return studyRoom(i,cases(),header(ask)+fields+compare+reading,13,n+1)
  }
  case 10:{
   const demo=social[S.ai],r=demo.rows[j];
-  set(14,2+S.ai,[.04,.119,.96,.234],demo.flow.join(' · '));
-  over=demo.flow.slice(0,5).map((t,k)=>zone('j',k,k/5+.008,.127,.18,.553,t)).join('');
-  txt=choices('ai',social.map(x=>x.surface),'Public case')+header(demo.title)+nums()+row('voice',['Reading','Mood & aim','Rival'])+[p(r[0])+rsp(r[3]),p(r[1])+rsp(r[2]),p(demo.rival)+rsp(demo.ask)][S.voice];break
+  const body=header(demo.title)+row('voice',['Reading','Mood & aim','Rival'])+[p(r[0])+rsp(r[3]),p(r[1])+rsp(r[2]),p(demo.rival)+rsp(demo.ask)][S.voice];
+  const path=demo.flow.slice(0,5).map((t,k)=>press('j',k,(k+1)+'   '+t)).join('');
+  docImage=null;focusSheet={d:14,b:2+S.ai,crop:[.04,.119,.96,.234]};
+  surface.innerHTML='<div id="bench" class="study publicCase"><div id="artifact">'+choices('ai',social.map(x=>x.surface),'Public case')+'<div class="pathSteps">'+path+'</div></div><div id="readingDesk">'+body+'<button id="showPaper" class="sourceLink">Who Confirms Whom? · p. '+(3+S.ai)+'</button></div></div>';
+  return
  }
  case 11:{
   set(0,9,[.24,.02,.76,.593],'A fish suspended in water');
@@ -244,17 +238,14 @@ function present(i){
  if(i===15&&S.axle&&S.drive&&!reduced.matches)$('#artpiece').animate([{transform:'translateX(-7%)'},{transform:'translateX(6%)'},{transform:'translateX(0)'}],{duration:760});
 }
 function fitRoom(){
- const f=$('#bench');if(!f)return;
+ const f=$('#bench');if(!f||f.classList.contains('study'))return;
  const r=$('#readingDesk'),v=$('#visual'),a=$('#artpiece');
- let factor=1,limit=W<=H?.68:.98;
- f.style.setProperty('--fit',1);
- while(!f.classList.contains('lesson')&&r.offsetHeight>f.clientHeight*limit&&factor>.65){factor-=.025;f.style.setProperty('--fit',factor)}
  const aspect=+v.style.getPropertyValue('--ratio');
  const art=$('#artifact'),tag=$('#tag');
  art.style.flex='';art.style.height='';art.style.maxHeight='';
  const avail=W<=H?min(f.clientHeight*.49,f.clientHeight-r.offsetHeight-parseFloat(getComputedStyle(f).rowGap)):f.clientHeight;
  const reserve=tag.offsetHeight+parseFloat(getComputedStyle(tag).marginTop);
- const w=min(v.clientWidth,max(10,avail-reserve)*aspect);
+ const w=min(v.clientWidth,max(min(158,f.clientHeight*.32),avail-reserve)*aspect);
  art.style.flex='none';art.style.height=(w/aspect+reserve)+'px';art.style.maxHeight='none';
  v.style.maxHeight=w/aspect+'px';
  a.style.width=w+'px';a.style.height=w/aspect+'px';
@@ -347,6 +338,12 @@ function change(key,v){
  if(key==='axle')S.drive=0;
  if(key==='edit')S.revision=0;
  present(room);tick();
+ if(key==='thought'){
+  const box=$('#bench'),btn=$('.compare');
+  btn.focus({preventScroll:true});
+  if(v)box.scrollTop=max(0,$('#ideas').getBoundingClientRect().bottom-box.getBoundingClientRect().bottom+18);
+  return
+ }
  if(saved?.dataset.key===key)$('#workspace [data-key="'+key+'"]'+(saved.matches('select')?'':'[data-value="'+v+'"]'))?.focus({preventScroll:true})
 }
 function saveBlob(name,data,type){
@@ -383,7 +380,7 @@ surface.onclick=async e=>{
   return
  }
  if(book!=null)return openBook(+book,+page);
- if(t.id==='showPaper'||t.matches('.picture')){let {d,b}=focusSheet;if(d<0){
+ if(t.id==='showPaper'||t.matches('.picture')&&!t.closest('.study')){let {d,b}=focusSheet;if(d<0){
   if(t.matches('.picture')&&e.detail){
    const bounds=t.getBoundingClientRect(),x=PW*(e.clientX-bounds.left)/bounds.width,y=PH*(e.clientY-bounds.top)/bounds.height;
    let nearest=1;
@@ -396,11 +393,11 @@ const bookPanel=$('#paper'),sheetImg=$('#large'),folio=$('#folio'),paperList=$('
 let volume=0,leaf=0,loupe=1,ox=0,oy=0,dragAt=null,lastBookTarget=null;
 paperList.innerHTML=pages.map((_,k)=>'<option value="'+k+'">'+paperName(k)+'</option>').join('');
 function openBook(id,n){
- const shot=$('#artpiece').getBoundingClientRect(),from=focusSheet;
+ const shot=$('#artpiece')?.getBoundingClientRect(),from=focusSheet;
  lastBookTarget=document.activeElement;bookPanel.hidden=false;lock();$('#words').hidden=true;$('#words').textContent='';
  $('#labels').inert=true;$('#inside').inert=true;$('#step').inert=true;$('#compass').inert=true;
  showLeaf(id,n);$('#close').focus({preventScroll:true});
- if(reduced.matches||room===3||room===4||id!==from.d||n!==from.b)return;
+ if(!shot||reduced.matches||room===3||room===4||id!==from.d||n!==from.b)return;
  const [w,h]=pages[id][1][n],area=folio.getBoundingClientRect(),fit=min(area.width/w,area.height/h);
  const [x,y,r,k]=from.crop;
  const pw=shot.width/(r-x),ph=shot.height/(k-y);
@@ -408,7 +405,7 @@ function openBook(id,n){
  sheetImg.animate([{transform:'translate('+tx+'px,'+ty+'px) scale('+z+')'},{transform:'none'}],{duration:530,easing:'cubic-bezier(.22,.67,.27,1)'});
 }
 function showLeaf(id,n){
- const enterGeertz=id===4&&(volume!==4||!$('#words').hasChildNodes());
+ const startReading=(id===4||id===13&&n>0)&&(volume!==id||!$('#words').hasChildNodes());
  volume=id;leaf=clamp(n,0,pages[id][1].length-1);
  let [w,h,text]=pages[id][1][leaf],len=pages[id][1].length;
  paperList.value=id;
@@ -417,7 +414,7 @@ function showLeaf(id,n){
  $('#leaf').textContent=id===4?'p. '+(leaf+16)+' / 23':(leaf+1)+' / '+len;$('#left').disabled=!leaf;$('#right').disabled=leaf===len-1;
  $('#savepdf').hidden=one;$('#savepdf').href=baseDir+'books/'+pages[id][0];
  $('#text').hidden=id!==4&&(!text||[7,8].includes(id));
- if(enterGeertz)$('#words').hidden=false;
+ if(startReading)$('#words').hidden=false;
  if($('#text').hidden)$('#words').hidden=true;
  $('#words').textContent='';$('#words').scrollTop=0;setView();
  if(!$('#words').hidden)transcript();
@@ -471,7 +468,7 @@ function closeBook(){
  if(room===8&&d===12&&n<15&&S.group!==n){S.group=n;S.pick=-1}
  if(room===10&&d===14&&n>=2&&n<14)S.ai=n-2;
  if(room===16&&d===2&&n>=1&&n<=16)S.edit=n-1;
- if(room){present(room);screen.inert=false;$('#showPaper').focus({preventScroll:true})}
+ if(room){present(room);screen.inert=false;$('#showPaper').focus({preventScroll:true});$('#bench').scrollTop=0}
  tick()
 }
 $('#words').oninput=e=>{
@@ -488,12 +485,16 @@ async function transcript(){
   target.scrollTop=0;
   return
  }
+ if(volume===13&&leaf>0){
+  typesetInterview(target,leaf-1);
+  return
+ }
  const selected=volume;
  target.textContent='Loading text…';
  try{
   bookText??=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(await loadPart('transcripts')),v=>v.charCodeAt(0))));
-  if(selected===volume)target.textContent=bookText[volume][leaf]
- }catch{if(selected===volume)target.textContent='Text unavailable. Select Image to return to the page.'}
+  if(selected===volume&&!(volume===13&&leaf>0))target.textContent=bookText[volume][leaf]
+ }catch{if(selected===volume&&!(volume===13&&leaf>0))target.textContent='Text unavailable. Select Image to return to the page.'}
 }
 $('#lens').onclick=()=>magnify();$('#text').onclick=()=>{$('#words').hidden=!$('#words').hidden;setView();if(!$('#words').hidden)transcript()};
 $('#close').onclick=closeBook;$('#leaves').oninput=e=>showLeaf(volume,e.target.value-1);
