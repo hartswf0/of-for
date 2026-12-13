@@ -352,7 +352,7 @@ const surface=$('#workspace');
 surface.oninput=e=>{
  const {memo,slide}=e.target.dataset;
  if(memo)S.notes[memo]=e.target.value;
- if(slide){S[slide]=+e.target.value;liveText();paintSheet()}
+ if(slide){S[slide]=+e.target.value;if(slide==="score")updateHarbor();liveText();paintSheet()}
 };
 surface.onchange=e=>{if(e.target.matches('select'))change(e.target.dataset.key,+e.target.value)};
 surface.onclick=async e=>{

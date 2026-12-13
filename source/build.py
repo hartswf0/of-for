@@ -23,9 +23,9 @@ def run():
   ('An aura of factuality','He steadies his gaze and feels a presence. The experience can make his belief feel like something he has witnessed.'),
   ('What feels uniquely realistic','Imagine an insult the next morning. Holding back a sharp reply may now feel like the only sensible thing to do.')
  ]
- clauses=''.join(f'<li><span class="num">({j+1})</span><span class="original">{clause}</span><div><strong>{title}</strong>{reading}</div></li>' for j,(clause,(title,reading)) in enumerate(zip(o['quote'],readings)))
+ clauses=''.join(f'<li><span class="num">({j+1})</span><span class="original">{clause}</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>{title}</strong>{reading}</div></li>' for j,(clause,(title,reading)) in enumerate(zip(o['quote'],readings)))
  sentence='“A religion is '+ ' '.join(f'<span>({j+1})</span> {clause}' for j,clause in enumerate(o['quote']))+'”'
- s=read('base.html').replace('@APPROACH@',read('approach.html').replace('@CLAUSES@',clauses).replace('@SENTENCE@',sentence)).replace('@TEACH@',read('approach.js'))
+ s=read('base.html').replace('@APPROACH@',read('approach.html').replace('@CLAUSES@',clauses).replace('@SENTENCE@',sentence)).replace('@TEACH@',read('figures.js')+read('approach.js'))
  for k,v in {'STYLE':read('look.css')+read('approach.css'),'MARK':read('mark.svg'),'MARK2':read('mark.svg').replace('id="o"','id="oo"').replace('id="f"','id="ff"').replace('#o"','#oo"').replace('#f"','#ff"'),'ROMAN':b64('book.woff'),'ITALIC':b64('italic.woff'),'ICO':b64('icon.svg'),'ART':read('art.js'),'PLAN':read('plan.js'),'DATA':json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'),'INSTRUMENT':read('rooms.js'),'STREET':read('street.js'),'CAMERA':read('camera.js'),'LICENSE':read('OFL.txt').replace('--','—')}.items():s=s.replace('@'+k+'@',v)
  for single in [False,True]:
   name='City.html' if single else 'index.html'

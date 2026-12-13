@@ -26,20 +26,12 @@
  </section>
  <section id="definition" class="leaf" aria-labelledby="definitionTitle">
   <p class="thread">One symbol can do both jobs at once.<br>It can show us a world and teach us how to live in it.</p>
-  <svg id="lamp" viewBox="0 0 145 138" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
-   <g id="rays" stroke="#ca460e"></g>
-   <path d="M72 73C45 64 78 42 67 25C99 53 86 69 72 73Z" fill="#ef400c" stroke="#9a340f"/>
-   <path d="M73 71Q62 67 75 46Q83 65 73 71" fill="#fff1d9" stroke="none"/>
-   <path d="M72 67L72 85M61 80L83 80L82 91L62 91Z" stroke-width="3"/>
-   <path d="M33 88Q35 114 67 115L63 121L48 125V129H97V125L82 121L78 115Q110 114 112 88Z" fill="#087678" stroke-width="2"/>
-   <path d="M38 95Q71 103 107 95M40 99Q74 107 105 99M53 109Q74 115 92 109M54 126H90" stroke="#fff1d9"/>
-   <ellipse cx="72.5" cy="88" rx="40" ry="6" fill="#f9deb2" stroke-width="2"/><ellipse cx="72.5" cy="88" rx="33" ry="3" fill="currentColor"/>
-  </svg>
+  <canvas id="vigil" class="scene" role="img" aria-label="The red road becomes a line of sight. A mystic watches an oil lamp as the city settles into night."></canvas>
   <small>Clifford Geertz · Religion as a Cultural System</small>
   <h2 id="definitionTitle">What makes a symbol feel real?</h2>
-  <p class="pitch">Geertz defines religion in one sentence. Two questions guide our reading. What world does the practice describe? What response does it teach?</p>
+  <p class="pitch">Geertz defines religion in one sentence. What world does a practice describe? What response does it teach?</p>
   <blockquote id="continuous">@SENTENCE@</blockquote>
-  <p class="pitch lampReading">Consider his example of a Javanese mystic gazing at a lamp. The flame gives him a <i>model of</i> divine presence. Holding his gaze gives him a <i>model for</i> self-control.</p>
+  <p class="pitch lampReading">A Javanese mystic gazes at a lamp. In the flame he sees divine presence, a <i>model of</i> his world. His steady gaze gives him a <i>model for</i> self-control.</p>
   <div class="readingKey"><h3>“A religion is</h3><em>One reading of the lamp</em></div>
   <ol id="clauses">
    @CLAUSES@
@@ -50,12 +42,21 @@
   <small>From the lamp to the screen</small>
   <h2 id="testTitle">What can a gesture tell us?</h2>
   <p>A mystic and a contestant both stare at a flame. One seeks composure. The other wants to win a bet. Could you tell by watching?</p>
-  <p>Now follow Jo to the ferry. Jo feels proud of her sister and sad to see her go. A mood log asks for one feeling.</p>
+  <p>At the pier, Jo waves. She’s proud of her sister and sad to see her go. The log asks for one feeling.</p>
+  <div id="tide">
+  <canvas id="goodbye" class="scene" role="img" aria-label="Jo waves from the pier as her sister waves back from the departing ferry. The red line becomes the scale below."></canvas>
+   <svg aria-hidden="true" fill="none" stroke-linecap="round"><path stroke="#fff1d9" stroke-width="5"/><path stroke="#ef400c" stroke-width="2.5"/></svg>
+   <div id="farewell">
+   <input id="farewellScale" type="range" min="0" max="6" step="1" value="2">
+   <div><span>Unpleasant</span><output id="farewellLabel" for="farewellScale"></output><span>Pleasant</span></div>
+   </div>
+  </div>
+  <label for="farewellScale" id="where">Where would you put the goodbye?</label>
   <div class="questions">
    <p><i>Model of</i>How well does the label fit Jo’s goodbye?</p>
    <p><i>Model for</i>How might the label shape what Jo remembers?</p>
   </div>
-  <p class="caveat">We’re borrowing these questions to study interfaces. Jo is fictional. Treat each mood and motive as a guess to test.</p>
+  <p class="caveat">Jo is fictional. On this walk, treat each mood and motive as a guess to test.</p>
   <button id="joinJo">Walk with Jo ↓</button>
  </section>
 </article>

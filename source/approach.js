@@ -24,13 +24,17 @@ function inkCover(){
  const old=c;c=g;
  c.lineCap=c.lineJoin='round';
  walker(w*.55,y+(street(800+.05*w*600/center)-700)*sy,1.19,sy*mix(1.05,.89,n),red);
+ // The small ferry on the cover is the one Jo meets at the end of the opening.
+ at(w*mix(.136,.112,n),h*mix(.942,.926,n),min(w/1020,h/1160)*.88);
+ for(let i=0;i<13;i++)line(-125+9*i,9+i%3*3,-77+14*i,9+i%3*3,pale,2);
+ ferryBoat();end();
  c=old;
 }
 function drawCompare(){
  const map=plate(456,200,2,()=>{
   seed=182;c.translate(-484,-571);plan();
   let pts=[477,699,553,699,600,678,640,680,668,690];
-  pts.push(...(S.detour===1?[675,622,750,627,755,690]:[710,690]),770,690,820,669,910,681,960,659);
+  pts.push(...(S.detour===1?[675,622,750,627,755,690]:[710,690]),770,690,820,669,899,698,922,725,945,725);
   poly(pts,null,paper,18);poly(pts,null,red,5);
   oval(550,699,7,deep,paper,2);oval(899,680,7,deep,paper,2);
   if(S.detour===1){c.setLineDash([5,5]);line(676,691,749,691,rust,2);c.setLineDash([])}
@@ -69,7 +73,7 @@ function goIntro(el,instant=false){
  window.scrollTo({top:el.offsetTop,behavior:instant||reduced.matches?'instant':'smooth'});
 }
 function teach(){
- $('#rays').innerHTML=Array.from({length:29},(_,i)=>'<path d="M72 16v-'+(i%2?6:11)+'" transform="rotate('+(i-14)*8+' 72 55)"/>').join('');
+ illustrate();
  for(const b of document.querySelectorAll('[data-fit]'))b.onclick=()=>applyFit(+b.dataset.fit);
  for(const b of document.querySelectorAll('[data-intro]'))b.onclick=()=>{directory.close();goIntro($('#'+b.dataset.intro),true)};
  $('#restore').onclick=()=>applyFit(0);
