@@ -2,18 +2,18 @@
 
 OF/FOR is an interactive essay about how a symbol can describe a world and guide action in it. The street is both a record of your walk and a plan for where you might go next.
 
-[Walk with Jo](https://hartswf0.github.io/of-for/). A ferry leaves. Jo logs a feeling. The next day, that choice appears in a chart. Each storefront shows a screenshot from the collection. A line picks out one sign on the phone. Jo describes a possible mood and a reason to act. Jo is a fictional traveler. The screens come from the archived studies and may differ from current products.
+[Walk with Jo](https://hartswf0.github.io/of-for/). The road closes. Redraw the map or reopen the road. Then read Geertz’s five clauses alongside the lamp example. At the harbor, a ferry leaves. Jo logs a feeling. The next day, that choice appears in a chart. Each storefront shows a screenshot from the collection. A line picks out one sign on the phone. Jo describes a possible mood and a reason to act. Jo is a fictional traveler. The screens come from the archived studies and may differ from current products.
 
 Download and extract the repository or clone it. Open **index.html** in a current browser. Everything on the street works offline. External credit links in archived editions need internet access.
 
 Scroll to follow the red line. Tap a phone or its sign to enter the building. Tap the building name inside to return to the street. The arrows move between a street and its room. Reduced motion skips the intervening camera movement.
 
-Use **Index** or **I** to jump straight to any of the 18 rooms or 30 phone cases. Use **Map** or **M** to choose a street. Escape closes the plan, index or paper.
+Use **Index** or **I** to revisit the two models, read the five clauses or jump straight to any of the 18 rooms or 30 phone cases. Use **Map** or **M** to choose a street. Escape closes the plan, index or paper.
 
 ## A route to try
 
 1. At the Landing, move the slider. Remember what the log leaves out.
-2. At the Lamplighter’s house, select a mark. In the Reading room, compare two explanations of a gesture.
+2. At the Lamplighter’s house, apply each of the five clauses to the log. In the Reading room, compare two explanations of a gesture.
 3. At the Surveyor’s yard, decide who should correct the mismatch. Look at the road on the plan.
 4. Choose a number on the phone in the Print shop. Follow it through Mirror lane and the Watchtower.
 5. At the Market, choose one of three printed details. The Interview room will open on that case. Record the answer before you reveal the hypotheses.
@@ -33,10 +33,35 @@ The readings propose hypotheses. A gesture alone cannot establish a person's moo
 
 - [Watch the previous 28-second walkthrough](streetwalk.mp4).
 - The root [index.html](index.html) works from disk and on a static web server. To serve the repository locally, run `python3 -m http.server 8000` in its root and visit `http://localhost:8000/`.
-- Edit [the street plan](source/plan.js), [the storefronts and story](source/street.js), [the camera](source/camera.js), [the rooms](source/rooms.js) or [the typography and layout](source/look.css). Run `python3 source/build.py` to rebuild the root page.
+- Edit [the opening](source/approach.html), [its drawings](source/approach.js), [the five readings](source/build.py), [the street plan](source/plan.js), [the storefronts and story](source/street.js), [the camera](source/camera.js), [the rooms](source/rooms.js) or [the typography and layout](source/look.css). Run `python3 source/build.py` to rebuild the root page.
 - Run `python3 source/build.py --single` to generate an optional offline City.html. It embeds the page images and archived editions. Keep the full repository for the downloadable PDFs.
 - The [books](books/) directory contains 18 PDFs. Colere AI uses a compressed web copy. Interface Pattern Atlas and Reading the Tap use lossless image compression. The reader uses 272 page reproductions made from the original papers.
 - [plates](plates/) and [bank](bank/) group the images, 40 previous HTML editions, and the short film for loading on demand. [The bundle index](source/bundles.json) maps each item to its file. Earlier editions may link to external sources or companion materials.
 
 - The opening view includes the first illustrations and phone crops. [Street previews](streets/) supply smaller details on demand. The reader loads full sheets and transcripts separately.
 - To regenerate the previews from the original archive and plates, install Pillow with WebP support. Run `python3 source/previews.py`, then `python3 source/build.py`. Normal edits to the story or typography only need the second command.
+
+## Why the walk starts with a closed road
+
+The earlier cover asked when a map becomes a blueprint. The first action asked readers to log a feeling. A new reader had to work out what the phone had to do with the map, what the slash meant and why a mood mattered. The full definition lived behind a button in building two. The first test of the map came in building four.
+
+These are design hypotheses. The [Geometry of Bias operators](https://hartswf0.github.io/gob/worldtext-prompt-operator.html) suggest ways to test them.
+
+| Operator | Where a first reading could fail | Change to the walk |
+| --- | --- | --- |
+| T009 · Axis Inverter | The author knows why the slash matters. The traveler needs a way through. | Start with a route that looks open on paper. |
+| T020 · Operational Pragmatist | A map and a blueprint can look identical. Their appearance cannot tell you which job a line does. | Let readers change one side of the mismatch and see what stays fixed. |
+| T012 · Paragraph Architect | The opening question waits four buildings for its answer. | Give the two uses together, before the first change of subject. |
+| T028 · Rhetorical Translator | A heading about emotion assumes readers know how a symbol could teach a response. | Follow a single practice through all five clauses. Repeat those clauses with Jo’s label. |
+| T002 · Epistemological Auditor | A screen can show a gesture. A caption can make a speculative motive look like a recorded fact. | Give two people the same visible gesture and different aims. Ask what evidence could distinguish them. |
+
+The two uses and the five clauses answer different questions. **Of and for** ask which way the influence runs. The **five clauses** ask how symbols, dispositions, a worldview and the experience of factuality can make a response feel uniquely appropriate. Both uses can be present throughout the sentence. The interface examples test an analogy with Geertz’s account of religion. A single tap cannot establish a durable disposition.
+
+### Try a first reading with someone new
+
+1. After the road exercise, ask what changed and what stayed fixed in each version.
+2. After the lamp, ask how calm differs from the desire to remain composed.
+3. At the ferry, ask how the same label could record a feeling and shape a later memory.
+4. Ask what observation or interview answer would weaken that reading.
+
+If the reader remembers the two nouns but cannot say what should change, revisit the drawing. If the reader reports Jo’s motives as measured facts, revisit the wording at the point of inference.

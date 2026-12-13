@@ -1,16 +1,17 @@
 const world=$('#world'), ctx=world.getContext('2d',{alpha:false}), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let W=0,H=0,D=1,unit,raf=0,room=0,cam,scene,zoomCache=0,current=0;
-const screen=$('#inside'),cap=$('#caption'),cover=$('#cover'),labels=$('#labels'),step=$('#step'),legend=$('#mapLegend');
+const screen=$('#inside'),cap=$('#caption'),labels=$('#labels'),step=$('#step'),legend=$('#mapLegend');
 let mapOn=false;
 const num=i=>String(i).padStart(2,'0');
 const ease=(t,a,b)=>ramp(t,a,b);
 const streetScale=()=>min(W/278,H/(H<520?796:700));
-const routePos=()=>clamp(scrollY/unit,0,18);
+const routePos=()=>clamp(.5+(scrollY-startPosition())/unit,.5,18);
 function resize(){
- W=world.clientWidth;H=world.clientHeight;D=min(devicePixelRatio||1,2,2900/W);world.width=W*D;world.height=H*D;
- const old=unit,progress=old?scrollY/old:0;unit=max(890,H*1.86);
- $('#distance').style.height=18*unit+innerHeight+'px';
- if(old&&abs(old-unit)>1)window.scrollTo(0,progress*unit);
+ W=document.documentElement.clientWidth;H=innerHeight;D=min(devicePixelRatio||1,2,2900/W);world.width=W*D;world.height=H*D;
+ const old=unit,progress=old?view:0;unit=max(890,H*1.86);
+ $('#distance').style.height=17.5*unit+innerHeight+'px';
+ if(old&&progress>=.5&&abs(old-unit)>1&&!onApproach())window.scrollTo(0,startPosition()+(progress-.5)*unit);
+ inkCover();
  const tile=plate(230,230,1,()=>{
   seed=33;const t=c.createImageData(230,230);
   for(let i=0;i<t.data.length;i+=4){t.data[i]=81;t.data[i+1]=42;t.data[i+2]=17;t.data[i+3]=rand()**6*43+rand()**15*18}
@@ -30,8 +31,14 @@ function measure(i,Z,aperture,t,part){
 function overview(){return {u:PW*.5,v:PH*.5+(W<=H?H*.165/(W/PW):0),z:min(W/PW,H*(W<=H?.51:.81)/PH),open:0,hero:0,i:0,t:0,part:0}}
 
 let view=0,viewKey=-1,readyForWork=false;
-const home=$('#home'),startButton=$('#begin');
+const home=$('#home');
 function stepTo(direction){
+ if(onApproach()||direction<0&&routePos()<.75){
+  const anchors=[0,...['#roadStudy','#definition','#transfer'].map(id=>$(id).offsetTop),startPosition()];
+  const here=scrollY,goal=direction>0?anchors.find(y=>y>here+4):anchors.reverse().find(y=>y<here-4);
+  if(goal!==undefined)window.scrollTo({top:here+clamp(goal-here,-H*1.02,H*1.02),behavior:reduced.matches?'instant':'smooth'});
+  return
+ }
  const n=round(routePos()*2);
  go(n===36&&direction===1?0:(n+direction)*.5)
 }
@@ -46,6 +53,19 @@ function preload(i){
 }
 function render(){
  raf=0;
+ const before=onApproach()&&!mapOn,delta=before?startPosition()-scrollY:0;
+ introduction.inert=mapOn||!bookPanel.hidden;
+ staging.hidden=delta>=H;
+ staging.inert=delta>H*.5;
+ staging.style.transform=delta?'translate3d(0,'+delta+'px,0)':'';
+ topNav.classList.toggle('reading',before&&scrollY>H*.53);
+ home.style.visibility=before&&scrollY<H*.63?'hidden':'visible';
+ if(staging.hidden){
+  if(viewKey!==-1){
+   $('#overview span').textContent='Map';$('#overview').setAttribute('aria-expanded','false');$('#showIndex').hidden=false;
+  }
+  view=0;readyForWork=false;cam=null;viewKey=-1;return
+ }
  let pos=routePos();
  if(reduced.matches)pos=round(pos*2)/2;
  let nearest=round(pos*2)/2;
@@ -53,9 +73,9 @@ function render(){
  const entry=part===1?0:1-ramp(f,.115,.34),exit=ramp(f,.652,.89);
  const open=entry+exit;
  const i=open>.56&&entry?part-1:part;
- const hero=part===1?1-ramp(f,.06,.33):0;
+ 
  const walking=1-ramp(open,.02,.58);
- const heroOn=hero>.46,inside=open>.56;
+ const inside=open>.56;
  view=nearest;current=i;
  readyForWork=open>.81&&!mapOn&&bookPanel.hidden;
  c=ctx;c.setTransform(D,0,0,D,0,0);c.lineCap=c.lineJoin='round';
@@ -69,17 +89,16 @@ function render(){
   end();showLabels(K,1)
  }else if(open<1){
   const pace=ramp(f,.135,.50),stepX=(part-1+pace)*spacing;
-  const heroZ=min(W/456,H/830),streetZ=streetScale();
-  const z=mix(streetZ,heroZ,hero);
+  const z=streetScale();
   const X=part===1?spacing:stepX;
-  const baseY=H*mix(.661,.796,hero);
+  const baseY=H*.661;
   const swing=mix(-79,2,ramp(f,.562,.78));
   const jx=mix((part-1)*spacing,part*spacing+swing,pace);
-  const jo=part===1?X+swing-52*hero:jx;
+  const jo=part===1?X+swing:jx;
   const scale=z*Math.pow(2.3,open);
   const y=mix(baseY,H*.58,open);
-  paintStreet(X,scale,y,jo,(jo-250)*.099,hero,i,open);
-  cam={u:X,z:scale,baseY:y,hero,open};
+  paintStreet(X,scale,y,jo,(jo-250)*.099,0,i,open);
+  cam={u:X,z:scale,baseY:y,open};
  }
  if(!mapOn&&open>.055){
   const i=entry?part-1:part;
@@ -92,14 +111,11 @@ function render(){
  }
  screen.inert=!readyForWork;
  screen.style.visibility=open>.23&&!mapOn?'visible':'hidden';
- const alpha=walking*(1-hero);
+ const alpha=walking;
  cap.hidden=pulse.hidden=mapOn||alpha<.03;
  if(alpha>.01&&!mapOn){narrate(part);cap.style.opacity=pulse.style.opacity=alpha}
- cover.style.opacity=hero;cover.hidden=mapOn||hero<.01;
- startButton.hidden=mapOn||!heroOn;
- home.style.visibility=heroOn&&!mapOn?'hidden':'visible';
- step.hidden=mapOn||heroOn;
- const key=[part,i,inside,heroOn,mapOn,S.case].join(':');
+ step.hidden=mapOn;
+ const key=[part,i,inside,mapOn,S.case].join(':');
  if(key!==viewKey){
   viewKey=key;
   const name=STOPS[i-1].site;
@@ -112,7 +128,7 @@ function render(){
   $('#overview').setAttribute('aria-expanded',String(mapOn));
   labels.hidden=legend.hidden=!mapOn;
   $('#showIndex').hidden=mapOn;
-  if(!mapOn&&(!heroOn||i>1))preload(i);
+  if(!mapOn)preload(i);
  }
  portal.hidden=alpha<.86||mapOn;
  if(!portal.hidden){
@@ -185,8 +201,9 @@ function toggleMap(v){
 function go(n,instant=false){
  n=clamp(n,0,18);const wide=mapOn;
  if(wide)toggleMap(false);
- const jump=instant||wide||reduced.matches||abs(routePos()-n)>.8;
- window.scrollTo({top:n*unit,behavior:jump?'instant':'smooth'});tick()
+ const dest=n?startPosition()+(n-.5)*unit:0;
+ const jump=instant||wide||reduced.matches||abs(dest-scrollY)>1.4*unit;
+ window.scrollTo({top:dest,behavior:jump?'instant':'smooth'});tick()
 }
 function boot(){
  for(let i=1;i<=18;i++){
@@ -196,7 +213,7 @@ function boot(){
  $('#overview').onclick=()=>toggleMap(!mapOn);home.onclick=()=>go(0);
  $('#prev').onclick=()=>stepTo(-1);$('#next').onclick=()=>stepTo(1);
  $('#building').onclick=()=>go(current-(readyForWork?.5:0));portal.onclick=()=>go(current);
- startButton.onclick=()=>go(.5);
+ teach();
  // Settle only if the reader stops between views. Leave scroll and touch native.
  let settle=0,touching=false,lastPosition=0,direction=1;
  function onScroll(){
@@ -204,10 +221,10 @@ function boot(){
   const now=routePos();
   if(abs(now-lastPosition)>.0001)direction=now>lastPosition?1:-1;
   lastPosition=now;
-  if(touching||mapOn||directory.open||!bookPanel.hidden||reduced.matches)return;
+  if(onApproach()||touching||mapOn||directory.open||!bookPanel.hidden||reduced.matches)return;
   settle=setTimeout(()=>{
    const pos=routePos(),near=round(pos*2)/2;
-   if(!touching&&!mapOn&&!directory.open&&bookPanel.hidden&&abs(pos-near)>.106)go((direction>0?Math.ceil(pos*2):floor(pos*2))/2)
+   if(!onApproach()&&!touching&&!mapOn&&!directory.open&&bookPanel.hidden&&abs(pos-near)>.106)go((direction>0?Math.ceil(pos*2):floor(pos*2))/2)
   },280)
  }
  addEventListener('touchstart',()=>{touching=true;clearTimeout(settle)},{passive:true});
@@ -231,7 +248,7 @@ function boot(){
    const i=cityPath.findIndex(([x,y],i)=>i>0&&abs(x-px)<100&&py>y-167&&py<y+7);
    if(i>0)go(i-.5);return
   }
-  if(cam.open>.18)return;
+  if(onApproach()||cam.open>.18)return;
   const at=cam.u+(e.clientX-W/2)/cam.z;
   const target=round(at/spacing);
   if(abs(at-target*spacing)<90&&e.clientY>cam.baseY-275*cam.z&&e.clientY<cam.baseY){
@@ -240,9 +257,10 @@ function boot(){
     }else go(target-.5)
   }
  });
- resize();render();
+ resize();render();document.fonts.ready.then(tick);
+ if(window.ResizeObserver)new ResizeObserver(tick).observe(introduction);
  if(!one){
-  const warm=()=>{if(!chart&&!navigator.connection?.saveData)makeChart();preload(1)};
+  const warm=()=>{if(!chart&&!navigator.connection?.saveData)makeChart()};
   if('requestIdleCallback'in window)requestIdleCallback(warm,{timeout:1600});else setTimeout(warm,600)
  }
 }

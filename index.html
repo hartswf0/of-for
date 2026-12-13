@@ -273,10 +273,103 @@ output{color:var(--red)}
  #pulse span{font-size:min(3.6svh,16px)}
  #pulse div{padding:0 4%}
 }
+#grain{position:fixed}
+#compass{position:fixed}
+#compass[inert]{visibility:hidden}
+#compass.reading:before{content:'';position:absolute;inset:-10vh -20vw -12px;z-index:-1;background:linear-gradient(var(--paper) 70%,#fff1d9eb 84%,#fff1d900)}
+#stage[hidden]{display:none}
+#approach{position:relative;isolation:isolate;background:var(--paper)}
+#opening{height:100svh;min-height:370px;position:relative;overflow:hidden}
+#harbor{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#opening #cover{top:7.4%;width:100%}
+#opening #cover svg{width:min(58vw,88svh);margin-bottom:1.1svh}
+#opening h1{font-size:min(3.75vw,5.15svh)}
+#opening #begin{bottom:1.7svh;background:radial-gradient(ellipse closest-side,#fff1d9 56%,#fff1d900 98%);text-shadow:0 0 5px var(--paper),0 0 6px var(--paper);padding:14px 36px 5px}
+#opening #begin span{font-size:clamp(17px,2.6svh,26px)}
+.leaf{position:relative;margin:0 auto;padding:clamp(76px,11svh,148px) 0 0;width:min(89%,1080px);text-align:center}
+.leaf h2{margin:.28em auto;font-size:clamp(40px,5vw,76px);text-wrap:balance;line-height:1.03}
+.leaf small{color:var(--red);letter-spacing:.11em;text-wrap:balance;display:block}
+.leaf .pitch,#transfer>p{font-size:clamp(21px,2vw,29px);line-height:1.31;max-width:43ch;margin:.9em auto;text-wrap:pretty}
+#duet{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:1.4em 0 .5em}
+#duet button{display:flex;flex-direction:column;align-items:center;font-size:clamp(19px,1.6vw,25px);color:var(--ink)}
+#duet strong{font-size:1.85em;font-weight:400;letter-spacing:-.04em}
+#duet canvas{width:100%;aspect-ratio:2.28;display:block;margin-bottom:.7em}
+#duet span{max-width:29ch;margin:.38em 0;text-wrap:pretty}
+#duet button i,.questions i{color:var(--sea)}
+#duet button+button i,.questions p+p i{color:var(--red)}
+#duet em,#restore,#joinJo,#quick button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+#duet em{display:block;padding:.44em 0;margin-top:auto}
+#duet button:hover em,#duet button[aria-pressed=true] em,#restore{color:var(--red)}
+#fitResult{min-height:4.4em;padding:1em 0;line-height:1.32;font-style:italic;color:var(--sea);max-width:42ch;margin:0 auto;text-wrap:balance}
+#restore{font-size:.87em}
+#lamp{display:block;width:clamp(103px,14vw,160px);margin:0 auto 1.3em}
+#definition{padding-top:6svh}
+#definition .pitch{max-width:49ch}
+#clauses{list-style:none;padding:0;margin:0;text-align:left;position:relative}
+.readingKey,#clauses li{display:grid;grid-template-columns:3.1em .94fr 1.2fr;align-items:baseline;gap:0 3%;text-align:left;position:relative}
+.readingKey{margin:2.25em 0 .62em}
+.readingKey h3{grid-column:2;font-size:1.42em;font-weight:400;font-style:italic;margin:0}
+.readingKey em{color:var(--sea)}
+#clauses li{border-top:1px solid var(--line);padding:1.2em 0;line-height:1.35}
+#clauses .num{font-size:1.24em;color:var(--red);text-align:right}
+#clauses .original{font-size:clamp(21px,1.93vw,27px);font-style:italic;line-height:1.24}
+#clauses li:last-child .original:after{content:'”'}
+#clauses strong{display:block;margin:0 0 .26em;color:var(--sea);font-weight:400;font-size:1.17em}
+#definition .sourceNote,#transfer .caveat{font-size:clamp(16px,1.38vw,19px);line-height:1.4;font-style:italic;color:var(--sea);max-width:65ch;margin:1.5em auto 0;text-wrap:balance}
+#definition .sourceNote{border-top:1px solid var(--line);max-width:none;margin-top:0;padding:1.35em 6% 0}
+#transfer{padding-top:17svh;padding-bottom:10svh}
+#transfer:before{content:'';position:absolute;top:5svh;height:8svh;border-left:2px solid var(--signal);transform:skewX(-24deg)}
+.questions{display:flex;max-width:760px;margin:2em auto;align-items:stretch;font-size:clamp(20px,1.88vw,28px)}
+.questions p{flex:1;text-align:right;padding:0 1.1em;text-wrap:balance}
+.questions p+p{border-left:1px solid var(--line);text-align:left}
+.questions i{display:block;font-size:1.32em;margin-bottom:.27em}
+#joinJo{margin:1.45em 0 0;color:var(--red);font-style:italic;font-size:1.2em}
+#quick{display:flex;gap:1.7em;padding:.32em 5%;font-size:17px;color:var(--sea);border-bottom:1px solid var(--line)}
+@media(max-aspect-ratio:1/1){
+ #opening #cover{top:13%}
+ #opening #cover svg{width:min(84vw,73svh);margin-bottom:.7em}
+ #opening h1{font-size:min(7.4vw,5svh);max-width:17ch}
+}
+@media(max-width:740px){
+ .leaf{width:90%;font-size:18px}
+ .leaf small{font-size:11px}
+ .leaf h2{font-size:clamp(33px,8.7vw,51px);margin:.45em auto}
+ .leaf .pitch,#transfer>p{font-size:clamp(19px,4.8vw,23px);text-wrap:balance}
+ #duet{gap:5%;margin-top:1.3em}
+ #duet button{font-size:clamp(16px,4.44vw,20px);line-height:1.27;text-align:left;align-items:flex-start}
+ #duet strong{font-size:1.5em}
+ #duet canvas{margin-bottom:.55em}
+ #duet em{padding:.75em 0}
+ #fitResult{padding-top:.5em;font-size:17px}
+ #clauses li,.readingKey{grid-template-columns:1.7em 1fr;gap:0 3%}
+ #clauses li{padding:.96em 0}
+ #clauses .num{font-size:1.05em}
+ #clauses li div{grid-column:2;margin-top:.65em}
+ #clauses strong{font-size:1.05em;margin:0 0 .18em}
+ .readingKey{margin:1.8em 0 .5em}.readingKey em{display:none}
+ .questions{font-size:18px}.questions p{padding:0 .68em 0 0}.questions p+p{padding:0 0 0 .68em}
+ #transfer .caveat{font-size:16px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #opening #cover{top:6%}
+ #opening #cover svg{width:67svh}
+ #opening #begin{bottom:0;font-size:18px}
+}
+#continuous{display:none}
+.thread{font-size:clamp(24px,2.5vw,38px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;max-width:38ch;margin:0 auto 1em}
+#definition .pitch+.lampReading{margin-top:.5em}
+#definition .lampReading{font-size:clamp(19px,1.75vw,26px);max-width:55ch}
+@media(max-width:740px){
+ #continuous{display:block;margin:1.45em .3em;text-align:left;font-size:clamp(21px,5.6vw,27px);font-style:italic;line-height:1.34}
+ #continuous span{color:var(--red);font-style:normal;font-size:.86em}
+ .readingKey,#clauses .original{display:none}
+ #clauses li div{margin-top:0}
+ #definition .lampReading{margin:1.8em 0 1.35em}
+}
 </style></head><body>
-<main id="stage">
-<canvas id="world" aria-hidden="true"></canvas>
-<header id="cover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 934 252" fill="#052d2e" role="img" aria-label="OF/FOR">
+<article id="approach" aria-label="The OF/FOR framework">
+ <header id="opening">
+  <div id="cover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 934 252" fill="#052d2e" role="img" aria-label="OF/FOR">
 <defs>
 <path id="o" fill-rule="evenodd" d="M98 27C159 27 193 73 193 122C193 182 153 222 97 222C41 222 3 181 3 125C3 68 44 27 98 27ZM91 38C55 38 39 73 39 113C39 165 62 211 105 211C142 211 157 177 157 136C157 84 135 38 91 38Z"/>
 <path id="f" d="M187 30H323Q328 30 329 35L332 68Q332 74 326 72C316 47 309 39 280 39H250Q243 39 243 47V111H277Q301 111 302 91Q303 86 307 87Q311 87 311 92V143Q311 148 307 148Q303 148 302 143Q298 121 276 121H243V192Q243 207 266 209C273 210 273 218 266 218H187Q181 218 182 213Q182 209 190 208Q210 207 210 193V55Q210 41 189 39Q180 38 182 33Q182 30 187 30Z"/>
@@ -285,20 +378,71 @@ output{color:var(--red)}
 <use href="#f" x="251"/><use href="#o" x="577"/>
 <path transform="translate(13 0)" fill-rule="evenodd" d="M748 30H831C867 30 885 48 885 77Q885 114 847 130L884 189Q895 207 909 209Q915 210 915 214Q915 218 911 218H869Q863 218 860 212L815 137H799V192Q799 207 818 209Q825 209 825 214Q825 218 820 218H748Q742 218 742 214Q742 209 751 208Q767 206 767 194V55Q767 40 748 39Q742 38 742 34Q742 30 748 30ZM799 127L814 127Q852 127 852 82Q852 39 816 39H805Q799 39 799 46Z"/>
 </svg>
-<h1>When does a map become a blueprint?</h1><p>Jo logs a feeling. The log shapes a memory.</p></header>
-<div id="caption" aria-live="polite" aria-atomic="true"><small></small><p></p></div>
-<div id="pulse" hidden><div><small>Mood</small><span></span></div><div><small>Motivation</small><span></span></div></div>
-<button id="threshold" hidden></button>
+<h1>When does a map become a blueprint?</h1></div>
+  <canvas id="harbor" role="img" aria-label="Jo follows a red line from a hillside town across a map and into a construction site."></canvas>
+  <button id="begin"><span>Follow the red line</span>↓</button>
+ </header>
+ <section id="roadStudy" class="leaf" aria-labelledby="roadTitle">
+  <small>One line · Two uses</small>
+  <h2 id="roadTitle">The road closes.<br>What should change?</h2>
+  <p class="pitch">Jo’s map still shows a way through. A surveyor and a road crew use the same red line.</p>
+  <div id="duet">
+   <button data-fit="1" aria-pressed="false">
+    <canvas id="planView" role="img" aria-label="A map of the harbor route"></canvas>
+    <strong>Model <i>of</i></strong>
+    <span>The surveyor uses the line to describe the road. The map must fit the world.</span>
+    <em>Redraw the map</em>
+   </button>
+   <button data-fit="2" aria-pressed="false">
+    <canvas id="roadView" role="img" aria-label="A barrier blocks the road to the harbor"></canvas>
+    <strong>Model <i>for</i></strong>
+    <span>The crew uses the line to rebuild the road. The world must fit the plan.</span>
+    <em>Reopen the road</em>
+   </button>
+  </div>
+  <div id="fitResult"><p aria-live="polite"></p><button hidden id="restore">Undo</button></div>
+ </section>
+ <section id="definition" class="leaf" aria-labelledby="definitionTitle">
+  <p class="thread">One symbol can do both jobs at once.<br>It can show us a world and teach us how to live in it.</p>
+  <svg id="lamp" viewBox="0 0 145 138" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
+   <g id="rays" stroke="#ca460e"></g>
+   <path d="M72 73C45 64 78 42 67 25C99 53 86 69 72 73Z" fill="#ef400c" stroke="#9a340f"/>
+   <path d="M73 71Q62 67 75 46Q83 65 73 71" fill="#fff1d9" stroke="none"/>
+   <path d="M72 67L72 85M61 80L83 80L82 91L62 91Z" stroke-width="3"/>
+   <path d="M33 88Q35 114 67 115L63 121L48 125V129H97V125L82 121L78 115Q110 114 112 88Z" fill="#087678" stroke-width="2"/>
+   <path d="M38 95Q71 103 107 95M40 99Q74 107 105 99M53 109Q74 115 92 109M54 126H90" stroke="#fff1d9"/>
+   <ellipse cx="72.5" cy="88" rx="40" ry="6" fill="#f9deb2" stroke-width="2"/><ellipse cx="72.5" cy="88" rx="33" ry="3" fill="currentColor"/>
+  </svg>
+  <small>Clifford Geertz · Religion as a Cultural System</small>
+  <h2 id="definitionTitle">What makes a symbol feel real?</h2>
+  <p class="pitch">Geertz defines religion in one sentence. Two questions guide our reading. What world does the practice describe? What response does it teach?</p>
+  <blockquote id="continuous">“A religion is <span>(1)</span> a system of symbols which acts to <span>(2)</span> establish powerful, pervasive, and long-lasting moods and motivations in men by <span>(3)</span> formulating conceptions of a general order of existence and <span>(4)</span> clothing these conceptions with such an aura of factuality that <span>(5)</span> the moods and motivations seem uniquely realistic.”</blockquote>
+  <p class="pitch lampReading">Consider his example of a Javanese mystic gazing at a lamp. The flame gives him a <i>model of</i> divine presence. Holding his gaze gives him a <i>model for</i> self-control.</p>
+  <div class="readingKey"><h3>“A religion is</h3><em>One reading of the lamp</em></div>
+  <ol id="clauses">
+   <li><span class="num">(1)</span><span class="original">a system of symbols which acts to</span><div><strong>A system of symbols</strong>The flame, the steady gaze and the ritual belong together. A visitor might see only a light.</div></li><li><span class="num">(2)</span><span class="original">establish powerful, pervasive, and long-lasting moods and motivations in men by</span><div><strong>Moods and motivations</strong>Calm colors the moment. The desire to keep his composure gives the mystic a goal, even when calm fades.</div></li><li><span class="num">(3)</span><span class="original">formulating conceptions of a general order of existence and</span><div><strong>An order of existence</strong>The mystic senses the divine in the world. In such a world, stillness can bring him closer to the divine.</div></li><li><span class="num">(4)</span><span class="original">clothing these conceptions with such an aura of factuality that</span><div><strong>An aura of factuality</strong>He steadies his gaze and feels a presence. The experience can make his belief feel like something he has witnessed.</div></li><li><span class="num">(5)</span><span class="original">the moods and motivations seem uniquely realistic.</span><div><strong>What feels uniquely realistic</strong>Imagine an insult the next morning. Holding back a sharp reply may now feel like the only sensible thing to do.</div></li>
+  </ol>
+  <p class="sourceNote">Clifford Geertz, “Religion as a Cultural System,” pp. 1–2 of the source scan. The lamp reading is an interpretation. The insult is an imagined test.</p>
+ </section>
+ <section id="transfer" class="leaf" aria-labelledby="testTitle">
+  <small>From the lamp to the screen</small>
+  <h2 id="testTitle">What can a gesture tell us?</h2>
+  <p>A mystic and a contestant both stare at a flame. One seeks composure. The other wants to win a bet. Could you tell by watching?</p>
+  <p>Now follow Jo to the ferry. Jo feels proud of her sister and sad to see her go. A mood log asks for one feeling.</p>
+  <div class="questions">
+   <p><i>Model of</i>How well does the label fit Jo’s goodbye?</p>
+   <p><i>Model for</i>How might the label shape what Jo remembers?</p>
+  </div>
+  <p class="caveat">We’re borrowing these questions to study interfaces. Jo is fictional. Treat each mood and motive as a guess to test.</p>
+  <button id="joinJo">Walk with Jo ↓</button>
+ </section>
+</article>
+
 <dialog id="directory" aria-label="City index">
  <div class="listHead"><button data-list="0" aria-pressed="true">Walk · 18</button><button data-list="1" aria-pressed="false">Phones · 30</button><button id="exitIndex" aria-label="Close index">Close ×</button></div>
+ <div id="quick"><button data-intro="roadStudy">Model of / for</button><button data-intro="definition">Five clauses</button></div>
  <div id="entries"></div>
 </dialog>
-<div id="labels"></div>
-<section id="inside" inert><div id="workspace"></div></section>
-<div id="paper" hidden><div id="folio"><img id="large" alt=""><div id="detail" hidden aria-hidden="true"></div><div id="words" hidden></div></div>
-<div id="reading"><button id="close">← Back</button><select id="vol" aria-label="Paper"></select><button id="text">Text</button><button id="lens">Zoom</button><a download id="savepdf" aria-label="Download PDF">⇩</a></div>
-<div id="turn"><button id="left" aria-label="Previous page">←</button><input id="leaves" aria-label="Paper page" type="range" min="1"><output id="leaf"></output><button id="right" aria-label="Next page">→</button></div>
-</div>
 <nav id="compass"><button id="home" aria-label="Return to the first view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 934 252" fill="#052d2e" role="img" aria-label="OF/FOR">
 <defs>
 <path id="oo" fill-rule="evenodd" d="M98 27C159 27 193 73 193 122C193 182 153 222 97 222C41 222 3 181 3 125C3 68 44 27 98 27ZM91 38C55 38 39 73 39 113C39 165 62 211 105 211C142 211 157 177 157 136C157 84 135 38 91 38Z"/>
@@ -309,10 +453,21 @@ output{color:var(--red)}
 <path transform="translate(13 0)" fill-rule="evenodd" d="M748 30H831C867 30 885 48 885 77Q885 114 847 130L884 189Q895 207 909 209Q915 210 915 214Q915 218 911 218H869Q863 218 860 212L815 137H799V192Q799 207 818 209Q825 209 825 214Q825 218 820 218H748Q742 218 742 214Q742 209 751 208Q767 206 767 194V55Q767 40 748 39Q742 38 742 34Q742 30 748 30ZM799 127L814 127Q852 127 852 82Q852 39 816 39H805Q799 39 799 46Z"/>
 </svg>
 </button><button id="overview" aria-expanded="false"><svg viewBox="0 0 28 28"><path d="M2 6L10 3L18 6L26 3V22L18 25L10 22L2 25Z M10 3V22 M18 6V25"/></svg><span>Map</span></button><button id="showIndex" aria-haspopup="dialog">Index</button></nav>
-<nav id="step"><button id="prev" aria-label="Previous building">←</button><button id="building"></button><button id="next" aria-label="Next building">→</button></nav>
-<button id="begin" aria-label="Walk with Jo. Scroll or press to start."><span>Walk with Jo</span>↓</button>
-<div id="mapLegend" hidden></div>
 <div id="grain"></div>
+<main id="stage">
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="caption" aria-live="polite" aria-atomic="true"><small></small><p></p></div>
+<div id="pulse" hidden><div><small>Mood</small><span></span></div><div><small>Motivation</small><span></span></div></div>
+<button id="threshold" hidden></button>
+
+<div id="labels"></div>
+<section id="inside" inert><div id="workspace"></div></section>
+<div id="paper" hidden><div id="folio"><img id="large" alt=""><div id="detail" hidden aria-hidden="true"></div><div id="words" hidden></div></div>
+<div id="reading"><button id="close">← Back</button><select id="vol" aria-label="Paper"></select><button id="text">Text</button><button id="lens">Zoom</button><a download id="savepdf" aria-label="Download PDF">⇩</a></div>
+<div id="turn"><button id="left" aria-label="Previous page">←</button><input id="leaves" aria-label="Paper page" type="range" min="1"><output id="leaf"></output><button id="right" aria-label="Next page">→</button></div>
+</div>
+<nav id="step"><button id="prev" aria-label="Previous building">←</button><button id="building"></button><button id="next" aria-label="Next building">→</button></nav>
+<div id="mapLegend" hidden></div>
 </main>
 <div id="distance" aria-hidden="true"></div>
 <noscript>Turn on JavaScript to walk through the city.</noscript>
@@ -785,8 +940,17 @@ let focusSheet,docImage;
 const studies=['Memory','Readiness','Achievement','Belonging','Place','Taste','Value','Desirability'];
 const story=['At the harbor I said goodbye to my sister. I felt proud and sad. Which feeling will the log keep?','I woke up rested. The ring says I should take it easy.','I slowed down to wait for a friend. The leaderboard counts every second.','I stopped seeing a friend’s posts. Have we grown apart?','I ask where people eat. I see the places that already have reviews.','I loved the meal. Then I saw two stars.','I look at the asking prices before I list my bike.','A quiet inbox tells me how many replies I received. Who saw the profile?'];
 const changes=['Tomorrow I might call it a bad day.','I look for signs of fatigue I missed.','Next time I might leave my friend behind.','I stop calling a friend I miss.','My visit adds another review to the busiest place.','I hesitate to recommend the restaurant.','My price becomes the next seller’s evidence.','I rewrite my profile for an audience I can’t see.'];
-const concepts=['A mark','A disposition','An order','A claim to fact','A reality'];
-const gloss=['A lamp marks the hour. A screen can give a feeling a shape.','Unease can color the whole evening. The desire to name it gives me something to do.','The scale suggests that every mixed feeling has a place on one line.','A precise position and a date can make a rough choice look settled.','I may remember the whole day in the terms I chose for one minute.'];
+const concepts=['A system of symbols','Moods and motivations','An order of existence','An aura of factuality','What feels uniquely realistic'];
+function logReading(j){
+ const label='“'+scales[S.score].toLowerCase()+'”';
+ return [
+  'A shape moves with my thumb. The label '+label+' and a date turn my goodbye into an entry.',
+  'Unease can color the evening. Wanting to understand it gives me a reason to check the log again.',
+  'The scale suggests that every feeling, even a mixed one, has a place on a single line. Do I agree?',
+  'I chose '+label+' in a hurry. When I see it in a dated chart, my guess looks like a measurement.',
+  'When I retell the goodbye, '+label+' may feel like the only honest account. What might my sister remember?'
+ ][j]
+}
 const snippet=['A definition in five parts','One flame, two uses','What was the aim?','What gave rise to it?','Why trust the mark?','A practiced world','Who takes part?','When nothing follows'];
 const questions=['What would you have to see twice to know whether a feeling lasts?','A mystic and a contestant both stare into a flame. What difference would a camera miss?','Describe the gesture. What did the person hope to accomplish?','Angry after a refusal. Determined to recover a drawing. Which could survive a change of mood?','When did someone first trust a display over a conflicting account? When did they refuse?','What does the person rehearse? What else could produce the same movement?','Compare a witness’s description with the participant’s. When does the difference matter?','Someone closes the app and returns to an earlier plan. What claim does that weaken?'];
 function present(i){
@@ -806,7 +970,7 @@ function present(i){
  case 2:{
   set(5,0,[.039,.166,.506,.517],'Five parts of Geertz’s definition arranged around a lamp',false);
   over=[[.50,.12],[.22,.36],[.8,.36],[.5,.58],[.5,.86]].map(([x,y],k)=>pin(k,x,y,concepts[k])).join('');
-  txt='<small>Clifford Geertz · '+(j+1)+' / 5</small>'+header(concepts[j])+p('“'+quote[j]+'”')+nums()+rsp(gloss[j])+action('see',+!S.see,S.see?'Return to the lamp':'Read the whole sentence');
+  txt='<small>From lamp to log · '+(j+1)+' / 5</small>'+header(concepts[j])+p('“'+quote[j]+'”')+nums()+rsp(logReading(j))+action('see',+!S.see,S.see?'Return to the lamp':'Read the whole sentence');
   if(S.see)txt=header('A religion is…')+'<p>'+quote.map((q,k)=>press('j',k,'('+ (k+1)+') '+q,'class="clause"')).join(' ')+'</p>'+action('see',0,'Return to the lamp');
   break
  }
@@ -1028,6 +1192,7 @@ function change(key,v){
  const saved=document.activeElement;
  if(key==='encounter'){S.case=encounters[v];S.pick=-1;S.thought=0}else S[key]=v;
  if(key==='group')S.pick=-1;
+ if(key==='detour')drawCompare();
  if(key==='pick'){const [n,j]=patterns[S.group].locs[v];S.case=n-1;S.j=j-1}
  if(key==='case'||key==='j'||key==='pick'){S.thought=0;if(key==='case')S.pick=-1}
  if(key==='fix')S.request=0;
@@ -1178,7 +1343,7 @@ document.fonts.ready.then(()=>{if($('#bench'))fitRoom()});
 // The same traveler, on the street and in the reading rooms.
 const directory=$('#directory'),pulse=$('#pulse'),portal=$('#threshold');
 const places=[
- 'Log a goodbye','Read the five signs','Question a gesture','Repair a mismatch',
+ 'Log a goodbye','Read the log in five parts','Question a gesture','Repair a mismatch',
  'Inspect a phone','Read the same mark twice','Test a motive','Compare three screens',
  'Ask before inferring','Trace a public claim','Question an AI reply','Count or order chairs',
  'Test a deadline','Build a crossing','Try the axle','Compare revisions',
@@ -1187,6 +1352,7 @@ const places=[
 const indexButtons=[...directory.querySelectorAll('[data-list]')];
 function listView(k){
  indexButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));
+ $('#quick').hidden=!!k;
  const list=$('#entries'),rows=k?screens.map(s=>[s.product,s.title]):STOPS.map((st,i)=>[st.site,places[i]]);
  list.innerHTML=rows.map(([name,task],i)=>'<button data-row="'+i+'"><small>'+num(i+1)+'</small><span>'+esc(name)+'<em>'+esc(task)+'</em></span><span>→</span></button>').join('');
  list.scrollTop=0;
@@ -1252,7 +1418,7 @@ function narrate(i){
  const phrase=cap.querySelector('p');
  phrase.textContent='“'+voice+'”';
  phrase.style.fontSize='';
- const maxY=H*.661-(i%3===1?321:305)*streetScale();
+ const maxY=staging.getBoundingClientRect().top+H*.661-(i%3===1?321:305)*streetScale();
  let size=parseFloat(getComputedStyle(phrase).fontSize);
  while(phrase.getBoundingClientRect().bottom>maxY&&size>16){size--;phrase.style.fontSize=size+'px'}
  pulse.querySelectorAll('span').forEach((s,k)=>s.textContent=k?motive:mood)
@@ -1425,19 +1591,100 @@ function paintStreet(locationX,z,baseY,joX,stride,fade,stop,zoom){
 }
 const ceilIndex=x=>Math.ceil(x/spacing);
 
+// The opening scrolls in ordinary document flow. Jo joins the fixed street at the end.
+const introduction=$('#approach'),staging=$('#stage'),topNav=$('#compass');
+const startPosition=()=>$('#distance').offsetTop;
+const onApproach=()=>scrollY<startPosition()-1;
+let landscape;
+function inkCover(){
+ const art=$('#harbor'),w=art.clientWidth,h=art.clientHeight;
+ if(art.width===round(w*D)&&art.height===round(h*D)&&landscape)return;
+ if(!landscape)landscape=plate(1600,1130,1.5,()=>{
+  seed=448;water();plan();blueprint();village();yard();lift(.14);
+  flag(80,293,33,1);flag(145,366,29,2);
+  trace(482,1268,0,paper,12);trace(482,1268,0,red,5.2);
+ });
+ art.width=round(w*D);art.height=round(h*D);
+ const g=art.getContext('2d'),n=clamp((1.38-w/h)/.84);
+ g.scale(D,D);
+ const sy=h*mix(.00096,.00078,n),y=h*mix(.687,.704,n);
+ const side=w*mix(.3125,.356,n),center=w-2*side;
+ const src=500;
+ function span(left,width,x,pixels){
+  g.drawImage(landscape,left*1.5,0,width*1.5,1695,x,y-700*sy,pixels,1130*sy)
+ }
+ span(0,src,0,side);span(500,600,side,center);span(1600-src,src,side+center,side);
+ const old=c;c=g;
+ c.lineCap=c.lineJoin='round';
+ walker(w*.55,y+(street(800+.05*w*600/center)-700)*sy,1.19,sy*mix(1.05,.89,n),red);
+ c=old;
+}
+function drawCompare(){
+ const map=plate(456,200,2,()=>{
+  seed=182;c.translate(-484,-571);plan();
+  let pts=[477,699,553,699,600,678,640,680,668,690];
+  pts.push(...(S.detour===1?[675,622,750,627,755,690]:[710,690]),770,690,820,669,910,681,960,659);
+  poly(pts,null,paper,18);poly(pts,null,red,5);
+  oval(550,699,7,deep,paper,2);oval(899,680,7,deep,paper,2);
+  if(S.detour===1){c.setLineDash([5,5]);line(676,691,749,691,rust,2);c.setLineDash([])}
+ });
+ const town=plate(456,200,2,()=>{
+  seed=84;
+  tower(75,111,.76,true);tower(365,110,.71);flag(363,44,30,2);
+  for(let j=0;j<7;j++){house(12+65*j,126+rand(-16,4),rand(.78,1));tree(21+65*j,130,rand(.66,1),true)}
+  for(let j=0;j<5;j++){
+   const y=133+11*j;
+   line(0,y,456,y,ink,.96);
+   for(let i=0;i<18;i++){let x=i*29-j%2*15;line(x,y,x-7,y+11,teal,.78)}
+  }
+  line(0,154,456,154,red,5);
+  if(S.detour!==2){
+   for(let x of [199,257]){line(x-9,160,x,116,ink,6);line(x+9,160,x,116,ink,5)}
+   box(178,115,100,21,paper,ink,2);
+   for(let x=178;x<270;x+=21)poly([x,135,x+10,116,x+19,116,x+9,135],red)
+  }
+  walker(S.detour===2?316:139,156,1.24,1.22,red)
+ });
+ for(const [el,im] of [[$('#planView'),map],[$('#roadView'),town]]){
+  el.width=im.width;el.height=im.height;el.getContext('2d').drawImage(im,0,0)
+ }
+ $('#planView').setAttribute('aria-label',S.detour===1?'The red line bends around the closure.':'The red line still goes straight through.');
+ $('#roadView').setAttribute('aria-label',S.detour===2?'The crew removed the barrier. Jo walks through.':'The barrier blocks the road.');
+ $('#fitResult p').textContent=['Try either change. Watch what stays put.','The line bends. The barrier stays. Jo can take the detour.','The barrier is gone. The line stays. Jo can walk straight through.'][S.detour];
+ $('#restore').hidden=S.detour===0;
+ for(const b of document.querySelectorAll('[data-fit]'))b.setAttribute('aria-pressed',String(+b.dataset.fit===S.detour))
+}
+function applyFit(value){
+ S.detour=value;drawCompare();if(room===4)room=0;tick()
+}
+function goIntro(el,instant=false){
+ if(mapOn)toggleMap(false);
+ window.scrollTo({top:el.offsetTop,behavior:instant||reduced.matches?'instant':'smooth'});
+}
+function teach(){
+ $('#rays').innerHTML=Array.from({length:29},(_,i)=>'<path d="M72 16v-'+(i%2?6:11)+'" transform="rotate('+(i-14)*8+' 72 55)"/>').join('');
+ for(const b of document.querySelectorAll('[data-fit]'))b.onclick=()=>applyFit(+b.dataset.fit);
+ for(const b of document.querySelectorAll('[data-intro]'))b.onclick=()=>{directory.close();goIntro($('#'+b.dataset.intro),true)};
+ $('#restore').onclick=()=>applyFit(0);
+ $('#begin').onclick=()=>goIntro($('#roadStudy'));
+ $('#joinJo').onclick=()=>go(.5);
+ drawCompare()
+}
+
 const world=$('#world'), ctx=world.getContext('2d',{alpha:false}), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let W=0,H=0,D=1,unit,raf=0,room=0,cam,scene,zoomCache=0,current=0;
-const screen=$('#inside'),cap=$('#caption'),cover=$('#cover'),labels=$('#labels'),step=$('#step'),legend=$('#mapLegend');
+const screen=$('#inside'),cap=$('#caption'),labels=$('#labels'),step=$('#step'),legend=$('#mapLegend');
 let mapOn=false;
 const num=i=>String(i).padStart(2,'0');
 const ease=(t,a,b)=>ramp(t,a,b);
 const streetScale=()=>min(W/278,H/(H<520?796:700));
-const routePos=()=>clamp(scrollY/unit,0,18);
+const routePos=()=>clamp(.5+(scrollY-startPosition())/unit,.5,18);
 function resize(){
- W=world.clientWidth;H=world.clientHeight;D=min(devicePixelRatio||1,2,2900/W);world.width=W*D;world.height=H*D;
- const old=unit,progress=old?scrollY/old:0;unit=max(890,H*1.86);
- $('#distance').style.height=18*unit+innerHeight+'px';
- if(old&&abs(old-unit)>1)window.scrollTo(0,progress*unit);
+ W=document.documentElement.clientWidth;H=innerHeight;D=min(devicePixelRatio||1,2,2900/W);world.width=W*D;world.height=H*D;
+ const old=unit,progress=old?view:0;unit=max(890,H*1.86);
+ $('#distance').style.height=17.5*unit+innerHeight+'px';
+ if(old&&progress>=.5&&abs(old-unit)>1&&!onApproach())window.scrollTo(0,startPosition()+(progress-.5)*unit);
+ inkCover();
  const tile=plate(230,230,1,()=>{
   seed=33;const t=c.createImageData(230,230);
   for(let i=0;i<t.data.length;i+=4){t.data[i]=81;t.data[i+1]=42;t.data[i+2]=17;t.data[i+3]=rand()**6*43+rand()**15*18}
@@ -1457,8 +1704,14 @@ function measure(i,Z,aperture,t,part){
 function overview(){return {u:PW*.5,v:PH*.5+(W<=H?H*.165/(W/PW):0),z:min(W/PW,H*(W<=H?.51:.81)/PH),open:0,hero:0,i:0,t:0,part:0}}
 
 let view=0,viewKey=-1,readyForWork=false;
-const home=$('#home'),startButton=$('#begin');
+const home=$('#home');
 function stepTo(direction){
+ if(onApproach()||direction<0&&routePos()<.75){
+  const anchors=[0,...['#roadStudy','#definition','#transfer'].map(id=>$(id).offsetTop),startPosition()];
+  const here=scrollY,goal=direction>0?anchors.find(y=>y>here+4):anchors.reverse().find(y=>y<here-4);
+  if(goal!==undefined)window.scrollTo({top:here+clamp(goal-here,-H*1.02,H*1.02),behavior:reduced.matches?'instant':'smooth'});
+  return
+ }
  const n=round(routePos()*2);
  go(n===36&&direction===1?0:(n+direction)*.5)
 }
@@ -1473,6 +1726,19 @@ function preload(i){
 }
 function render(){
  raf=0;
+ const before=onApproach()&&!mapOn,delta=before?startPosition()-scrollY:0;
+ introduction.inert=mapOn||!bookPanel.hidden;
+ staging.hidden=delta>=H;
+ staging.inert=delta>H*.5;
+ staging.style.transform=delta?'translate3d(0,'+delta+'px,0)':'';
+ topNav.classList.toggle('reading',before&&scrollY>H*.53);
+ home.style.visibility=before&&scrollY<H*.63?'hidden':'visible';
+ if(staging.hidden){
+  if(viewKey!==-1){
+   $('#overview span').textContent='Map';$('#overview').setAttribute('aria-expanded','false');$('#showIndex').hidden=false;
+  }
+  view=0;readyForWork=false;cam=null;viewKey=-1;return
+ }
  let pos=routePos();
  if(reduced.matches)pos=round(pos*2)/2;
  let nearest=round(pos*2)/2;
@@ -1480,9 +1746,9 @@ function render(){
  const entry=part===1?0:1-ramp(f,.115,.34),exit=ramp(f,.652,.89);
  const open=entry+exit;
  const i=open>.56&&entry?part-1:part;
- const hero=part===1?1-ramp(f,.06,.33):0;
+ 
  const walking=1-ramp(open,.02,.58);
- const heroOn=hero>.46,inside=open>.56;
+ const inside=open>.56;
  view=nearest;current=i;
  readyForWork=open>.81&&!mapOn&&bookPanel.hidden;
  c=ctx;c.setTransform(D,0,0,D,0,0);c.lineCap=c.lineJoin='round';
@@ -1496,17 +1762,16 @@ function render(){
   end();showLabels(K,1)
  }else if(open<1){
   const pace=ramp(f,.135,.50),stepX=(part-1+pace)*spacing;
-  const heroZ=min(W/456,H/830),streetZ=streetScale();
-  const z=mix(streetZ,heroZ,hero);
+  const z=streetScale();
   const X=part===1?spacing:stepX;
-  const baseY=H*mix(.661,.796,hero);
+  const baseY=H*.661;
   const swing=mix(-79,2,ramp(f,.562,.78));
   const jx=mix((part-1)*spacing,part*spacing+swing,pace);
-  const jo=part===1?X+swing-52*hero:jx;
+  const jo=part===1?X+swing:jx;
   const scale=z*Math.pow(2.3,open);
   const y=mix(baseY,H*.58,open);
-  paintStreet(X,scale,y,jo,(jo-250)*.099,hero,i,open);
-  cam={u:X,z:scale,baseY:y,hero,open};
+  paintStreet(X,scale,y,jo,(jo-250)*.099,0,i,open);
+  cam={u:X,z:scale,baseY:y,open};
  }
  if(!mapOn&&open>.055){
   const i=entry?part-1:part;
@@ -1519,14 +1784,11 @@ function render(){
  }
  screen.inert=!readyForWork;
  screen.style.visibility=open>.23&&!mapOn?'visible':'hidden';
- const alpha=walking*(1-hero);
+ const alpha=walking;
  cap.hidden=pulse.hidden=mapOn||alpha<.03;
  if(alpha>.01&&!mapOn){narrate(part);cap.style.opacity=pulse.style.opacity=alpha}
- cover.style.opacity=hero;cover.hidden=mapOn||hero<.01;
- startButton.hidden=mapOn||!heroOn;
- home.style.visibility=heroOn&&!mapOn?'hidden':'visible';
- step.hidden=mapOn||heroOn;
- const key=[part,i,inside,heroOn,mapOn,S.case].join(':');
+ step.hidden=mapOn;
+ const key=[part,i,inside,mapOn,S.case].join(':');
  if(key!==viewKey){
   viewKey=key;
   const name=STOPS[i-1].site;
@@ -1539,7 +1801,7 @@ function render(){
   $('#overview').setAttribute('aria-expanded',String(mapOn));
   labels.hidden=legend.hidden=!mapOn;
   $('#showIndex').hidden=mapOn;
-  if(!mapOn&&(!heroOn||i>1))preload(i);
+  if(!mapOn)preload(i);
  }
  portal.hidden=alpha<.86||mapOn;
  if(!portal.hidden){
@@ -1612,8 +1874,9 @@ function toggleMap(v){
 function go(n,instant=false){
  n=clamp(n,0,18);const wide=mapOn;
  if(wide)toggleMap(false);
- const jump=instant||wide||reduced.matches||abs(routePos()-n)>.8;
- window.scrollTo({top:n*unit,behavior:jump?'instant':'smooth'});tick()
+ const dest=n?startPosition()+(n-.5)*unit:0;
+ const jump=instant||wide||reduced.matches||abs(dest-scrollY)>1.4*unit;
+ window.scrollTo({top:dest,behavior:jump?'instant':'smooth'});tick()
 }
 function boot(){
  for(let i=1;i<=18;i++){
@@ -1623,7 +1886,7 @@ function boot(){
  $('#overview').onclick=()=>toggleMap(!mapOn);home.onclick=()=>go(0);
  $('#prev').onclick=()=>stepTo(-1);$('#next').onclick=()=>stepTo(1);
  $('#building').onclick=()=>go(current-(readyForWork?.5:0));portal.onclick=()=>go(current);
- startButton.onclick=()=>go(.5);
+ teach();
  // Settle only if the reader stops between views. Leave scroll and touch native.
  let settle=0,touching=false,lastPosition=0,direction=1;
  function onScroll(){
@@ -1631,10 +1894,10 @@ function boot(){
   const now=routePos();
   if(abs(now-lastPosition)>.0001)direction=now>lastPosition?1:-1;
   lastPosition=now;
-  if(touching||mapOn||directory.open||!bookPanel.hidden||reduced.matches)return;
+  if(onApproach()||touching||mapOn||directory.open||!bookPanel.hidden||reduced.matches)return;
   settle=setTimeout(()=>{
    const pos=routePos(),near=round(pos*2)/2;
-   if(!touching&&!mapOn&&!directory.open&&bookPanel.hidden&&abs(pos-near)>.106)go((direction>0?Math.ceil(pos*2):floor(pos*2))/2)
+   if(!onApproach()&&!touching&&!mapOn&&!directory.open&&bookPanel.hidden&&abs(pos-near)>.106)go((direction>0?Math.ceil(pos*2):floor(pos*2))/2)
   },280)
  }
  addEventListener('touchstart',()=>{touching=true;clearTimeout(settle)},{passive:true});
@@ -1658,7 +1921,7 @@ function boot(){
    const i=cityPath.findIndex(([x,y],i)=>i>0&&abs(x-px)<100&&py>y-167&&py<y+7);
    if(i>0)go(i-.5);return
   }
-  if(cam.open>.18)return;
+  if(onApproach()||cam.open>.18)return;
   const at=cam.u+(e.clientX-W/2)/cam.z;
   const target=round(at/spacing);
   if(abs(at-target*spacing)<90&&e.clientY>cam.baseY-275*cam.z&&e.clientY<cam.baseY){
@@ -1667,9 +1930,10 @@ function boot(){
     }else go(target-.5)
   }
  });
- resize();render();
+ resize();render();document.fonts.ready.then(tick);
+ if(window.ResizeObserver)new ResizeObserver(tick).observe(introduction);
  if(!one){
-  const warm=()=>{if(!chart&&!navigator.connection?.saveData)makeChart();preload(1)};
+  const warm=()=>{if(!chart&&!navigator.connection?.saveData)makeChart()};
   if('requestIdleCallback'in window)requestIdleCallback(warm,{timeout:1600});else setTimeout(warm,600)
  }
 }

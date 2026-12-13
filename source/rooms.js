@@ -73,8 +73,17 @@ let focusSheet,docImage;
 const studies=['Memory','Readiness','Achievement','Belonging','Place','Taste','Value','Desirability'];
 const story=['At the harbor I said goodbye to my sister. I felt proud and sad. Which feeling will the log keep?','I woke up rested. The ring says I should take it easy.','I slowed down to wait for a friend. The leaderboard counts every second.','I stopped seeing a friend’s posts. Have we grown apart?','I ask where people eat. I see the places that already have reviews.','I loved the meal. Then I saw two stars.','I look at the asking prices before I list my bike.','A quiet inbox tells me how many replies I received. Who saw the profile?'];
 const changes=['Tomorrow I might call it a bad day.','I look for signs of fatigue I missed.','Next time I might leave my friend behind.','I stop calling a friend I miss.','My visit adds another review to the busiest place.','I hesitate to recommend the restaurant.','My price becomes the next seller’s evidence.','I rewrite my profile for an audience I can’t see.'];
-const concepts=['A mark','A disposition','An order','A claim to fact','A reality'];
-const gloss=['A lamp marks the hour. A screen can give a feeling a shape.','Unease can color the whole evening. The desire to name it gives me something to do.','The scale suggests that every mixed feeling has a place on one line.','A precise position and a date can make a rough choice look settled.','I may remember the whole day in the terms I chose for one minute.'];
+const concepts=['A system of symbols','Moods and motivations','An order of existence','An aura of factuality','What feels uniquely realistic'];
+function logReading(j){
+ const label='“'+scales[S.score].toLowerCase()+'”';
+ return [
+  'A shape moves with my thumb. The label '+label+' and a date turn my goodbye into an entry.',
+  'Unease can color the evening. Wanting to understand it gives me a reason to check the log again.',
+  'The scale suggests that every feeling, even a mixed one, has a place on a single line. Do I agree?',
+  'I chose '+label+' in a hurry. When I see it in a dated chart, my guess looks like a measurement.',
+  'When I retell the goodbye, '+label+' may feel like the only honest account. What might my sister remember?'
+ ][j]
+}
 const snippet=['A definition in five parts','One flame, two uses','What was the aim?','What gave rise to it?','Why trust the mark?','A practiced world','Who takes part?','When nothing follows'];
 const questions=['What would you have to see twice to know whether a feeling lasts?','A mystic and a contestant both stare into a flame. What difference would a camera miss?','Describe the gesture. What did the person hope to accomplish?','Angry after a refusal. Determined to recover a drawing. Which could survive a change of mood?','When did someone first trust a display over a conflicting account? When did they refuse?','What does the person rehearse? What else could produce the same movement?','Compare a witness’s description with the participant’s. When does the difference matter?','Someone closes the app and returns to an earlier plan. What claim does that weaken?'];
 function present(i){
@@ -94,7 +103,7 @@ function present(i){
  case 2:{
   set(5,0,[.039,.166,.506,.517],'Five parts of Geertz’s definition arranged around a lamp',false);
   over=[[.50,.12],[.22,.36],[.8,.36],[.5,.58],[.5,.86]].map(([x,y],k)=>pin(k,x,y,concepts[k])).join('');
-  txt='<small>Clifford Geertz · '+(j+1)+' / 5</small>'+header(concepts[j])+p('“'+quote[j]+'”')+nums()+rsp(gloss[j])+action('see',+!S.see,S.see?'Return to the lamp':'Read the whole sentence');
+  txt='<small>From lamp to log · '+(j+1)+' / 5</small>'+header(concepts[j])+p('“'+quote[j]+'”')+nums()+rsp(logReading(j))+action('see',+!S.see,S.see?'Return to the lamp':'Read the whole sentence');
   if(S.see)txt=header('A religion is…')+'<p>'+quote.map((q,k)=>press('j',k,'('+ (k+1)+') '+q,'class="clause"')).join(' ')+'</p>'+action('see',0,'Return to the lamp');
   break
  }
@@ -316,6 +325,7 @@ function change(key,v){
  const saved=document.activeElement;
  if(key==='encounter'){S.case=encounters[v];S.pick=-1;S.thought=0}else S[key]=v;
  if(key==='group')S.pick=-1;
+ if(key==='detour')drawCompare();
  if(key==='pick'){const [n,j]=patterns[S.group].locs[v];S.case=n-1;S.j=j-1}
  if(key==='case'||key==='j'||key==='pick'){S.thought=0;if(key==='case')S.pick=-1}
  if(key==='fix')S.request=0;

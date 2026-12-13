@@ -1,26 +1,27 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fff1d9"><title>OF/FOR · A city in eighteen buildings</title><link rel="icon" href="data:image/svg+xml;base64,@ICO@">
 <style>@STYLE@</style></head><body>
+@APPROACH@
+<dialog id="directory" aria-label="City index">
+ <div class="listHead"><button data-list="0" aria-pressed="true">Walk · 18</button><button data-list="1" aria-pressed="false">Phones · 30</button><button id="exitIndex" aria-label="Close index">Close ×</button></div>
+ <div id="quick"><button data-intro="roadStudy">Model of / for</button><button data-intro="definition">Five clauses</button></div>
+ <div id="entries"></div>
+</dialog>
+<nav id="compass"><button id="home" aria-label="Return to the first view">@MARK2@</button><button id="overview" aria-expanded="false"><svg viewBox="0 0 28 28"><path d="M2 6L10 3L18 6L26 3V22L18 25L10 22L2 25Z M10 3V22 M18 6V25"/></svg><span>Map</span></button><button id="showIndex" aria-haspopup="dialog">Index</button></nav>
+<div id="grain"></div>
 <main id="stage">
 <canvas id="world" aria-hidden="true"></canvas>
-<header id="cover">@MARK@<h1>When does a map become a blueprint?</h1><p>Jo logs a feeling. The log shapes a memory.</p></header>
 <div id="caption" aria-live="polite" aria-atomic="true"><small></small><p></p></div>
 <div id="pulse" hidden><div><small>Mood</small><span></span></div><div><small>Motivation</small><span></span></div></div>
 <button id="threshold" hidden></button>
-<dialog id="directory" aria-label="City index">
- <div class="listHead"><button data-list="0" aria-pressed="true">Walk · 18</button><button data-list="1" aria-pressed="false">Phones · 30</button><button id="exitIndex" aria-label="Close index">Close ×</button></div>
- <div id="entries"></div>
-</dialog>
+
 <div id="labels"></div>
 <section id="inside" inert><div id="workspace"></div></section>
 <div id="paper" hidden><div id="folio"><img id="large" alt=""><div id="detail" hidden aria-hidden="true"></div><div id="words" hidden></div></div>
 <div id="reading"><button id="close">← Back</button><select id="vol" aria-label="Paper"></select><button id="text">Text</button><button id="lens">Zoom</button><a download id="savepdf" aria-label="Download PDF">⇩</a></div>
 <div id="turn"><button id="left" aria-label="Previous page">←</button><input id="leaves" aria-label="Paper page" type="range" min="1"><output id="leaf"></output><button id="right" aria-label="Next page">→</button></div>
 </div>
-<nav id="compass"><button id="home" aria-label="Return to the first view">@MARK2@</button><button id="overview" aria-expanded="false"><svg viewBox="0 0 28 28"><path d="M2 6L10 3L18 6L26 3V22L18 25L10 22L2 25Z M10 3V22 M18 6V25"/></svg><span>Map</span></button><button id="showIndex" aria-haspopup="dialog">Index</button></nav>
 <nav id="step"><button id="prev" aria-label="Previous building">←</button><button id="building"></button><button id="next" aria-label="Next building">→</button></nav>
-<button id="begin" aria-label="Walk with Jo. Scroll or press to start."><span>Walk with Jo</span>↓</button>
 <div id="mapLegend" hidden></div>
-<div id="grain"></div>
 </main>
 <div id="distance" aria-hidden="true"></div>
 <noscript>Turn on JavaScript to walk through the city.</noscript>
@@ -30,6 +31,7 @@
 const DATA=@DATA@;
 @INSTRUMENT@
 @STREET@
+@TEACH@
 @CAMERA@
 </script>
 <!-- @LICENSE@ -->

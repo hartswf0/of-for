@@ -1,7 +1,7 @@
 // The same traveler, on the street and in the reading rooms.
 const directory=$('#directory'),pulse=$('#pulse'),portal=$('#threshold');
 const places=[
- 'Log a goodbye','Read the five signs','Question a gesture','Repair a mismatch',
+ 'Log a goodbye','Read the log in five parts','Question a gesture','Repair a mismatch',
  'Inspect a phone','Read the same mark twice','Test a motive','Compare three screens',
  'Ask before inferring','Trace a public claim','Question an AI reply','Count or order chairs',
  'Test a deadline','Build a crossing','Try the axle','Compare revisions',
@@ -10,6 +10,7 @@ const places=[
 const indexButtons=[...directory.querySelectorAll('[data-list]')];
 function listView(k){
  indexButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));
+ $('#quick').hidden=!!k;
  const list=$('#entries'),rows=k?screens.map(s=>[s.product,s.title]):STOPS.map((st,i)=>[st.site,places[i]]);
  list.innerHTML=rows.map(([name,task],i)=>'<button data-row="'+i+'"><small>'+num(i+1)+'</small><span>'+esc(name)+'<em>'+esc(task)+'</em></span><span>→</span></button>').join('');
  list.scrollTop=0;
@@ -75,7 +76,7 @@ function narrate(i){
  const phrase=cap.querySelector('p');
  phrase.textContent='“'+voice+'”';
  phrase.style.fontSize='';
- const maxY=H*.661-(i%3===1?321:305)*streetScale();
+ const maxY=staging.getBoundingClientRect().top+H*.661-(i%3===1?321:305)*streetScale();
  let size=parseFloat(getComputedStyle(phrase).fontSize);
  while(phrase.getBoundingClientRect().bottom>maxY&&size>16){size--;phrase.style.fontSize=size+'px'}
  pulse.querySelectorAll('span').forEach((s,k)=>s.textContent=k?motive:mood)
