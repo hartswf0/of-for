@@ -1,7 +1,7 @@
 // The same traveler, on the street and in the reading rooms.
 const directory=$('#directory'),pulse=$('#pulse'),portal=$('#threshold');
 const places=[
- 'Log a goodbye','Read the log in five parts','Question a gesture','Repair a mismatch',
+ 'Log a goodbye','Read the log in five parts','Why compare a ritual and a log?','Repair a mismatch',
  'Inspect a phone','Read the same mark twice','Test a motive','Compare three screens',
  'Ask before inferring','Trace a public claim','Question an AI reply','Count or order chairs',
  'Test a deadline','Build a crossing','Try the axle','Compare revisions',
@@ -42,7 +42,7 @@ function episode(i){
  [3,'','',''],
  [0,'I wave as my sister’s ferry leaves. Can one color hold two feelings?','Proud and sad','Find words for goodbye'],
  [1,'Yesterday I chose ‘'+scales[S.score].toLowerCase()+'.’ Today it’s a bar in my history.','Uneasy about that label','Remember the whole day'],
- [4,'I add my sister to Favorites. Will I call her, or just see more of her?','Homesick','Stay close to my sister'],
+ [1,'Did I remember it that way before I saw the chart?','Unsure of my memory','Hear my sister’s version'],
  [18,'I head to the print shop. The trail looks clear in the photo. It’s closed.','Unsure of the way','Reach the print shop'],
  [n,a.question,a.notes[j][0],a.notes[j][1]],
  [n,a.heads[S.side],a.notes[j][S.side*2],a.notes[j][S.side*2+1]],

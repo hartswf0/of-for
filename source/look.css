@@ -272,3 +272,15 @@ output{color:var(--red)}
  #pulse span{font-size:min(3.6svh,16px)}
  #pulse div{padding:0 4%}
 }
+
+#bench.lesson{overflow:auto;overscroll-behavior:contain;justify-content:safe center}
+.lesson #readingDesk{line-height:1.37}
+.lesson #readingDesk h2{font-size:1.68em;line-height:1.1}
+.lesson #tag{font-size:max(16px,.8em)}
+#words{overscroll-behavior:contain;font-size:clamp(19px,2.1vw,24px)}
+#words h2{font-size:1.65em;line-height:1.1;margin:.35em 0 .8em}
+#words .fromBook{color:var(--sea);font-size:.9em;font-style:italic}
+#words blockquote{margin:.42em 0 1.2em;padding:0 0 0 .8em;border-left:2px solid var(--signal)}
+#words label{display:block;margin-top:1.3em;color:var(--sea)}
+#words textarea{height:4em}
+@media(max-height:470px){.lesson #readingDesk{font-size:17px}.lesson #readingDesk h2{font-size:1.38em}}

@@ -34,7 +34,7 @@ let view=0,viewKey=-1,readyForWork=false;
 const home=$('#home');
 function stepTo(direction){
  if(onApproach()||direction<0&&routePos()<.75){
-  const anchors=[0,...['#roadStudy','#definition','#transfer'].map(id=>$(id).offsetTop),startPosition()];
+  const anchors=[0,...['#roadStudy','#definition','#five','#transfer'].map(id=>$(id).getBoundingClientRect().top+scrollY),startPosition()];
   const here=scrollY,goal=direction>0?anchors.find(y=>y>here+4):anchors.reverse().find(y=>y<here-4);
   if(goal!==undefined)window.scrollTo({top:here+clamp(goal-here,-H*1.02,H*1.02),behavior:reduced.matches?'instant':'smooth'});
   return

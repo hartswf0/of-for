@@ -208,9 +208,15 @@ function tideLine(){
 function updateHarbor(){
  const el=$('#farewellScale'),value=scales[S.score];
  el.value=S.score;el.setAttribute('aria-valuetext',value);$('#farewellLabel').textContent=value;tideLine();
+ $('#entryExample').textContent='Jo chose “'+value.toLowerCase()+'.” The entry records her choice at the pier.';
+ const retelling=S.score<3?'“I was sad that day.” The pride drops out.':S.score>3?'“It was a happy day.” The sadness drops out.':'“I didn’t feel much.” Two strong feelings disappear.';
+ $('#laterExample').textContent='A week later she might say, '+retelling;
 }
 function illustrate(){
  twilight();crossing();
+ const start=$('#depart'),endScene=$('#goodbye');
+ start.width=endScene.width;start.height=endScene.height;
+ start.getContext('2d').drawImage(endScene,0,0);
  if(window.ResizeObserver)new ResizeObserver(tideLine).observe($('#tide'));
  else addEventListener('resize',tideLine);
  document.querySelectorAll('.seal').forEach(drawSeal);

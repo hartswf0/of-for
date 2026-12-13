@@ -3,7 +3,7 @@
 @APPROACH@
 <dialog id="directory" aria-label="City index">
  <div class="listHead"><button data-list="0" aria-pressed="true">Walk · 18</button><button data-list="1" aria-pressed="false">Phones · 30</button><button id="exitIndex" aria-label="Close index">Close ×</button></div>
- <div id="quick"><button data-intro="roadStudy">Model of / for</button><button data-intro="definition">Five clauses</button></div>
+ <div id="quick"><button data-intro="roadStudy">Model of / for</button><button data-intro="definition">The lamp</button><button data-intro="five">Five clauses</button><button data-intro="transfer">The mood log</button></div>
  <div id="entries"></div>
 </dialog>
 <nav id="compass"><button id="home" aria-label="Return to the first view">@MARK2@</button><button id="overview" aria-expanded="false"><svg viewBox="0 0 28 28"><path d="M2 6L10 3L18 6L26 3V22L18 25L10 22L2 25Z M10 3V22 M18 6V25"/></svg><span>Map</span></button><button id="showIndex" aria-haspopup="dialog">Index</button></nav>
@@ -16,7 +16,7 @@
 
 <div id="labels"></div>
 <section id="inside" inert><div id="workspace"></div></section>
-<div id="paper" hidden><div id="folio"><img id="large" alt=""><div id="detail" hidden aria-hidden="true"></div><div id="words" hidden></div></div>
+<div id="paper" hidden><div id="folio"><img id="large" alt=""><div id="detail" hidden aria-hidden="true"></div><div id="words" tabindex="0" role="region" aria-label="Reading text" hidden></div></div>
 <div id="reading"><button id="close">← Back</button><select id="vol" aria-label="Paper"></select><button id="text">Text</button><button id="lens">Zoom</button><a download id="savepdf" aria-label="Download PDF">⇩</a></div>
 <div id="turn"><button id="left" aria-label="Previous page">←</button><input id="leaves" aria-label="Paper page" type="range" min="1"><output id="leaf"></output><button id="right" aria-label="Next page">→</button></div>
 </div>

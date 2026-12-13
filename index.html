@@ -273,9 +273,21 @@ output{color:var(--red)}
  #pulse span{font-size:min(3.6svh,16px)}
  #pulse div{padding:0 4%}
 }
+
+#bench.lesson{overflow:auto;overscroll-behavior:contain;justify-content:safe center}
+.lesson #readingDesk{line-height:1.37}
+.lesson #readingDesk h2{font-size:1.68em;line-height:1.1}
+.lesson #tag{font-size:max(16px,.8em)}
+#words{overscroll-behavior:contain;font-size:clamp(19px,2.1vw,24px)}
+#words h2{font-size:1.65em;line-height:1.1;margin:.35em 0 .8em}
+#words .fromBook{color:var(--sea);font-size:.9em;font-style:italic}
+#words blockquote{margin:.42em 0 1.2em;padding:0 0 0 .8em;border-left:2px solid var(--signal)}
+#words label{display:block;margin-top:1.3em;color:var(--sea)}
+#words textarea{height:4em}
+@media(max-height:470px){.lesson #readingDesk{font-size:17px}.lesson #readingDesk h2{font-size:1.38em}}
 #grain{position:fixed}
 #compass{position:fixed}
-#compass[inert]{visibility:hidden}
+#compass[inert]{display:none}
 #compass.reading:before{content:'';position:absolute;inset:-10vh -20vw -12px;z-index:-1;background:linear-gradient(var(--paper) 70%,#fff1d9eb 84%,#fff1d900)}
 #stage[hidden]{display:none}
 #approach{position:relative;isolation:isolate;background:var(--paper)}
@@ -302,7 +314,7 @@ output{color:var(--red)}
 #duet button:hover em,#duet button[aria-pressed=true] em,#restore{color:var(--red)}
 #fitResult{min-height:4.4em;padding:1em 0;line-height:1.32;font-style:italic;color:var(--sea);max-width:42ch;margin:0 auto;text-wrap:balance}
 #restore{font-size:.87em}
-#definition{padding-top:6svh}
+#definition{padding-top:max(76px,10svh);scroll-margin-top:0}
 #definition .pitch{max-width:49ch}
 #clauses{list-style:none;padding:0;margin:0;text-align:left;position:relative}
 .readingKey,#clauses li{display:grid;grid-template-columns:3.1em .94fr 1.2fr;align-items:baseline;gap:0 3%;text-align:left;position:relative}
@@ -368,7 +380,7 @@ output{color:var(--red)}
 .scene{display:block;width:min(100%,920px);margin:0 auto 1.75em}
 #vigil{aspect-ratio:900/292}
 #goodbye{margin:1.8em auto .4em;aspect-ratio:900/356}
-#transfer{padding-top:10svh}
+#transfer{padding-top:max(72px,10svh)}
 #transfer:before{height:4.4svh;top:3svh}
 #farewell{width:min(97%,615px);margin:1.7em auto 2em}
 #farewell input{appearance:none;width:100%;margin:.35em 0 0;accent-color:var(--signal);background:linear-gradient(var(--signal),var(--signal)) center / 100% 3px no-repeat;cursor:ew-resize}
@@ -412,6 +424,34 @@ output{color:var(--red)}
  #tide #farewell{width:89%}
  #duet:before{left:47.4%;width:5.2%;margin-top:15.77%;aspect-ratio:10}
 }
+
+/* The story precedes the terms. The numbered quotation stays intact at every width. */
+.leadIn{margin:0 auto clamp(72px,10vh,120px)}
+.leadIn p,.prose,#continuous{width:min(100%,35em);text-align:left;margin:1em auto;line-height:1.43;font-size:clamp(20px,1.87vw,26px);text-wrap:pretty}
+.prose p+p{margin-top:.82em}
+#approach .prose i{color:var(--sea);margin-right:.24em}
+#approach .prose p+p+p i{color:var(--red)}
+#approach .leaf h2{max-width:21ch;font-size:clamp(34px,4.1vw,62px);line-height:1.08}
+#five{padding-top:max(84px,12vh)}
+#continuous{display:block;border-left:2px solid var(--signal);padding-left:1em;font-style:italic}
+#continuous span{color:var(--red);font-style:normal;font-size:.88em}
+#definition .sourceNote{padding:0;border:0;max-width:54ch;margin:1em auto 2em}
+#clauses{max-width:890px;margin:auto}
+#clauses li{line-height:1.38}
+#quick{flex-wrap:wrap;gap:0 1.1em}
+#clauses,#tide{scroll-margin-top:80px}
+#depart{aspect-ratio:900/356}
+#transfer .questions{text-wrap:pretty;line-height:1.34}
+@media(min-width:741px){
+ #clauses li{grid-template-columns:2em 20% 1fr;font-size:clamp(20px,1.8vw,25px)}
+}
+@media(max-width:740px){
+ .leadIn p,.prose,#continuous{font-size:clamp(19px,5.1vw,22px)}
+ #continuous{padding-left:.65em}
+ #transfer .questions{display:block;margin:1em auto}
+ #transfer .questions p{text-align:left;padding:.66em 0;border:0;border-top:1px solid var(--line);text-wrap:pretty;font-size:19px}
+ #transfer .questions i{display:inline;margin-right:.45em;font-size:1.12em}
+}
 </style></head><body>
 <article id="approach" aria-label="The OF/FOR framework">
  <header id="opening">
@@ -429,6 +469,13 @@ output{color:var(--red)}
   <button id="begin"><span>Follow the red line</span>↓</button>
  </header>
  <section id="roadStudy" class="leaf" aria-labelledby="roadTitle">
+  <div class="leadIn">
+   <canvas id="depart" class="scene" role="img" aria-label="Jo waves to her sister as the ferry leaves the harbor."></canvas>
+   <h2>What will Jo remember?</h2>
+   <p>Jo watches her sister leave on the ferry. She feels proud of her sister and sad to see her go.</p>
+   <p>Her phone asks her to rate the moment. A week later, she looks back at the score. <strong>Will the score change how she tells the story?</strong></p>
+   <p>To see how a record can become a guide, look at the red line on Jo’s map.</p>
+  </div>
   <small>One line · Two uses</small>
   <h2 id="roadTitle">The road closes.<br>What should change?</h2>
   <p class="pitch">Jo’s map still shows a way through. A surveyor and a road crew use the same red line.</p>
@@ -449,24 +496,35 @@ output{color:var(--red)}
   <div id="fitResult"><p aria-live="polite"></p><button hidden id="restore">Undo</button></div>
  </section>
  <section id="definition" class="leaf" aria-labelledby="definitionTitle">
-  <p class="thread">One symbol can do both jobs at once.<br>It can show us a world and teach us how to live in it.</p>
-  <canvas id="vigil" class="scene" role="img" aria-label="The red road becomes a line of sight. A mystic watches an oil lamp as the city settles into night."></canvas>
-  <small>Clifford Geertz · Religion as a Cultural System</small>
-  <h2 id="definitionTitle">What makes a symbol feel real?</h2>
-  <p class="pitch">Geertz defines religion in one sentence. What world does a practice describe? What response does it teach?</p>
-  <blockquote id="continuous">“A religion is <span>(1)</span> a system of symbols which acts to <span>(2)</span> establish powerful, pervasive, and long-lasting moods and motivations in men by <span>(3)</span> formulating conceptions of a general order of existence and <span>(4)</span> clothing these conceptions with such an aura of factuality that <span>(5)</span> the moods and motivations seem uniquely realistic.”</blockquote>
-  <p class="pitch lampReading">A Javanese mystic gazes at a lamp. In the flame he sees divine presence, a <i>model of</i> his world. His steady gaze gives him a <i>model for</i> self-control.</p>
-  <div class="readingKey"><h3>“A religion is</h3><em>One reading of the lamp</em></div>
-  <ol id="clauses">
-   <li><span class="num">(1)</span><span class="original">a system of symbols which acts to</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>A system of symbols</strong>The flame, the steady gaze and the ritual belong together. A visitor might see only a light.</div></li><li><span class="num">(2)</span><span class="original">establish powerful, pervasive, and long-lasting moods and motivations in men by</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>Moods and motivations</strong>Calm colors the moment. The desire to keep his composure gives the mystic a goal, even when calm fades.</div></li><li><span class="num">(3)</span><span class="original">formulating conceptions of a general order of existence and</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>An order of existence</strong>The mystic senses the divine in the world. In such a world, stillness can bring him closer to the divine.</div></li><li><span class="num">(4)</span><span class="original">clothing these conceptions with such an aura of factuality that</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>An aura of factuality</strong>He steadies his gaze and feels a presence. The experience can make his belief feel like something he has witnessed.</div></li><li><span class="num">(5)</span><span class="original">the moods and motivations seem uniquely realistic.</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>What feels uniquely realistic</strong>Imagine an insult the next morning. Holding back a sharp reply may now feel like the only sensible thing to do.</div></li>
-  </ol>
-  <p class="sourceNote">Clifford Geertz, “Religion as a Cultural System,” pp. 1–2 of the source scan. The lamp reading is an interpretation. The insult is an imagined test.</p>
+  <p class="thread">A line can describe a road and guide a crew. Can a symbol do both jobs in a person’s life?</p>
+  <canvas id="vigil" class="scene" role="img" aria-label="A man watches the flame of an oil lamp at night."></canvas>
+  <h2 id="definitionTitle">What does he see in the flame?</h2>
+  <div class="prose">
+   <p>The anthropologist Clifford Geertz describes a Javanese mystic, a man from the island of Java in Indonesia. He fixes his gaze on a lamp.</p>
+   <p><i>Model of</i> He believes the divine is present in the world. As he watches the flame, he senses a hint of that presence.</p>
+   <p><i>Model for</i> He wants to live with composure. Keeping his gaze steady helps him practice controlling how he shows emotion.</p>
+   <p>The two uses reinforce each other. The glimpse of the divine gives him a reason to practice. The practice makes the belief feel real to him.</p>
+  </div>
+  <div id="five">
+   <h2>What is a system of symbols?</h2>
+   <div class="prose">
+    <p>A <strong>symbol</strong> is something people use to convey an idea. A red line can stand for a road. A steady gaze can express devotion.</p>
+    <p>A <strong>system</strong> connects symbols through shared ways of using them. The flame, the steady gaze and the ideal of self-control make sense together here.</p>
+    <p>Geertz uses this idea to define religion. Here is his sentence, followed by our reading of the lamp.</p>
+   </div>
+   <blockquote id="continuous">“A religion is <span>(1)</span> a system of symbols which acts to <span>(2)</span> establish powerful, pervasive, and long-lasting moods and motivations in men by <span>(3)</span> formulating conceptions of a general order of existence and <span>(4)</span> clothing these conceptions with such an aura of factuality that <span>(5)</span> the moods and motivations seem uniquely realistic.”</blockquote>
+   <p class="sourceNote">Clifford Geertz, “Religion as a Cultural System,” p. 16. The lamp appears on p. 17.</p>
+   <ol id="clauses"><li><span class="num">(1)</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>Symbols</strong>The flame and the steady gaze belong to a practice the man understands as a way to sense the divine.</div></li><li><span class="num">(2)</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>Mood and motivation</strong>He might feel calm. That is a mood. He wants to keep his composure even when he feels upset. That is a motivation.</div></li><li><span class="num">(3)</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>A view of the world</strong>He believes the divine can be present in ordinary life. A lamp can be a place to encounter it.</div></li><li><span class="num">(4)</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>Why it feels true</strong>He experiences something as he concentrates. To him, that experience can count as evidence for his belief.</div></li><li><span class="num">(5)</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>What feels natural</strong>Imagine someone insults him the next day. Restraint may now feel like the only fitting response. This is our example.</div></li></ol>
+  </div>
  </section>
  <section id="transfer" class="leaf" aria-labelledby="testTitle">
-  <small>From the lamp to the screen</small>
-  <h2 id="testTitle">What can a gesture tell us?</h2>
-  <p>A mystic and a contestant both stare at a flame. One seeks composure. The other wants to win a bet. Could you tell by watching?</p>
-  <p>At the pier, Jo waves. She’s proud of her sister and sad to see her go. The log asks for one feeling.</p>
+  <h2 id="testTitle">Why compare a ritual with a mood log?</h2>
+  <div class="prose">
+   <p>Geertz asks how a belief about the world can come to feel true through practice. We can ask a narrower question about a screen.</p>
+   <p><strong>Can the way we record an experience teach us how to interpret it later?</strong></p>
+   <p>A mood log makes no claim about the divine. It makes a smaller claim about feelings. It suggests that even Jo’s mixed goodbye fits somewhere on a line.</p>
+   <p>The slider, label and chart form a system. Jo picks a spot. The log gives it a name. On a dated chart, her quick judgment can look like a measurement.</p>
+  </div>
   <div id="tide">
   <canvas id="goodbye" class="scene" role="img" aria-label="Jo waves from the pier as her sister waves back from the departing ferry. The red line becomes the scale below."></canvas>
    <svg aria-hidden="true" fill="none" stroke-linecap="round"><path stroke="#fff1d9" stroke-width="5"/><path stroke="#ef400c" stroke-width="2.5"/></svg>
@@ -476,18 +534,22 @@ output{color:var(--red)}
    </div>
   </div>
   <label for="farewellScale" id="where">Where would you put the goodbye?</label>
-  <div class="questions">
-   <p><i>Model of</i>How well does the label fit Jo’s goodbye?</p>
-   <p><i>Model for</i>How might the label shape what Jo remembers?</p>
+  <div class="questions" aria-live="polite" aria-atomic="true">
+   <p><i>Model of</i><span id="entryExample"></span></p>
+   <p><i>Model for</i><span id="laterExample"></span></p>
   </div>
-  <p class="caveat">Jo is fictional. On this walk, treat each mood and motive as a guess to test.</p>
+  <div class="prose">
+   <p><strong>How could we tell?</strong> Ask Jo to tell the story before she opens the log. Then show her the entry and listen for what changes.</p>
+   <p>If she tells the same story both times, we have little evidence that the label guided her memory.</p>
+  </div>
+  <p class="caveat">Jo is fictional. Her possible moods and motives are questions to test. A tap alone cannot tell us what anyone felt.</p>
   <button id="joinJo">Walk with Jo ↓</button>
  </section>
 </article>
 
 <dialog id="directory" aria-label="City index">
  <div class="listHead"><button data-list="0" aria-pressed="true">Walk · 18</button><button data-list="1" aria-pressed="false">Phones · 30</button><button id="exitIndex" aria-label="Close index">Close ×</button></div>
- <div id="quick"><button data-intro="roadStudy">Model of / for</button><button data-intro="definition">Five clauses</button></div>
+ <div id="quick"><button data-intro="roadStudy">Model of / for</button><button data-intro="definition">The lamp</button><button data-intro="five">Five clauses</button><button data-intro="transfer">The mood log</button></div>
  <div id="entries"></div>
 </dialog>
 <nav id="compass"><button id="home" aria-label="Return to the first view"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 934 252" fill="#052d2e" role="img" aria-label="OF/FOR">
@@ -509,7 +571,7 @@ output{color:var(--red)}
 
 <div id="labels"></div>
 <section id="inside" inert><div id="workspace"></div></section>
-<div id="paper" hidden><div id="folio"><img id="large" alt=""><div id="detail" hidden aria-hidden="true"></div><div id="words" hidden></div></div>
+<div id="paper" hidden><div id="folio"><img id="large" alt=""><div id="detail" hidden aria-hidden="true"></div><div id="words" tabindex="0" role="region" aria-label="Reading text" hidden></div></div>
 <div id="reading"><button id="close">← Back</button><select id="vol" aria-label="Paper"></select><button id="text">Text</button><button id="lens">Zoom</button><a download id="savepdf" aria-label="Download PDF">⇩</a></div>
 <div id="turn"><button id="left" aria-label="Previous page">←</button><input id="leaves" aria-label="Paper page" type="range" min="1"><output id="leaf"></output><button id="right" aria-label="Next page">→</button></div>
 </div>
@@ -963,11 +1025,11 @@ async function showPlate(img,id,n){
  }
 }
 function paperName(k){
- return ({0:'Colere AI',1:'You Were on Time',2:'The illustrated critique',3:'Studio · revised',4:'Geertz · source scan',5:'The five clauses',6:'Model of / Model for',7:'Eight Diagrams',8:'Where Do I Stand?',9:'Geertz on Screen',10:'Two Readings',11:'Five Operations',12:'Pattern Atlas',13:'Reading the Tap',14:'Who Confirms Whom?',15:'Which Side Changes?',16:'Design notes',17:'Studio · original'})[k]
+ return ({0:'Colere AI',1:'You Were on Time',2:'The illustrated critique',3:'Studio · revised',4:'Geertz',5:'The five clauses',6:'Model of / Model for',7:'Eight Diagrams',8:'Where Do I Stand?',9:'Geertz on Screen',10:'Two Readings',11:'Five Operations',12:'Pattern Atlas',13:'Reading the Tap',14:'Who Confirms Whom?',15:'Which Side Changes?',16:'Design notes',17:'Studio · original'})[k]
 }
 const S=state,scales=['Very unpleasant','Unpleasant','Slightly unpleasant','Neutral','Slightly pleasant','Pleasant','Very pleasant'],encounters=[0,2,3,4,5,6,7,8];
 const versions=STOPS.flatMap((s,i)=>s.web.map((v,k)=>[v==='movie'?'OF-FOR-The-Line.mp4':v,s.site+' · '+s.ed[k]]));
-Object.assign(S,{case:0,j:0,side:0,mode:0,thought:0,lens:0,source:1,group:0,pick:-1,ai:0,voice:0,fix:0,arrive:3,time:0,bridge:0,cross:0,axle:0,drive:0,edit:0,revision:0,history:0,notes:{},recall:0,see:0,request:0});
+Object.assign(S,{case:0,j:0,side:0,mode:0,thought:0,lens:0,group:0,pick:-1,ai:0,voice:0,fix:0,arrive:3,time:0,bridge:0,cross:0,axle:0,drive:0,edit:0,revision:0,history:0,notes:{},recall:0,see:0,request:0});
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const choices=(key,options,label,sel=S[key])=>'<select data-key="'+key+'" aria-label="'+label+'">'+options.map((op,k)=>'<option value="'+k+'" '+(sel===k?'selected':'')+'>'+esc(op)+'</option>').join('')+'</select>';
 const pair=(a,b)=>'<div class="of"><b>Model of</b>'+esc(a)+'</div><div class="for"><b>Model for</b>'+esc(b)+'</div>';
@@ -998,8 +1060,17 @@ function logReading(j){
   'When I retell the goodbye, '+label+' may feel like the only honest account. What might my sister remember?'
  ][j]
 }
-const snippet=['A definition in five parts','One flame, two uses','What was the aim?','What gave rise to it?','Why trust the mark?','A practiced world','Who takes part?','When nothing follows'];
-const questions=['What would you have to see twice to know whether a feeling lasts?','A mystic and a contestant both stare into a flame. What difference would a camera miss?','Describe the gesture. What did the person hope to accomplish?','Angry after a refusal. Determined to recover a drawing. Which could survive a change of mood?','When did someone first trust a display over a conflicting account? When did they refuse?','What does the person rehearse? What else could produce the same movement?','Compare a witness’s description with the participant’s. When does the difference matter?','Someone closes the app and returns to an earlier plan. What claim does that weaken?'];
+// Selected passages from the eight scans in volume 4. Page numbers refer to print.
+const geertz=[
+ ['What is a symbol?', 'A symbol carries an idea. Even a number can do this.', 'The number 6, written, imagined, laid out as a row of stones, or even punched into the program tapes of a computer, is a symbol.'],
+ ['What does the lamp teach?', 'A Javanese mystic takes his experience as a hint of divine presence. Keeping his gaze steady also trains him to control how he shows emotion.', 'And the same self-discipline which rewards a Javanese mystic staring fixedly into the flame of a lamp with what he takes to be an intimation of divinity drills him in that rigorous control of emotional expression which is necessary to a man who would follow a quietistic style of life.'],
+ ['What persists?', 'A motive can persist across many occasions. One tap gives us little evidence of a lasting habit.', 'A motivation is a persisting tendency, a chronic inclination to perform certain sorts of acts and experience certain sorts of feeling in certain sorts of situations.'],
+ ['Mood or motive?', 'Jo feels sad because her sister left. She wants to call because she hopes to stay close.', 'We interpret motives in terms of their consummations, but we interpret moods in terms of their sources.'],
+ ['What is a perspective?', 'A perspective shapes what we notice and how we understand it.', 'But to speak of “the religious perspective” is, by implication, to speak of one perspective among others.'],
+ ['Why does it feel true?', 'For Geertz, taking part in a ritual can make a belief feel convincing.', 'For it is in ritual—that is, consecrated behavior—that this conviction that religious conceptions are veridical and that religious directives are sound is somehow generated.'],
+ ['Where does the comparison end?', 'People use symbols in many practices. Sharing a feature with a ritual does not make logging a mood religious.', 'Of course, all cultural performances are not religious performances, and the line between those that are and artistic, or even political, ones is often not so easy to draw in practice, for, like social forms, symbolic forms can serve multiple purposes.'],
+ ['What carries over?', 'What seems compelling during a ritual may feel different later. We can ask what lasts after Jo puts the phone away.', 'But religious belief in the midst of ritual, where it engulfs the total person, transporting him, so far as he is concerned, into another mode of existence, and religious belief as the pale, remembered reflection of that experience in the midst of everyday life are not precisely the same thing.']
+];
 function present(i){
  const j=S.j,n=S.case,a=screens[n],part=a.parts[j],note=a.notes[j],who=n+'-'+j;
  const cases=(ct=30)=>choices('case',screens.slice(0,ct).map((s,k)=>num(k+1)+'  '+s.product+' · '+s.title),'Screen');
@@ -1009,7 +1080,7 @@ function present(i){
  case 1:{
   let k=max(0,encounters.indexOf(n));
   set(8,k+1,[.033,.049,.967,.492],studies[k]+' · illustrated encounter',false);
-  txt=choices('encounter',encounters.map((id,r)=>r?screens[id].product:'Mood log'),'Encounter',k)+header(['Was it a bad day?','Do I feel rested?','Was it a good run?','Are we still close?','Where do locals eat?','Can I trust my taste?','What is it worth?','Was I rejected?'][k])+p(story[k]);
+  txt=choices('encounter',encounters.map((id,r)=>r?screens[id].product:'Mood log'),'Encounter',k)+header(['Can one label hold both?','Do I feel rested?','Was it a good run?','Are we still close?','Where do locals eat?','Can I trust my taste?','What is it worth?','Was I rejected?'][k])+p(story[k]);
   if(k===0)txt+='<div class="gauge">'+range('score',6,'How pleasant did it feel?')+'<output id="mood"></output></div><p class="fine" id="recap"></p>';
   else txt+=row('recall',['What I saw','What I might do'])+rsp(S.recall?changes[k]:screens[n].heads[0]);
   extra='<button data-book="7" data-page="'+k+'">Diagram</button>';break
@@ -1022,14 +1093,18 @@ function present(i){
   break
  }
  case 3:{
-  set(4,S.source,[.142,.057,.497,.95],'Original scan, left column, sheet '+(S.source+1));
-  txt='<small>Religion as a Cultural System</small>'+header(snippet[S.source])+choices('source',snippet.map((q,k)=>'Sheet '+(k+1)+' of 8'),'Source sheet')+p(questions[S.source])+memo('source-'+S.source,'My reading','One person sees … Another sees …');
+  set(4,1,[.506,.472,.90,.626],'A man from Java watches a lamp at night',false);
+  label='Read the passage · Geertz, p. 17';
+  txt=header('A lamp and a mood log')+
+   p('Geertz describes a mystic from Java, Indonesia. Watching the flame gives him a sense of divine presence. Holding his gaze steady trains him to control how he shows emotion.')+
+   p('Jo feels proud and sad. Her log says “'+scales[S.score].toLowerCase()+'.” She might learn to tell the story in the log’s terms.')+
+   rsp('Both practices can teach a response. To find out if the label guides Jo, ask how she remembers the goodbye.');
   break
  }
  case 4:{
-  set(6,1,[.05,.18,.95,.54],'A dam and its plan',false);
-  over=zone('detour',1,.51,.03,.47,.79,'Redraw the map')+zone('detour',2,.02,.03,.47,.79,'Rebuild the road');
-  txt=header('The road closes. What changes?')+p('A surveyor and a road crew carry the same drawing. Who should correct the mismatch?')+'<div class="actions">'+press('detour',1,'Redraw the map')+press('detour',2,'Reopen the road')+'</div>'+rsp(road())+p(['Use the plan or the structure.','Model of. The street is the evidence. The line must move.','Model for. The line is the instruction. The street must change.'][S.detour]);
+  set(6,1,[.05,.18,.95,.54],'A route on the map and the harbor road',false);label='Compare the dam and its plan';
+  over=zone('detour',1,.02,.03,.47,.92,'Redraw the map')+zone('detour',2,.51,.03,.47,.92,'Reopen the road');
+  txt=header('The road closes. What changes?')+p('A surveyor and a road crew carry the same drawing. Who should correct the mismatch?')+'<div class="actions">'+press('detour',1,'Redraw the map')+press('detour',2,'Reopen the road')+'</div>'+rsp(road())+p(['Try either change. What stays the same?','Model of. The street is the evidence. The line must move.','Model for. The line is the instruction. The street must change.'][S.detour]);
   if(S.detour)txt+='<div class="actions"><button data-map>See the street</button>'+press('detour',0,'Undo')+'</div>';break
  }
  case 5:{
@@ -1112,9 +1187,19 @@ function present(i){
  }}
  focusSheet={d,b,crop};
  let [x,y,r,h]=crop,[iw,ih]=d>=0?pages[d][1][b]:[PW,PH];
- const ratio=(r-x)*iw/((h-y)*ih);
+ const ratio=i===3?900/292:i===4?912/200:(r-x)*iw/((h-y)*ih);
  const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></svg>';
  $('#workspace').innerHTML='<div id="bench"><div id="artifact"><div id="visual" class="'+(inked?'tint':'')+'" style="--ratio:'+ratio+'"><div id="artpiece"><button class="picture" aria-label="'+esc(desc)+' · '+(d>=0?'See full paper':'Explore city')+'"><canvas></canvas></button>'+over+'</div></div><div id="tag"><button id="showPaper">'+icon+(label||paperName(d)+' · p. '+(b+1))+'</button>'+extra+'</div></div><div id="readingDesk">'+txt+'</div></div>';
+ // Reuse the two scenes from the opening. The source is available on demand.
+ if(i===3||i===4){
+  docImage=null;
+  const canvas=$('.picture canvas'),g=canvas.getContext('2d');
+  const art=i===3?[$('#vigil')]:[$('#planView'),$('#roadView')];
+  canvas.width=art[0].width*art.length;canvas.height=art[0].height;
+  art.forEach((im,k)=>g.drawImage(im,k*im.width,0));
+  if(i===3)$('#bench').classList.add('lesson');
+  fitRoom();return
+ }
  let img=d<0?chart:new Image();docImage=img;
  if(d>=0){
   const key='view'+d+'-'+b+({6:S.side?'R':'L',7:'j'+j,15:S.axle?'b':'a'}[i]||'');
@@ -1139,7 +1224,7 @@ function fitRoom(){
  const r=$('#readingDesk'),v=$('#visual'),a=$('#artpiece');
  let factor=1,limit=W<=H?.68:.98;
  f.style.setProperty('--fit',1);
- while(r.offsetHeight>f.clientHeight*limit&&factor>.65){factor-=.025;f.style.setProperty('--fit',factor)}
+ while(!f.classList.contains('lesson')&&r.offsetHeight>f.clientHeight*limit&&factor>.65){factor-=.025;f.style.setProperty('--fit',factor)}
  const aspect=+v.style.getPropertyValue('--ratio');
  const art=$('#artifact'),tag=$('#tag');
  art.style.flex='';art.style.height='';art.style.maxHeight='';
@@ -1176,16 +1261,6 @@ function paintSheet(){
   const w=el.width,h=el.height;
   g.lineWidth=w*.004;g.strokeStyle='#fff4db';g.beginPath();g.moveTo(.58*w,.84*h);g.lineTo(.92*w,.84*h);g.stroke();
   g.beginPath();g.fillStyle='#fa4918';g.arc(w*(.58+S.score*.34/6),.84*h,w*.015,0,TAU);g.stroke();g.fill();
- }
- if(room===4){
-  const q=el.width/1000;g.save();g.scale(q,q);
-  const bottom=el.height/q;rect(0,bottom-71,1000,71,'#0b2e3a');
-  g.strokeStyle='#ff714b';g.lineWidth=5;g.beginPath();g.moveTo(125,bottom-23);g.lineTo(403,bottom-23);
-  if(S.detour===1)g.bezierCurveTo(433,bottom-73,557,bottom-73,597,bottom-23);
-  else if(!S.detour)g.moveTo(597,bottom-23);
-  g.lineTo(870,bottom-23);g.stroke();
-  if(S.detour!==2){pathline(483,bottom-38,517,bottom-9,paper,4);pathline(517,bottom-38,483,bottom-9,paper,4)}
-  g.restore()
  }
  if(room===12){
   g.scale(im.width/480,im.height/652.8);g.translate(-x*480,134-y*652.8);
@@ -1298,10 +1373,10 @@ let volume=0,leaf=0,loupe=1,ox=0,oy=0,dragAt=null,lastBookTarget=null;
 paperList.innerHTML=pages.map((_,k)=>'<option value="'+k+'">'+paperName(k)+'</option>').join('');
 function openBook(id,n){
  const shot=$('#artpiece').getBoundingClientRect(),from=focusSheet;
- lastBookTarget=document.activeElement;bookPanel.hidden=false;lock();$('#words').hidden=true;
+ lastBookTarget=document.activeElement;bookPanel.hidden=false;lock();$('#words').hidden=true;$('#words').textContent='';
  $('#labels').inert=true;$('#inside').inert=true;$('#step').inert=true;$('#compass').inert=true;
  showLeaf(id,n);$('#close').focus({preventScroll:true});
- if(reduced.matches||id!==from.d||n!==from.b)return;
+ if(reduced.matches||room===3||room===4||id!==from.d||n!==from.b)return;
  const [w,h]=pages[id][1][n],area=folio.getBoundingClientRect(),fit=min(area.width/w,area.height/h);
  const [x,y,r,k]=from.crop;
  const pw=shot.width/(r-x),ph=shot.height/(k-y);
@@ -1309,21 +1384,25 @@ function openBook(id,n){
  sheetImg.animate([{transform:'translate('+tx+'px,'+ty+'px) scale('+z+')'},{transform:'none'}],{duration:530,easing:'cubic-bezier(.22,.67,.27,1)'});
 }
 function showLeaf(id,n){
+ const enterGeertz=id===4&&(volume!==4||!$('#words').hasChildNodes());
  volume=id;leaf=clamp(n,0,pages[id][1].length-1);
  let [w,h,text]=pages[id][1][leaf],len=pages[id][1].length;
  paperList.value=id;
- showPlate(sheetImg,id,leaf);sheetImg.alt=paperName(id)+' · page '+(leaf+1);
- $('#leaves').max=len;$('#leaves').value=leaf+1;$('#turn').hidden=len===1;
- $('#leaf').textContent=(leaf+1)+' / '+len;$('#left').disabled=!leaf;$('#right').disabled=leaf===len-1;
+ sheetImg.alt=paperName(id)+' · page '+(leaf+1);
+ $('#leaves').setAttribute('aria-valuetext',id===4?'Printed page '+(leaf+16):'Page '+(leaf+1));$('#leaves').max=len;$('#leaves').value=leaf+1;$('#turn').hidden=len===1;
+ $('#leaf').textContent=id===4?'p. '+(leaf+16)+' / 23':(leaf+1)+' / '+len;$('#left').disabled=!leaf;$('#right').disabled=leaf===len-1;
  $('#savepdf').hidden=one;$('#savepdf').href=baseDir+'books/'+pages[id][0];
- $('#text').hidden=!text||[7,8].includes(id);
+ $('#text').hidden=id!==4&&(!text||[7,8].includes(id));
+ if(enterGeertz)$('#words').hidden=false;
  if($('#text').hidden)$('#words').hidden=true;
  $('#words').textContent='';$('#words').scrollTop=0;setView();
  if(!$('#words').hidden)transcript();
 }
 function setView(){
  sheetImg.hidden=!$('#words').hidden;
- $('#text').textContent=sheetImg.hidden?'Image':'Text';$('#lens').hidden=sheetImg.hidden;
+ if(!sheetImg.hidden){if(!sheetImg.src||sheetImg.dataset.plate!=='pg'+volume+'-'+leaf)showPlate(sheetImg,volume,leaf)}
+ else $('#folio').classList.remove('pending');
+ $('#text').textContent=volume===4?(sheetImg.hidden?'Scan':'Passage'):(sheetImg.hidden?'Image':'Text');$('#lens').hidden=sheetImg.hidden;
  loupe=1;ox=oy=0;moveImg();
 }
 function moveImg(){
@@ -1360,7 +1439,7 @@ function closeBook(){
  let n=leaf,d=volume;
  bookPanel.hidden=true;$('#labels').inert=false;lock();$('#step').inert=false;$('#compass').inert=false;
  if(room===1&&((d===8&&n>=1)||d===7)){S.case=encounters[n-(d===8?1:0)];S.pick=-1;S.thought=0}
- if(room===3&&d===4)S.source=n;
+
  if([5,6,7,9].includes(room)){
   const id=([9,10,11].includes(d)&&n<10)?n:d===12&&n>=15&&n<45?n-15:d===13&&n>0?n-1:null;
   if(id!==null&&S.case!==id){S.case=id;S.thought=0;S.pick=-1}
@@ -1371,14 +1450,26 @@ function closeBook(){
  if(room){present(room);screen.inert=false;$('#showPaper').focus({preventScroll:true})}
  tick()
 }
+$('#words').oninput=e=>{
+ if(e.target.dataset.memo)S.notes[e.target.dataset.memo]=e.target.value
+};
 let bookText;
 async function transcript(){
  const target=$('#words');
+ if(volume===4){
+  const [title,meaning,words]=geertz[leaf];
+  target.innerHTML='<small>Clifford Geertz · p. '+(16+leaf)+'</small>'+header(title)+
+   '<p class="fromBook">Religion as a Cultural System · excerpt</p><blockquote>“'+esc(words)+'”</blockquote>'+
+   '<p class="fromBook">Our reading</p>'+p(meaning)+memo('source-'+leaf,'Optional note','What would you ask?');
+  target.scrollTop=0;
+  return
+ }
+ const selected=volume;
  target.textContent='Loading text…';
  try{
   bookText??=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(await loadPart('transcripts')),v=>v.charCodeAt(0))));
-  target.textContent=bookText[volume][leaf]
- }catch{target.textContent='Text unavailable. Select Image to return to the page.'}
+  if(selected===volume)target.textContent=bookText[volume][leaf]
+ }catch{if(selected===volume)target.textContent='Text unavailable. Select Image to return to the page.'}
 }
 $('#lens').onclick=()=>magnify();$('#text').onclick=()=>{$('#words').hidden=!$('#words').hidden;setView();if(!$('#words').hidden)transcript()};
 $('#close').onclick=closeBook;$('#leaves').oninput=e=>showLeaf(volume,e.target.value-1);
@@ -1390,7 +1481,7 @@ document.fonts.ready.then(()=>{if($('#bench'))fitRoom()});
 // The same traveler, on the street and in the reading rooms.
 const directory=$('#directory'),pulse=$('#pulse'),portal=$('#threshold');
 const places=[
- 'Log a goodbye','Read the log in five parts','Question a gesture','Repair a mismatch',
+ 'Log a goodbye','Read the log in five parts','Why compare a ritual and a log?','Repair a mismatch',
  'Inspect a phone','Read the same mark twice','Test a motive','Compare three screens',
  'Ask before inferring','Trace a public claim','Question an AI reply','Count or order chairs',
  'Test a deadline','Build a crossing','Try the axle','Compare revisions',
@@ -1431,7 +1522,7 @@ function episode(i){
  [3,'','',''],
  [0,'I wave as my sister’s ferry leaves. Can one color hold two feelings?','Proud and sad','Find words for goodbye'],
  [1,'Yesterday I chose ‘'+scales[S.score].toLowerCase()+'.’ Today it’s a bar in my history.','Uneasy about that label','Remember the whole day'],
- [4,'I add my sister to Favorites. Will I call her, or just see more of her?','Homesick','Stay close to my sister'],
+ [1,'Did I remember it that way before I saw the chart?','Unsure of my memory','Hear my sister’s version'],
  [18,'I head to the print shop. The trail looks clear in the photo. It’s closed.','Unsure of the way','Reach the print shop'],
  [n,a.question,a.notes[j][0],a.notes[j][1]],
  [n,a.heads[S.side],a.notes[j][S.side*2],a.notes[j][S.side*2+1]],
@@ -1848,9 +1939,15 @@ function tideLine(){
 function updateHarbor(){
  const el=$('#farewellScale'),value=scales[S.score];
  el.value=S.score;el.setAttribute('aria-valuetext',value);$('#farewellLabel').textContent=value;tideLine();
+ $('#entryExample').textContent='Jo chose “'+value.toLowerCase()+'.” The entry records her choice at the pier.';
+ const retelling=S.score<3?'“I was sad that day.” The pride drops out.':S.score>3?'“It was a happy day.” The sadness drops out.':'“I didn’t feel much.” Two strong feelings disappear.';
+ $('#laterExample').textContent='A week later she might say, '+retelling;
 }
 function illustrate(){
  twilight();crossing();
+ const start=$('#depart'),endScene=$('#goodbye');
+ start.width=endScene.width;start.height=endScene.height;
+ start.getContext('2d').drawImage(endScene,0,0);
  if(window.ResizeObserver)new ResizeObserver(tideLine).observe($('#tide'));
  else addEventListener('resize',tideLine);
  document.querySelectorAll('.seal').forEach(drawSeal);
@@ -1940,7 +2037,7 @@ function applyFit(value){
 }
 function goIntro(el,instant=false){
  if(mapOn)toggleMap(false);
- window.scrollTo({top:el.offsetTop,behavior:instant||reduced.matches?'instant':'smooth'});
+ window.scrollTo({top:el.getBoundingClientRect().top+scrollY,behavior:instant||reduced.matches?'instant':'smooth'});
 }
 function teach(){
  illustrate();
@@ -1988,7 +2085,7 @@ let view=0,viewKey=-1,readyForWork=false;
 const home=$('#home');
 function stepTo(direction){
  if(onApproach()||direction<0&&routePos()<.75){
-  const anchors=[0,...['#roadStudy','#definition','#transfer'].map(id=>$(id).offsetTop),startPosition()];
+  const anchors=[0,...['#roadStudy','#definition','#five','#transfer'].map(id=>$(id).getBoundingClientRect().top+scrollY),startPosition()];
   const here=scrollY,goal=direction>0?anchors.find(y=>y>here+4):anchors.reverse().find(y=>y<here-4);
   if(goal!==undefined)window.scrollTo({top:here+clamp(goal-here,-H*1.02,H*1.02),behavior:reduced.matches?'instant':'smooth'});
   return

@@ -5,6 +5,13 @@
   <button id="begin"><span>Follow the red line</span>↓</button>
  </header>
  <section id="roadStudy" class="leaf" aria-labelledby="roadTitle">
+  <div class="leadIn">
+   <canvas id="depart" class="scene" role="img" aria-label="Jo waves to her sister as the ferry leaves the harbor."></canvas>
+   <h2>What will Jo remember?</h2>
+   <p>Jo watches her sister leave on the ferry. She feels proud of her sister and sad to see her go.</p>
+   <p>Her phone asks her to rate the moment. A week later, she looks back at the score. <strong>Will the score change how she tells the story?</strong></p>
+   <p>To see how a record can become a guide, look at the red line on Jo’s map.</p>
+  </div>
   <small>One line · Two uses</small>
   <h2 id="roadTitle">The road closes.<br>What should change?</h2>
   <p class="pitch">Jo’s map still shows a way through. A surveyor and a road crew use the same red line.</p>
@@ -25,24 +32,35 @@
   <div id="fitResult"><p aria-live="polite"></p><button hidden id="restore">Undo</button></div>
  </section>
  <section id="definition" class="leaf" aria-labelledby="definitionTitle">
-  <p class="thread">One symbol can do both jobs at once.<br>It can show us a world and teach us how to live in it.</p>
-  <canvas id="vigil" class="scene" role="img" aria-label="The red road becomes a line of sight. A mystic watches an oil lamp as the city settles into night."></canvas>
-  <small>Clifford Geertz · Religion as a Cultural System</small>
-  <h2 id="definitionTitle">What makes a symbol feel real?</h2>
-  <p class="pitch">Geertz defines religion in one sentence. What world does a practice describe? What response does it teach?</p>
-  <blockquote id="continuous">@SENTENCE@</blockquote>
-  <p class="pitch lampReading">A Javanese mystic gazes at a lamp. In the flame he sees divine presence, a <i>model of</i> his world. His steady gaze gives him a <i>model for</i> self-control.</p>
-  <div class="readingKey"><h3>“A religion is</h3><em>One reading of the lamp</em></div>
-  <ol id="clauses">
-   @CLAUSES@
-  </ol>
-  <p class="sourceNote">Clifford Geertz, “Religion as a Cultural System,” pp. 1–2 of the source scan. The lamp reading is an interpretation. The insult is an imagined test.</p>
+  <p class="thread">A line can describe a road and guide a crew. Can a symbol do both jobs in a person’s life?</p>
+  <canvas id="vigil" class="scene" role="img" aria-label="A man watches the flame of an oil lamp at night."></canvas>
+  <h2 id="definitionTitle">What does he see in the flame?</h2>
+  <div class="prose">
+   <p>The anthropologist Clifford Geertz describes a Javanese mystic, a man from the island of Java in Indonesia. He fixes his gaze on a lamp.</p>
+   <p><i>Model of</i> He believes the divine is present in the world. As he watches the flame, he senses a hint of that presence.</p>
+   <p><i>Model for</i> He wants to live with composure. Keeping his gaze steady helps him practice controlling how he shows emotion.</p>
+   <p>The two uses reinforce each other. The glimpse of the divine gives him a reason to practice. The practice makes the belief feel real to him.</p>
+  </div>
+  <div id="five">
+   <h2>What is a system of symbols?</h2>
+   <div class="prose">
+    <p>A <strong>symbol</strong> is something people use to convey an idea. A red line can stand for a road. A steady gaze can express devotion.</p>
+    <p>A <strong>system</strong> connects symbols through shared ways of using them. The flame, the steady gaze and the ideal of self-control make sense together here.</p>
+    <p>Geertz uses this idea to define religion. Here is his sentence, followed by our reading of the lamp.</p>
+   </div>
+   <blockquote id="continuous">@SENTENCE@</blockquote>
+   <p class="sourceNote">Clifford Geertz, “Religion as a Cultural System,” p. 16. The lamp appears on p. 17.</p>
+   <ol id="clauses">@CLAUSES@</ol>
+  </div>
  </section>
  <section id="transfer" class="leaf" aria-labelledby="testTitle">
-  <small>From the lamp to the screen</small>
-  <h2 id="testTitle">What can a gesture tell us?</h2>
-  <p>A mystic and a contestant both stare at a flame. One seeks composure. The other wants to win a bet. Could you tell by watching?</p>
-  <p>At the pier, Jo waves. She’s proud of her sister and sad to see her go. The log asks for one feeling.</p>
+  <h2 id="testTitle">Why compare a ritual with a mood log?</h2>
+  <div class="prose">
+   <p>Geertz asks how a belief about the world can come to feel true through practice. We can ask a narrower question about a screen.</p>
+   <p><strong>Can the way we record an experience teach us how to interpret it later?</strong></p>
+   <p>A mood log makes no claim about the divine. It makes a smaller claim about feelings. It suggests that even Jo’s mixed goodbye fits somewhere on a line.</p>
+   <p>The slider, label and chart form a system. Jo picks a spot. The log gives it a name. On a dated chart, her quick judgment can look like a measurement.</p>
+  </div>
   <div id="tide">
   <canvas id="goodbye" class="scene" role="img" aria-label="Jo waves from the pier as her sister waves back from the departing ferry. The red line becomes the scale below."></canvas>
    <svg aria-hidden="true" fill="none" stroke-linecap="round"><path stroke="#fff1d9" stroke-width="5"/><path stroke="#ef400c" stroke-width="2.5"/></svg>
@@ -52,11 +70,15 @@
    </div>
   </div>
   <label for="farewellScale" id="where">Where would you put the goodbye?</label>
-  <div class="questions">
-   <p><i>Model of</i>How well does the label fit Jo’s goodbye?</p>
-   <p><i>Model for</i>How might the label shape what Jo remembers?</p>
+  <div class="questions" aria-live="polite" aria-atomic="true">
+   <p><i>Model of</i><span id="entryExample"></span></p>
+   <p><i>Model for</i><span id="laterExample"></span></p>
   </div>
-  <p class="caveat">Jo is fictional. On this walk, treat each mood and motive as a guess to test.</p>
+  <div class="prose">
+   <p><strong>How could we tell?</strong> Ask Jo to tell the story before she opens the log. Then show her the entry and listen for what changes.</p>
+   <p>If she tells the same story both times, we have little evidence that the label guided her memory.</p>
+  </div>
+  <p class="caveat">Jo is fictional. Her possible moods and motives are questions to test. A tap alone cannot tell us what anyone felt.</p>
   <button id="joinJo">Walk with Jo ↓</button>
  </section>
 </article>

@@ -70,7 +70,7 @@ function applyFit(value){
 }
 function goIntro(el,instant=false){
  if(mapOn)toggleMap(false);
- window.scrollTo({top:el.offsetTop,behavior:instant||reduced.matches?'instant':'smooth'});
+ window.scrollTo({top:el.getBoundingClientRect().top+scrollY,behavior:instant||reduced.matches?'instant':'smooth'});
 }
 function teach(){
  illustrate();

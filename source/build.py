@@ -17,13 +17,13 @@ def run():
  o['bundles']['transcripts']='streets/transcripts.js'
  (base/'streets/transcripts.js').write_text('supply("transcripts","'+base64.b64encode(raw.encode()).decode()+'");\n')
  readings=[
-  ('A system of symbols','The flame, the steady gaze and the ritual belong together. A visitor might see only a light.'),
-  ('Moods and motivations','Calm colors the moment. The desire to keep his composure gives the mystic a goal, even when calm fades.'),
-  ('An order of existence','The mystic senses the divine in the world. In such a world, stillness can bring him closer to the divine.'),
-  ('An aura of factuality','He steadies his gaze and feels a presence. The experience can make his belief feel like something he has witnessed.'),
-  ('What feels uniquely realistic','Imagine an insult the next morning. Holding back a sharp reply may now feel like the only sensible thing to do.')
+  ('Symbols','The flame and the steady gaze belong to a practice the man understands as a way to sense the divine.'),
+  ('Mood and motivation','He might feel calm. That is a mood. He wants to keep his composure even when he feels upset. That is a motivation.'),
+  ('A view of the world','He believes the divine can be present in ordinary life. A lamp can be a place to encounter it.'),
+  ('Why it feels true','He experiences something as he concentrates. To him, that experience can count as evidence for his belief.'),
+  ('What feels natural','Imagine someone insults him the next day. Restraint may now feel like the only fitting response. This is our example.')
  ]
- clauses=''.join(f'<li><span class="num">({j+1})</span><span class="original">{clause}</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>{title}</strong>{reading}</div></li>' for j,(clause,(title,reading)) in enumerate(zip(o['quote'],readings)))
+ clauses=''.join(f'<li><span class="num">({j+1})</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>{title}</strong>{reading}</div></li>' for j,(title,reading) in enumerate(readings))
  sentence='“A religion is '+ ' '.join(f'<span>({j+1})</span> {clause}' for j,clause in enumerate(o['quote']))+'”'
  s=read('base.html').replace('@APPROACH@',read('approach.html').replace('@CLAUSES@',clauses).replace('@SENTENCE@',sentence)).replace('@TEACH@',read('figures.js')+read('approach.js'))
  for k,v in {'STYLE':read('look.css')+read('approach.css'),'MARK':read('mark.svg'),'MARK2':read('mark.svg').replace('id="o"','id="oo"').replace('id="f"','id="ff"').replace('#o"','#oo"').replace('#f"','#ff"'),'ROMAN':b64('book.woff'),'ITALIC':b64('italic.woff'),'ICO':b64('icon.svg'),'ART':read('art.js'),'PLAN':read('plan.js'),'DATA':json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'),'INSTRUMENT':read('rooms.js'),'STREET':read('street.js'),'CAMERA':read('camera.js'),'LICENSE':read('OFL.txt').replace('--','—')}.items():s=s.replace('@'+k+'@',v)

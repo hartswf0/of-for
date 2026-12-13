@@ -2,7 +2,7 @@
 
 OF/FOR is an interactive essay about how a symbol can describe a world and guide action in it. The street is both a record of your walk and a plan for where you might go next.
 
-[Walk with Jo](https://hartswf0.github.io/of-for/). The road closes. Redraw the map or reopen the road. Then read Geertz’s five clauses alongside the lamp example. The same red line becomes the mystic’s line of sight. Each clause has a drawing. At the harbor, the line runs from the pier to the mood scale. Move the dot to give the goodbye one label. The Landing uses that choice. The next day, that choice appears in a chart. Each storefront shows a screenshot from the collection. A line picks out one sign on the phone. Jo describes a possible mood and a reason to act. Jo is a fictional traveler. The screens come from the archived studies and may differ from current products.
+[Walk with Jo](https://hartswf0.github.io/of-for/). Jo feels proud and sad as her sister leaves. Will a single rating change how she remembers the goodbye? The road closes. Redraw the map or reopen the road. Then read Geertz’s five clauses alongside the lamp example. The same red line becomes the mystic’s line of sight. Each clause has a drawing. At the harbor, the line runs from the pier to the mood scale. Move the dot to give the goodbye one label. The Landing uses that choice. The next day, that choice appears in a chart. Each storefront shows a screenshot from the collection. A line picks out one sign on the phone. Jo describes a possible mood and a reason to act. Jo is a fictional traveler. The screens come from the archived studies and may differ from current products.
 
 Download and extract the repository or clone it. Open **index.html** in a current browser. Everything on the street works offline. External credit links in archived editions need internet access.
 
@@ -13,7 +13,7 @@ Use **Index** or **I** to revisit the two models, read the five clauses or jump 
 ## A route to try
 
 1. At the Landing, move the slider. Remember what the log leaves out.
-2. At the Lamplighter’s house, apply each of the five clauses to the log. In the Reading room, compare two explanations of a gesture.
+2. At the Lamplighter’s house, apply each of the five clauses to the log. In the Reading room, compare the lamp and the mood log. Read the passage on printed page 17. Each of the eight pages has a selected excerpt, a separate interpretation and space for an optional note. Choose Scan to inspect the original.
 3. At the Surveyor’s yard, decide who should correct the mismatch. Look at the road on the plan.
 4. Choose a number on the phone in the Print shop. Follow it through Mirror lane and the Watchtower.
 5. At the Market, choose one of three printed details. The Interview room will open on that case. Record the answer before you reveal the hypotheses.
