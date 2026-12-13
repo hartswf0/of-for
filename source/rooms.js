@@ -1,0 +1,440 @@
+const $=s=>document.querySelector(s),one=@ONE@,baseDir='./';
+const {stops:STOPS,social,screens,patterns,quote,pages,files}=DATA;
+let state={score:2,detour:0};
+const bank=new Map(),inflight=new Map();
+function supply(id,data){bank.set(id,data)}
+async function loadPart(id){
+ if(one)return document.getElementById('w'+id).textContent;
+ if(bank.has(id))return bank.get(id);
+ const path=DATA.bundles[id];
+ if(!path)throw Error('Unknown asset '+id);
+ // Several details can request the same file while the camera is moving.
+ if(!inflight.has(path)){
+  const task=new Promise((resolve,reject)=>{
+   const tag=document.createElement('script');
+   tag.src=baseDir+path;
+   tag.onload=()=>{tag.remove();resolve()};
+   tag.onerror=()=>{tag.remove();reject(Error('Could not load '+path))};
+   document.head.append(tag)
+  });
+  inflight.set(path,task.finally(()=>inflight.delete(path)))
+ }
+ await inflight.get(path);
+ if(!bank.has(id))throw Error('Missing item '+id);
+ return bank.get(id)
+}
+async function fileBytes(key){
+ const data=await loadPart('file'+files[key]);
+ const a=Uint8Array.from(atob(data),v=>v.charCodeAt(0));
+ return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+}
+async function sourceFile(key){
+ const body=new TextDecoder().decode(await fileBytes(key)),pool={};
+ const ids=Array.from(new Set(Array.from(body.matchAll(/__of_(\d+)__/g),m=>m[1])));
+ await Promise.all(ids.map(async id=>pool[id]=await loadPart('asset'+id)));
+ return body.replace(/__of_(\d+)__/g,(_,id)=>pool[id])
+}
+async function showPlate(img,id,n){
+ const key='pg'+id+'-'+n;
+ img.dataset.plate=key;
+ if(!bank.has(key)&&img===sheetImg)img.removeAttribute('src');
+ try {
+  const data=await loadPart(key);
+  if(img.dataset.plate===key&&(img===docImage||img===sheetImg))img.src='data:image/webp;base64,'+data
+ }catch(err){
+  if(img.dataset.plate!==key)return;
+  if(img===docImage)$('#showPaper').textContent='Image unavailable · Open paper to retry';
+  if(img===sheetImg)img.alt='Page unavailable. Check the connection and reopen the paper.'
+ }
+}
+function paperName(k){
+ return ({0:'Colere AI',1:'You Were on Time',2:'The illustrated critique',3:'Studio · revised',4:'Geertz · source scan',5:'The five clauses',6:'Model of / Model for',7:'Eight Diagrams',8:'Where Do I Stand?',9:'Geertz on Screen',10:'Two Readings',11:'Five Operations',12:'Pattern Atlas',13:'Reading the Tap',14:'Who Confirms Whom?',15:'Which Side Changes?',16:'Design notes',17:'Studio · original'})[k]
+}
+const S=state,scales=['Very unpleasant','Unpleasant','Slightly unpleasant','Neutral','Slightly pleasant','Pleasant','Very pleasant'],encounters=[0,2,3,4,5,6,7,8];
+const versions=STOPS.flatMap((s,i)=>s.web.map((v,k)=>[v==='movie'?'OF-FOR-The-Line.mp4':v,s.site+' · '+s.ed[k]]));
+Object.assign(S,{case:0,j:0,side:0,mode:0,thought:0,lens:0,source:1,group:0,pick:-1,ai:0,voice:0,fix:0,arrive:3,time:0,bridge:0,cross:0,axle:0,drive:0,edit:0,revision:0,history:0,notes:{},recall:0,see:0,request:0});
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const choices=(key,options,label,sel=S[key])=>'<select data-key="'+key+'" aria-label="'+label+'">'+options.map((op,k)=>'<option value="'+k+'" '+(sel===k?'selected':'')+'>'+esc(op)+'</option>').join('')+'</select>';
+const pair=(a,b)=>'<div class="of"><b>Model of</b>'+esc(a)+'</div><div class="for"><b>Model for</b>'+esc(b)+'</div>';
+const press=(key,k,text,attr='')=>'<button data-key="'+key+'" data-value="'+k+'" aria-pressed="'+(S[key]===k)+'" '+attr+'>'+esc(text)+'</button>';
+const row=(key,texts,cls='actions')=>'<div class="'+cls+'">'+texts.map((t,i)=>press(key,i,t)).join('')+'</div>';
+const action=(key,val,label)=>'<div class="actions"><button data-key="'+key+'" data-value="'+val+'">'+esc(label)+'</button></div>';
+const nums=()=>row('j',['1','2','3','4','5'],'pips');
+const header=(s)=>'<h2>'+esc(s)+'</h2>',p=s=>'<p>'+esc(s)+'</p>',rsp=s=>'<p class="response">'+esc(s)+'</p>';
+const memo=(id,label,hint)=>'<label class="fine">'+esc(label)+'<textarea rows="2" placeholder="'+esc(hint)+'" data-memo="'+id+'">'+esc(S.notes[id])+'</textarea></label>';
+const range=(k,end,caption)=>'<input type="range" min="0" max="'+end+'" value="'+S[k]+'" data-slide="'+k+'" aria-label="'+esc(caption)+'">';
+const zone=(key,k,x,y,w,h,text)=>press(key,k,'','aria-label="'+esc(text)+'" class="bracket" style="left:'+100*x+'%;top:'+100*y+'%;width:'+100*w+'%;height:'+100*h+'%"');
+const pin=(k,x,y,t)=>press('j',k,k+1,'aria-label="'+esc(t)+'" class="hot" style="left:'+x*100+'%;top:'+y*100+'%"');
+const when=t=>t?'9:0'+(t-1):'8:59';
+const road=()=>['The road is still closed.','The map takes us around the closure.','The crew rebuilt the road along the old line.'][S.detour];
+const receipt=()=>['The server received the file at '+when(S.arrive)+'.','You pressed Submit at 8:59.'][S.time]+' '+(S.time||S.arrive<=1?'On time.':'Late. The portal asks for an extension.');
+let focusSheet,docImage;
+const studies=['Memory','Readiness','Achievement','Belonging','Place','Taste','Value','Desirability'];
+const story=['At the harbor I said goodbye to my sister. I felt proud and sad. Which feeling will the log keep?','I woke up rested. The ring says I should take it easy.','I slowed down to wait for a friend. The leaderboard counts every second.','I stopped seeing a friend’s posts. Have we grown apart?','I ask where people eat. I see the places that already have reviews.','I loved the meal. Then I saw two stars.','I look at the asking prices before I list my bike.','A quiet inbox tells me how many replies I received. Who saw the profile?'];
+const changes=['Tomorrow I might call it a bad day.','I look for signs of fatigue I missed.','Next time I might leave my friend behind.','I stop calling a friend I miss.','My visit adds another review to the busiest place.','I hesitate to recommend the restaurant.','My price becomes the next seller’s evidence.','I rewrite my profile for an audience I can’t see.'];
+const concepts=['A mark','A disposition','An order','A claim to fact','A reality'];
+const gloss=['A lamp marks the hour. A screen can give a feeling a shape.','Unease can color the whole evening. The desire to name it gives me something to do.','The scale suggests that every mixed feeling has a place on one line.','A precise position and a date can make a rough choice look settled.','I may remember the whole day in the terms I chose for one minute.'];
+const snippet=['A definition in five parts','One flame, two uses','What was the aim?','What gave rise to it?','Why trust the mark?','A practiced world','Who takes part?','When nothing follows'];
+const questions=['What would you have to see twice to know whether a feeling lasts?','A mystic and a contestant both stare into a flame. What difference would a camera miss?','Describe the gesture. What did the person hope to accomplish?','Angry after a refusal. Determined to recover a drawing. Which could survive a change of mood?','When did someone first trust a display over a conflicting account? When did they refuse?','What does the person rehearse? What else could produce the same movement?','Compare a witness’s description with the participant’s. When does the difference matter?','Someone closes the app and returns to an earlier plan. What claim does that weaken?'];
+function present(i){
+ const j=S.j,n=S.case,a=screens[n],part=a.parts[j],note=a.notes[j],who=n+'-'+j;
+ const cases=(ct=30)=>choices('case',screens.slice(0,ct).map((s,k)=>num(k+1)+'  '+s.product+' · '+s.title),'Screen');
+ let d=8,b=1,crop=[0,0,1,1],inked=true,over='',txt='',desc='',extra='',label='';
+ const set=(doc,page,region,alt,tint=true)=>{d=doc;b=page;crop=region;desc=alt;inked=tint};
+ switch(i){
+ case 1:{
+  let k=max(0,encounters.indexOf(n));
+  set(8,k+1,[.033,.049,.967,.492],studies[k]+' · illustrated encounter',false);
+  txt=choices('encounter',encounters.map((id,r)=>r?screens[id].product:'Mood log'),'Encounter',k)+header(['Was it a bad day?','Do I feel rested?','Was it a good run?','Are we still close?','Where do locals eat?','Can I trust my taste?','What is it worth?','Was I rejected?'][k])+p(story[k]);
+  if(k===0)txt+='<div class="gauge">'+range('score',6,'How pleasant did it feel?')+'<output id="mood"></output></div><p class="fine" id="recap"></p>';
+  else txt+=row('recall',['What I saw','What I might do'])+rsp(S.recall?changes[k]:screens[n].heads[0]);
+  extra='<button data-book="7" data-page="'+k+'">Diagram</button>';break
+ }
+ case 2:{
+  set(5,0,[.039,.166,.506,.517],'Five parts of Geertz’s definition arranged around a lamp',false);
+  over=[[.50,.12],[.22,.36],[.8,.36],[.5,.58],[.5,.86]].map(([x,y],k)=>pin(k,x,y,concepts[k])).join('');
+  txt='<small>Clifford Geertz · '+(j+1)+' / 5</small>'+header(concepts[j])+p('“'+quote[j]+'”')+nums()+rsp(gloss[j])+action('see',+!S.see,S.see?'Return to the lamp':'Read the whole sentence');
+  if(S.see)txt=header('A religion is…')+'<p>'+quote.map((q,k)=>press('j',k,'('+ (k+1)+') '+q,'class="clause"')).join(' ')+'</p>'+action('see',0,'Return to the lamp');
+  break
+ }
+ case 3:{
+  set(4,S.source,[.142,.057,.497,.95],'Original scan, left column, sheet '+(S.source+1));
+  txt='<small>Religion as a Cultural System</small>'+header(snippet[S.source])+choices('source',snippet.map((q,k)=>'Sheet '+(k+1)+' of 8'),'Source sheet')+p(questions[S.source])+memo('source-'+S.source,'My reading','One person sees … Another sees …');
+  break
+ }
+ case 4:{
+  set(6,1,[.05,.18,.95,.54],'A dam and its plan',false);
+  over=zone('detour',1,.51,.03,.47,.79,'Redraw the map')+zone('detour',2,.02,.03,.47,.79,'Rebuild the road');
+  txt=header('The road closes. What changes?')+p('A surveyor and a road crew carry the same drawing. Who should correct the mismatch?')+'<div class="actions">'+press('detour',1,'Redraw the map')+press('detour',2,'Reopen the road')+'</div>'+rsp(road())+p(['Use the plan or the structure.','Model of. The street is the evidence. The line must move.','Model for. The line is the instruction. The street must change.'][S.detour]);
+  if(S.detour)txt+='<div class="actions"><button data-map>See the street</button>'+press('detour',0,'Undo')+'</div>';break
+ }
+ case 5:{
+  let v=n,u=screens[v],pt=u.parts[j];
+  if(v<10){set(9,v,[.005,.122,.385,.818],u.alt);
+  const pins={...pages[9][1][v][3],...({6:{1:[.025,.369]},8:{4:[.023,.709]},9:{1:[.023,.194],4:[.023,.48]}}[v]||{})};
+  over=u.parts.map((el,k)=>{const [x,y]=pins[k+1];return pin(k,(x-.005)/.38,(y-.122)/.696,el[1])}).join('');
+  }else{
+   set(12,v+15,[.38,.085,.62,.431],u.alt);
+   over=u.parts.map((el,k)=>{const [x,y]=pages[12][1][v+15][3][k+1];return pin(k,k%2?.92:.08,(y-.085)/.346,el[1])}).join('');
+  }
+  txt=cases()+header(pt[1])+nums()+pair(pt[3],pt[5]);break
+ }
+ case 6:{
+  const v=n,u=screens[v];
+  if(v<10)set(10,v,S.side?[.384,.141,.972,.737]:[.028,.141,.616,.737],u.alt);
+  else set(12,v+15,S.side?[.416,.086,.98,.431]:[.02,.086,.584,.431],u.alt);
+  txt=cases()+header(u.heads[S.side])+row('side',['Model of','Model for'],'halves')+'<p>'+u.twins[S.side].map((t,k)=>press('j',k,'('+ (k+1)+') '+t,'class="clause"')).join(' ')+'</p>';
+  break
+ }
+ case 7:{
+  let y=.467+.0876*j;
+  set(n<10?11:12,n<10?n:n+15,[.389,y,.611,y+.085],part[1]);
+  txt=cases()+header(part[1])+nums()+row('lens',['Model of','Model for','Rival'])+(S.lens===2?rsp(note[5])+p(note[6]):'<p class="readout"><b>Possible mood</b>'+esc(note[2*S.lens])+'</p><p class="readout"><b>Possible motive</b>'+esc(note[2*S.lens+1])+'</p>'+rsp('Watch for this. '+note[4]));break
+ }
+ case 8:{
+  const pat=patterns[S.group];
+  set(12,S.group,[.03,.192,.97,.638],pat.caps.join(' / '));
+  over=pat.locs.map(([a,l],k)=>zone('pick',k,k/3+.012,.01,.308,.974,screens[a-1].product)).join('');
+  txt=choices('group',patterns.map(x=>x.name),'Pattern')+header(pat.q)+p(pat.concept)+row('pick',pat.locs.map(([id])=>screens[id-1].product))+rsp(S.pick>=0?pat.caps[S.pick]+'. '+pat.test:'Pick a detail to take into the interview.');break
+ }
+ case 9:{
+  set(13,n+1,[.031,.136,.221,.88],a.parts.map(x=>x[1]).join(', '));
+  over=a.parts.map((el,k)=>zone('j',k,0,k*.207,1,.172,el[1])).join('');
+  txt=cases()+header(part[1])+nums()+p(note[6])+memo(who,'Field note','What did the person say or do?')+action('thought',+!S.thought,S.thought?'Hide hypotheses':'Compare hypotheses')+(S.thought?pair(note[0]+' · '+note[1],note[2]+' · '+note[3]):'');break
+ }
+ case 10:{
+  const demo=social[S.ai],r=demo.rows[j];
+  set(14,2+S.ai,[.04,.119,.96,.234],demo.flow.join(' · '));
+  over=demo.flow.slice(0,5).map((t,k)=>zone('j',k,k/5+.008,.127,.18,.553,t)).join('');
+  txt=choices('ai',social.map(x=>x.surface),'Public case')+header(demo.title)+nums()+row('voice',['Reading','Mood & aim','Rival'])+[p(r[0])+rsp(r[3]),p(r[1])+rsp(r[2]),p(demo.rival)+rsp(demo.ask)][S.voice];break
+ }
+ case 11:{
+  set(0,9,[.24,.02,.76,.593],'A fish suspended in water');
+  txt=header('Who supplied the evidence?')+p('A fictional assistant sees one label from the harbor scale. It reads “'+scales[S.score]+'.”')+row('mode',['Report','Advise','Ask'])+rsp(['“You logged '+scales[S.score].toLowerCase()+'.”','“You should spend '+(S.score<3?'less':'more')+' time by the water.”','“What else happened that day?”'][S.mode])+p(['The answer repeats the record.','Where did the assistant learn that the harbor caused the feeling?','The question leaves room for the story the scale lost.'][S.mode]);break
+ }
+ case 12:{
+  set(15,0,[.065,.225,.932,.487],'Ten blue chairs and two empty positions. The record says twelve.');
+  txt=header('Ten chairs. The sign says twelve.')+p('What job does the number have?')+row('fix',['Count','Plan','Request'])+rsp([S.request===1?'The sign now says ten. Nobody moved a chair.':'The sign should match the room.',S.request===2?'Two new chairs fill the gaps. The sign still says twelve.':'The room should match the plan.',S.request===3?'A porter accepted the order. Ten chairs remain. A promise is not a delivery.':'Who agrees to bring two more chairs?'][S.fix])+action('request',S.request?0:S.fix+1,S.request?'Undo':['Correct the sign','Add two chairs','Accept the order'][S.fix]);break
+ }
+ case 13:{
+  set(1,0,[.055,.202,.946,.334],'A timeline from 8:59 to 9:05. Submission at 8:59.');
+  txt=header('You pressed at 8:59.')+p('The rule says “Press Submit by 9:00.” Change the network delay.')+'<label>Arrival · <output id="arrival"></output>'+range('arrive',6,'Time of receipt')+'</label>'+row('time',['Use arrival','Use press'])+'<p id="verdict" class="response"></p>';break
+ }
+ case 14:{
+  set(3,1,[.05,.56,.96,.80],'Two piers, a sailor and a loose plank');
+  over='<button id="plank" class="drag" aria-label="'+(S.bridge?'Lift the plank':'Fit the plank')+'" style="top:7%;left:64%;width:36%;height:62%"></button>';
+  txt=header('Can Jo cross?')+p(S.bridge?'The plank connects the piers.':S.cross?'Jo made the trip. The line remains. Would you follow it now?':'Drag the loose plank between the piers.')+'<div class="actions">'+press('bridge',+!S.bridge,S.bridge?'Lift the plank':'Fit the plank')+(S.bridge?press('cross',S.cross===1?2:1,S.cross===1?'Walk back':'Cross'):'')+(S.cross?press('resetspan',0,'Reset'):'')+'</div>'+rsp(S.cross?'The red line records a walk. A builder could use it to replace the span.':'A drawing of a crossing can’t hold a traveler.');
+  extra='<button data-book="17" data-page="1">First edition</button>';break
+ }
+ case 15:{
+  set(3,2,S.axle?[.097,.131,.884,.506]:[.06,.551,.955,.802],S.axle?'Tractor with rear axle':'Tractor and loose rear axle');
+  over=zone('axle',+!S.axle,S.axle?.04:.631,.12,.36,.79,S.axle?'Remove axle':'Fit axle');
+  txt=header('Does the tractor roll?')+p('The seat is empty. Does that explain why the rear wheels don’t turn?')+'<div class="actions">'+press('axle',+!S.axle,S.axle?'Remove axle':'Fit axle')+press('drive',1,'Push')+'</div>'+rsp(S.drive?(S.axle?'It rolls with the seat empty. The axle made the difference.':'The back drags. The wheels lie beside the tractor.'):'Try a push before and after you fit the axle.');
+  extra='<button data-book="16" data-page="0">Design notes</button>';break
+ }
+ case 16:{
+  const item=DATA.critique[S.edit];
+  set(2,S.edit+1,[.054,.209,.481,.569],'Earlier and revised designs for '+item[1]);
+  over=[0,1].map((v,k)=>zone('revision',v,k*.517,0,.482,1,k?'Revised':'Earlier')).join('');
+  txt=choices('edit',DATA.critique.map(x=>x[1]),'Prototype')+header(item[2])+row('revision',['Earlier','Revised','Test'])+'<p class="fine">'+esc(item[5+S.revision])+'</p>';break
+ }
+ case 17:{
+  d=-1;desc='The complete street plan';label='Explore the plan';
+  txt=header('Who chose this route?')+p('The line joins eighteen buildings. A walk makes them look like steps in a single argument. Try a different order.')+'<div class="actions"><button data-map>Choose a building</button></div><p class="fine">Archive · 40 interactive editions and one film</p>'+choices('history',versions.map(v=>v[1]),'Archived edition')+'<div class="actions"><button id="download">Save original</button></div><output id="progress"></output>';break
+ }
+ case 18:{
+  d=-1;desc='Your street plan';label='Return to the map';
+  txt=header('What did the map leave out?')+p(road())+rsp(a.product+' · '+part[1])+p('If this mark were wrong, who would have to change what?')+memo('home','My answer','The mark changes when … I change when …')+'<div class="actions"><button id="notes">Save my walk</button><button data-go="0">Walk again</button></div>';break
+ }}
+ focusSheet={d,b,crop};
+ let [x,y,r,h]=crop,[iw,ih]=d>=0?pages[d][1][b]:[PW,PH];
+ const ratio=(r-x)*iw/((h-y)*ih);
+ const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></svg>';
+ $('#workspace').innerHTML='<div id="bench"><div id="artifact"><div id="visual" class="'+(inked?'tint':'')+'" style="--ratio:'+ratio+'"><div id="artpiece"><button class="picture" aria-label="'+esc(desc)+' · '+(d>=0?'See full paper':'Explore city')+'"><canvas></canvas></button>'+over+'</div></div><div id="tag"><button id="showPaper">'+icon+(label||paperName(d)+' · p. '+(b+1))+'</button>'+extra+'</div></div><div id="readingDesk">'+txt+'</div></div>';
+ let img=d<0?chart:new Image();docImage=img;
+ if(d>=0){img.onload=()=>{if(docImage===img)paintSheet()};showPlate(img,d,b)}else paintSheet();
+ fitRoom();liveText();
+ if(i===14)wireBridge();
+ if(i===15&&S.axle&&S.drive&&!reduced.matches)$('#artpiece').animate([{transform:'translateX(-7%)'},{transform:'translateX(6%)'},{transform:'translateX(0)'}],{duration:760});
+}
+function fitRoom(){
+ const f=$('#bench');if(!f)return;
+ const r=$('#readingDesk'),v=$('#visual'),a=$('#artpiece');
+ let factor=1,limit=W<=H?.68:.98;
+ f.style.setProperty('--fit',1);
+ while(r.offsetHeight>f.clientHeight*limit&&factor>.65){factor-=.025;f.style.setProperty('--fit',factor)}
+ const aspect=+v.style.getPropertyValue('--ratio');
+ const art=$('#artifact'),tag=$('#tag');
+ art.style.flex='';art.style.height='';art.style.maxHeight='';
+ const avail=W<=H?min(f.clientHeight*.49,f.clientHeight-r.offsetHeight-parseFloat(getComputedStyle(f).rowGap)):f.clientHeight;
+ const reserve=tag.offsetHeight+parseFloat(getComputedStyle(tag).marginTop);
+ const w=min(v.clientWidth,max(10,avail-reserve)*aspect);
+ art.style.flex='none';art.style.height=(w/aspect+reserve)+'px';art.style.maxHeight='none';
+ v.style.maxHeight=w/aspect+'px';
+ a.style.width=w+'px';a.style.height=w/aspect+'px';
+ if($('#plank'))Object.assign($('#plank').style,S.bridge?{left:'18%',top:'43%',width:'21%',height:'43%'}:{});
+}
+function liveText(){
+ if($('#mood')){
+  $('#mood').textContent=scales[S.score];
+  $('#recap').textContent='Tomorrow the log will say “'+scales[S.score]+'.” Will I remember both feelings?'
+ }
+ if($('#arrival')){$('#arrival').textContent=when(S.arrive);$('#verdict').textContent=receipt()}
+}
+let ghost=null,passTime=0;
+function paintSheet(){
+ const el=$('.picture canvas'),im=docImage;if(!el||!im?.width)return;
+ const {d,crop:[x,y,r,h]}=focusSheet;
+ const sx=x*im.width,sy=y*im.height,sw=(r-x)*im.width,sh=(h-y)*im.height;
+ el.width=round(sw);el.height=round(sh);const g=el.getContext('2d');
+ g.drawImage(im,sx,sy,sw,sh,0,0,el.width,el.height);
+ const rect=(a,b,w,h,c)=>{g.fillStyle=c;g.fillRect(a,b,w,h)};
+ const pathline=(x,y,u,v,col,size)=>{g.lineWidth=size;g.strokeStyle=col;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()};
+ if(d<0){
+  g.scale(el.width/PW,el.height/PH);
+  for(let j=1;j<=18;j++)for(let l=0;l<60;l++)pathline(...sectionPoint(j,l/60),...sectionPoint(j,(l+1)/60),red,5);
+  return
+ }
+ if(room===1&&focusSheet.b===1){
+  const w=el.width,h=el.height;
+  g.lineWidth=w*.004;g.strokeStyle='#fff4db';g.beginPath();g.moveTo(.58*w,.84*h);g.lineTo(.92*w,.84*h);g.stroke();
+  g.beginPath();g.fillStyle='#fa4918';g.arc(w*(.58+S.score*.34/6),.84*h,w*.015,0,TAU);g.stroke();g.fill();
+ }
+ if(room===4){
+  const q=el.width/1000;g.save();g.scale(q,q);
+  const bottom=el.height/q;rect(0,bottom-71,1000,71,'#0b2e3a');
+  g.strokeStyle='#ff714b';g.lineWidth=5;g.beginPath();g.moveTo(125,bottom-23);g.lineTo(403,bottom-23);
+  if(S.detour===1)g.bezierCurveTo(433,bottom-73,557,bottom-73,597,bottom-23);
+  else if(!S.detour)g.moveTo(597,bottom-23);
+  g.lineTo(870,bottom-23);g.stroke();
+  if(S.detour!==2){pathline(483,bottom-38,517,bottom-9,paper,4);pathline(517,bottom-38,483,bottom-9,paper,4)}
+  g.restore()
+ }
+ if(room===12){
+  g.scale(im.width/480,im.height/652.8);g.translate(-x*480,134-y*652.8);
+  if(S.request===2)for(let off of [47.5,95])g.drawImage(im,109*im.width/480,238*im.height/652.8,36*im.width/480,45*im.height/652.8,109+off,104,36,45);
+  if(S.request===3){g.fillStyle=teal;g.font='italic 16px Press';rect(307,115,135,43,'#f2efdf');g.fillStyle=teal;g.fillText('2 on order',319,138)}
+  if(S.request===1){rect(310,48,69,51,'#f2efdf');g.font='55px Press';g.fillStyle=rust;g.fillText('10',317,93)}
+ }
+ if(room===13){
+  if(S.arrive===3)return;
+  g.scale(el.width/1000,el.height/210);rect(15,69,970,131,'#fffdf7');
+  let ix=56+S.arrive*148;
+  pathline(56,105,944,105,'#b9b9ac',3);
+  for(let i=0;i<=6;i++)pathline(56+i*148,97,56+i*148,113,ink,2);
+  pathline(204,64,204,151,teal,3);pathline(56,105,ix,105,red,5);
+  g.font='32px Press';g.fillStyle=ink;
+  g.fillStyle=rust;g.fillText(when(S.arrive),ix-34,174);g.beginPath();g.arc(ix,105,11,0,7);g.fill()
+ }
+ if(room===14){
+  
+  g.scale(im.width/510,im.height/662);g.translate(-x*510,361-y*662);
+  const cut=(a,b,w,h,u,v,w2,h2)=>g.drawImage(im,a*im.width/510,(b+361)*im.height/662,w*im.width/510,h*im.height/662,u,v,w2,h2);
+  rect(319,50,165,72,'#fff1d9');
+  if(!S.bridge&&!ghost)cut(325,51,160,69,325,51,160,69);
+  else{
+   g.save();g.translate(...(ghost||[162,123]));g.rotate(.39);g.scale(.38,.39);cut(325,51,160,69,-80,-34,160,69);g.restore()
+  }
+  if(S.cross){
+   let q=clamp((performance.now()-passTime)/860);if(reduced.matches)q=1;
+   const f=S.cross===1?q:1-q;
+   pathline(116,118,116+f*90,118+f*14,red,2.4);
+   if(S.cross===2)pathline(116,118,206,132,red,2.4);
+   g.beginPath();g.fillStyle=rust;g.arc(116+f*90,116+14*f,5,0,7);g.fill();
+   g.save();g.translate(116+f*90,117+f*14);g.scale(S.cross===1?.57:-.57,.57);
+   const tmp=c;c=g;walker(0,0,q*35,.86,red);c=tmp;g.restore();
+   if(q<1)requestAnimationFrame(()=>{if(room===14)paintSheet()})
+  }
+ }
+}
+function wireBridge(){
+ let el=$('#plank'),orig;
+ el.onpointerdown=e=>{if(S.bridge)return;el.setPointerCapture(e.pointerId);orig=[e.clientX,e.clientY]};
+ el.onpointermove=e=>{
+  if(!orig||hypot(orig[0]-e.clientX,orig[1]-e.clientY)<5)return;
+  const r=$('#artpiece').getBoundingClientRect();ghost=[25.5+464*(e.clientX-r.left)/r.width,9.8+159*(e.clientY-r.top)/r.height];paintSheet()
+ };
+ el.onpointerup=e=>{if(!ghost)return;let hit=hypot(ghost[0]-162,ghost[1]-123)<67;ghost=orig=null;if(hit)S.bridge=1;present(14)};
+ el.onpointercancel=()=>{ghost=orig=null;paintSheet()};
+ el.onclick=()=>change('bridge',+!S.bridge);
+}
+function change(key,v){
+ const saved=document.activeElement;
+ if(key==='encounter'){S.case=encounters[v];S.pick=-1;S.thought=0}else S[key]=v;
+ if(key==='group')S.pick=-1;
+ if(key==='pick'){const [n,j]=patterns[S.group].locs[v];S.case=n-1;S.j=j-1}
+ if(key==='case'||key==='j'||key==='pick'){S.thought=0;if(key==='case')S.pick=-1}
+ if(key==='fix')S.request=0;
+ if(key==='cross')passTime=performance.now();
+ if(key==='resetspan')S.cross=S.bridge=0;
+ if(key==='axle')S.drive=0;
+ if(key==='edit')S.revision=0;
+ present(room);tick();
+ if(saved?.dataset.key===key)$('#workspace [data-key="'+key+'"]'+(saved.matches('select')?'':'[data-value="'+v+'"]'))?.focus({preventScroll:true})
+}
+function saveBlob(name,data,type){
+ let url=URL.createObjectURL(new Blob([data],{type}));let x=document.createElement('a');x.href=url;x.download=name;x.click();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function exportNotes(){
+ let out=['OF/FOR   ·   My walk','',road(),'Harbor scale   '+scales[S.score],receipt(),S.cross?'Jo crossed the harbor.':'No crossing recorded.',S.bridge?'The plank is in place.':'The gap is open.',screens[S.case].product+'   /   '+screens[S.case].parts[S.j][1]];
+ for(const [id,value] of Object.entries(S.notes)){
+  if(!value.trim())continue;
+  let [n,k]=id.split('-');
+  out.push('',n==='home'?'What did the map leave out?':n==='source'?'Geertz · sheet '+(+k+1):screens[n].product+' / '+screens[n].parts[k][1]+'\n'+screens[n].notes[k][6],value)
+ }
+ saveBlob('OF-FOR-My-walk.txt',out.join('\n'),'text/plain')
+}
+const surface=$('#workspace');
+surface.oninput=e=>{
+ const {memo,slide}=e.target.dataset;
+ if(memo)S.notes[memo]=e.target.value;
+ if(slide){S[slide]=+e.target.value;liveText();paintSheet()}
+};
+surface.onchange=e=>{if(e.target.matches('select'))change(e.target.dataset.key,+e.target.value)};
+surface.onclick=async e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const {key,value,map,book,page,go:dest}=t.dataset;
+ if(key)return change(key,+value);
+ if(map!=null)return toggleMap(true);
+ if(dest!=null)return go(+dest);
+ if(t.id==='notes')return exportNotes();
+ if(t.id==='download'){
+  const path=versions[S.history][0],film=path.endsWith('mp4'),out=$('#progress');
+  t.disabled=true;out.textContent='Preparing file…';
+  try{saveBlob(path.split('/').pop(),film?await fileBytes(path):await sourceFile(path),film?'video/mp4':'text/html');out.textContent=path.split('/').pop()}
+  catch{out.textContent='Could not restore this edition. Try the complete ZIP.'}finally{t.disabled=false}
+  return
+ }
+ if(book!=null)return openBook(+book,+page);
+ if(t.id==='showPaper'||t.matches('.picture')){let {d,b}=focusSheet;if(d<0){
+  if(t.matches('.picture')&&e.detail){
+   const bounds=t.getBoundingClientRect(),x=PW*(e.clientX-bounds.left)/bounds.width,y=PH*(e.clientY-bounds.top)/bounds.height;
+   let nearest=1;
+   for(let k=2;k<=18;k++)if(hypot(cityPath[k][0]-x,cityPath[k][1]-y-75)<hypot(cityPath[nearest][0]-x,cityPath[nearest][1]-y-75))nearest=k;
+   go(nearest)
+  }else toggleMap(true)
+ }else openBook(d,b)}
+};
+const bookPanel=$('#paper'),sheetImg=$('#large'),folio=$('#folio'),paperList=$('#vol');
+let volume=0,leaf=0,loupe=1,ox=0,oy=0,dragAt=null,lastBookTarget=null;
+paperList.innerHTML=pages.map((_,k)=>'<option value="'+k+'">'+paperName(k)+'</option>').join('');
+function openBook(id,n){
+ const shot=$('#artpiece').getBoundingClientRect(),from=focusSheet;
+ lastBookTarget=document.activeElement;bookPanel.hidden=false;lock();$('#words').hidden=true;
+ $('#labels').inert=true;$('#inside').inert=true;$('#step').inert=true;$('#compass').inert=true;
+ showLeaf(id,n);$('#close').focus({preventScroll:true});
+ if(reduced.matches||id!==from.d||n!==from.b)return;
+ const [w,h]=pages[id][1][n],area=folio.getBoundingClientRect(),fit=min(area.width/w,area.height/h);
+ const [x,y,r,k]=from.crop;
+ const pw=shot.width/(r-x),ph=shot.height/(k-y);
+ const z=pw/(w*fit),tx=shot.left-area.left-pw*x-(area.width-w*fit)*z/2,ty=shot.top-area.top-ph*y-(area.height-h*fit)*z/2;
+ sheetImg.animate([{transform:'translate('+tx+'px,'+ty+'px) scale('+z+')'},{transform:'none'}],{duration:530,easing:'cubic-bezier(.22,.67,.27,1)'});
+}
+function showLeaf(id,n){
+ volume=id;leaf=clamp(n,0,pages[id][1].length-1);
+ let [w,h,text]=pages[id][1][leaf],len=pages[id][1].length;
+ paperList.value=id;
+ showPlate(sheetImg,id,leaf);sheetImg.alt=paperName(id)+' · page '+(leaf+1);
+ $('#leaves').max=len;$('#leaves').value=leaf+1;$('#turn').hidden=len===1;
+ $('#leaf').textContent=(leaf+1)+' / '+len;$('#left').disabled=!leaf;$('#right').disabled=leaf===len-1;
+ $('#savepdf').hidden=one;$('#savepdf').href=baseDir+'books/'+pages[id][0];
+ $('#text').hidden=!text.trim()||[7,8].includes(id);
+ if($('#text').hidden)$('#words').hidden=true;
+ $('#words').textContent=text;$('#words').scrollTop=0;setView();
+}
+function setView(){
+ sheetImg.hidden=!$('#words').hidden;
+ $('#text').textContent=sheetImg.hidden?'Image':'Text';$('#lens').hidden=sheetImg.hidden;
+ loupe=1;ox=oy=0;moveImg();
+}
+function moveImg(){
+ let [w,h]=pages[volume][1][leaf],W=folio.clientWidth,H=folio.clientHeight,k=min(W/w,H/h);
+ let cw=(W-w*k*loupe)/2,ch=(H-h*k*loupe)/2;
+ ox=clamp(ox,min(0,2*cw),0);oy=clamp(oy,min(0,2*ch),0);
+ sheetImg.style.transform='translate('+(ox-(W-w*k)*(loupe-1)/2)+'px,'+(oy-(H-h*k)*(loupe-1)/2)+'px) scale('+loupe+')';
+ const frame=$('#detail');
+ frame.hidden=sheetImg.hidden||volume!==focusSheet.d||leaf!==focusSheet.b||loupe!==1;
+ if(!frame.hidden){
+  let [x,y,r,b]=focusSheet.crop;
+  Object.assign(frame.style,{width:w*k*(r-x)+'px',height:h*k*(b-y)+'px',left:(W-w*k)/2+w*k*x+'px',top:(H-h*k)/2+h*k*y+'px'})
+ }
+ sheetImg.classList.toggle('big',loupe!==1);$('#lens').textContent=loupe===1?'Zoom':'Fit'
+}
+function magnify(x=.5,y=.5){
+ loupe=loupe===1?max(2.3,min(4,1400/W)):1;
+ const [w,h]=pages[volume][1][leaf],u=folio.clientWidth,v=folio.clientHeight,k=min(u/w,v/h);
+ ox=u/2-(x*u-(u-w*k)/2)*loupe;oy=v/2-(y*v-(v-h*k)/2)*loupe;
+ moveImg()
+}
+sheetImg.onpointerdown=e=>{e.preventDefault();dragAt=[e.clientX,e.clientY,ox,oy];sheetImg.setPointerCapture(e.pointerId)};
+sheetImg.onpointermove=e=>{if(!dragAt||loupe===1)return;ox=dragAt[2]+e.clientX-dragAt[0];oy=dragAt[3]+e.clientY-dragAt[1];moveImg()};
+sheetImg.onpointerup=e=>{
+ if(!dragAt)return;
+ const dx=e.clientX-dragAt[0],dy=e.clientY-dragAt[1],box=folio.getBoundingClientRect();
+ if(hypot(dx,dy)<7)magnify((e.clientX-box.x)/box.width,(e.clientY-box.y)/box.height);
+ else if(loupe===1&&abs(dx)>40&&abs(dx)>abs(dy))pageBy(dx>0?-1:1);
+ dragAt=null
+};
+sheetImg.onpointercancel=()=>dragAt=null;
+function pageBy(v){showLeaf(volume,leaf+v)}
+function closeBook(){
+ let n=leaf,d=volume;
+ bookPanel.hidden=true;$('#labels').inert=false;lock();$('#step').inert=false;$('#compass').inert=false;
+ if(room===1&&((d===8&&n>=1)||d===7)){S.case=encounters[n-(d===8?1:0)];S.pick=-1;S.thought=0}
+ if(room===3&&d===4)S.source=n;
+ if([5,6,7,9].includes(room)){
+  const id=([9,10,11].includes(d)&&n<10)?n:d===12&&n>=15&&n<45?n-15:d===13&&n>0?n-1:null;
+  if(id!==null&&S.case!==id){S.case=id;S.thought=0;S.pick=-1}
+ }
+ if(room===8&&d===12&&n<15&&S.group!==n){S.group=n;S.pick=-1}
+ if(room===10&&d===14&&n>=2&&n<14)S.ai=n-2;
+ if(room===16&&d===2&&n>=1&&n<=16)S.edit=n-1;
+ if(room){present(room);screen.inert=false;$('#showPaper').focus({preventScroll:true})}
+ tick()
+}
+$('#lens').onclick=()=>magnify();$('#text').onclick=()=>{$('#words').hidden=!$('#words').hidden;setView()};
+$('#close').onclick=closeBook;$('#leaves').oninput=e=>showLeaf(volume,e.target.value-1);
+$('#left').onclick=()=>pageBy(-1);$('#right').onclick=()=>pageBy(1);
+paperList.onchange=e=>showLeaf(+e.target.value,0);
+addEventListener('resize',()=>{if(!bookPanel.hidden)moveImg()});
+document.fonts.ready.then(()=>{if($('#bench'))fitRoom()});
