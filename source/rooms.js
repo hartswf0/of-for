@@ -37,15 +37,13 @@ async function sourceFile(key){
 async function showPlate(img,id,n){
  const key='pg'+id+'-'+n;
  img.dataset.plate=key;
- if(!bank.has(key)&&img===sheetImg){img.removeAttribute('src');$('#folio').classList.add('pending')}
- img.onload=()=>{if(img===sheetImg)$('#folio').classList.remove('pending');else if(img===docImage){$('.picture').classList.remove('pending');paintSheet()}};
+ img.onload=()=>{if(img===docImage){$('.picture').classList.remove('pending');paintSheet()}};
  try {
   const data=await loadPart(key);
-  if(img.dataset.plate===key&&(img===docImage||img===sheetImg))img.src='data:image/webp;base64,'+data
+  if(img.dataset.plate===key&&img===docImage)img.src='data:image/webp;base64,'+data
  }catch(err){
   if(img.dataset.plate!==key)return;
   if(img===docImage)$('#showPaper').textContent='Image unavailable · Open paper to retry';
-  if(img===sheetImg)$('#folio').classList.remove('pending');if(img===sheetImg)img.alt='Page unavailable. Check the connection and reopen the paper.'
  }
 }
 function paperName(k){
@@ -429,118 +427,3 @@ surface.onclick=async e=>{
   }else toggleMap(true)
  }else openBook(d,b)}
 };
-const bookPanel=$('#paper'),sheetImg=$('#large'),folio=$('#folio'),paperList=$('#vol');
-let volume=0,leaf=0,loupe=1,ox=0,oy=0,dragAt=null,lastBookTarget=null;
-paperList.innerHTML=pages.map((_,k)=>'<option value="'+k+'">'+paperName(k)+'</option>').join('');
-function openBook(id,n){
- const shot=$('#artpiece')?.getBoundingClientRect(),from=focusSheet;
- lastBookTarget=document.activeElement;bookPanel.hidden=false;lock();$('#words').hidden=true;$('#words').textContent='';
- $('#labels').inert=true;$('#inside').inert=true;$('#step').inert=true;$('#compass').inert=true;
- showLeaf(id,n);$('#close').focus({preventScroll:true});
- if(!shot||sheetImg.hidden||reduced.matches||room===3||room===4||id!==from.d||n!==from.b)return;
- const [w,h]=pages[id][1][n],area=folio.getBoundingClientRect(),fit=min(area.width/w,area.height/h);
- const [x,y,r,k]=from.crop;
- const pw=shot.width/(r-x),ph=shot.height/(k-y);
- const z=pw/(w*fit),tx=shot.left-area.left-pw*x-(area.width-w*fit)*z/2,ty=shot.top-area.top-ph*y-(area.height-h*fit)*z/2;
- sheetImg.animate([{transform:'translate('+tx+'px,'+ty+'px) scale('+z+')'},{transform:'none'}],{duration:530,easing:'cubic-bezier(.22,.67,.27,1)'});
-}
-function showLeaf(id,n){
- const startReading=(id===4||id===7||id===8||id===13&&n>0)&&(volume!==id||!$('#words').hasChildNodes());
- volume=id;leaf=clamp(n,0,pages[id][1].length-1);
- let [w,h,text]=pages[id][1][leaf],len=pages[id][1].length;
- paperList.value=id;
- sheetImg.alt=paperName(id)+' · page '+(leaf+1);
- $('#leaves').setAttribute('aria-valuetext',id===4?'Printed page '+(leaf+16):'Page '+(leaf+1));$('#leaves').max=len;$('#leaves').value=leaf+1;$('#turn').hidden=len===1;
- $('#leaf').textContent=id===4?'p. '+(leaf+16)+' / 23':(leaf+1)+' / '+len;$('#left').disabled=!leaf;$('#right').disabled=leaf===len-1;
- $('#savepdf').hidden=one;$('#savepdf').href=baseDir+'books/'+pages[id][0];
- $('#text').hidden=id!==4&&!text;
- if(startReading)$('#words').hidden=false;
- if($('#text').hidden)$('#words').hidden=true;
- $('#words').textContent='';$('#words').scrollTop=0;setView();
- if(!$('#words').hidden)transcript();
-}
-function setView(){
- sheetImg.hidden=!$('#words').hidden;
- if(!sheetImg.hidden){if(!sheetImg.src||sheetImg.dataset.plate!=='pg'+volume+'-'+leaf)showPlate(sheetImg,volume,leaf)}
- else $('#folio').classList.remove('pending');
- $('#text').textContent=volume===4?(sheetImg.hidden?'Scan':'Passage'):(sheetImg.hidden?'Image':'Text');$('#lens').hidden=sheetImg.hidden;
- loupe=1;ox=oy=0;moveImg();
-}
-function moveImg(){
- let [w,h]=pages[volume][1][leaf],W=folio.clientWidth,H=folio.clientHeight,k=min(W/w,H/h);
- let cw=(W-w*k*loupe)/2,ch=(H-h*k*loupe)/2;
- ox=clamp(ox,min(0,2*cw),0);oy=clamp(oy,min(0,2*ch),0);
- sheetImg.style.transform='translate('+(ox-(W-w*k)*(loupe-1)/2)+'px,'+(oy-(H-h*k)*(loupe-1)/2)+'px) scale('+loupe+')';
- const frame=$('#detail');
- frame.hidden=sheetImg.hidden||volume!==focusSheet.d||leaf!==focusSheet.b||loupe!==1;
- if(!frame.hidden){
-  let [x,y,r,b]=focusSheet.crop;
-  Object.assign(frame.style,{width:w*k*(r-x)+'px',height:h*k*(b-y)+'px',left:(W-w*k)/2+w*k*x+'px',top:(H-h*k)/2+h*k*y+'px'})
- }
- sheetImg.classList.toggle('big',loupe!==1);$('#lens').textContent=loupe===1?'Zoom':'Fit'
-}
-function magnify(x=.5,y=.5){
- loupe=loupe===1?max(2.3,min(4,1400/W)):1;
- const [w,h]=pages[volume][1][leaf],u=folio.clientWidth,v=folio.clientHeight,k=min(u/w,v/h);
- ox=u/2-(x*u-(u-w*k)/2)*loupe;oy=v/2-(y*v-(v-h*k)/2)*loupe;
- moveImg()
-}
-sheetImg.onpointerdown=e=>{e.preventDefault();dragAt=[e.clientX,e.clientY,ox,oy];sheetImg.setPointerCapture(e.pointerId)};
-sheetImg.onpointermove=e=>{if(!dragAt||loupe===1)return;ox=dragAt[2]+e.clientX-dragAt[0];oy=dragAt[3]+e.clientY-dragAt[1];moveImg()};
-sheetImg.onpointerup=e=>{
- if(!dragAt)return;
- const dx=e.clientX-dragAt[0],dy=e.clientY-dragAt[1],box=folio.getBoundingClientRect();
- if(hypot(dx,dy)<7)magnify((e.clientX-box.x)/box.width,(e.clientY-box.y)/box.height);
- else if(loupe===1&&abs(dx)>40&&abs(dx)>abs(dy))pageBy(dx>0?-1:1);
- dragAt=null
-};
-sheetImg.onpointercancel=()=>dragAt=null;
-function pageBy(v){showLeaf(volume,leaf+v)}
-function closeBook(){
- let n=leaf,d=volume;
- bookPanel.hidden=true;$('#labels').inert=false;lock();$('#step').inert=false;$('#compass').inert=false;
- if(room===1&&((d===8&&n>=1)||d===7)){S.case=encounters[n-(d===8?1:0)];S.pick=-1;S.thought=0}
-
- if([5,6,7,9].includes(room)){
-  const id=([9,10,11].includes(d)&&n<10)?n:d===12&&n>=15&&n<45?n-15:d===13&&n>0?n-1:null;
-  if(id!==null&&S.case!==id){S.case=id;S.thought=0;S.pick=-1}
- }
- if(room===8&&d===12&&n<15&&S.group!==n){S.group=n;S.pick=-1}
- if(room===10&&d===14&&n>=2&&n<14)S.ai=n-2;
- if(room===16&&d===2&&n>=1&&n<=16)S.edit=n-1;
- if(room){present(room);screen.inert=false;$('#showPaper').focus({preventScroll:true});$('#bench').scrollTop=0}
- tick()
-}
-$('#words').oninput=e=>{
- if(e.target.dataset.memo)S.notes[e.target.dataset.memo]=e.target.value
-};
-let bookText;
-async function transcript(){
- const target=$('#words');
- if(volume===4){
-  const [title,meaning,words]=geertz[leaf];
-  target.innerHTML='<small>Clifford Geertz · p. '+(16+leaf)+'</small>'+header(title)+
-   '<p class="fromBook">Religion as a Cultural System · excerpt</p><blockquote>“'+esc(words)+'”</blockquote>'+
-   '<p class="fromBook">Our reading</p>'+p(meaning)+memo('source-'+leaf,'Optional note','What would you ask?');
-  target.scrollTop=0;
-  return
- }
- if(volume===13&&leaf>0){
-  typesetInterview(target,leaf-1);
-  return
- }
- const selected=volume;
- target.textContent='Loading text…';
- try{
-  bookText??=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(await loadPart('transcripts')),v=>v.charCodeAt(0))));
-  if(selected!==volume||volume===13&&leaf>0)return;
-  if(volume===7||volume===8)return readEncounter(target,volume,leaf,bookText);
-  target.textContent=bookText[volume][leaf]
- }catch{if(selected===volume&&!(volume===13&&leaf>0))target.textContent='Text unavailable. Select Image to return to the page.'}
-}
-$('#lens').onclick=()=>magnify();$('#text').onclick=()=>{$('#words').hidden=!$('#words').hidden;setView();if(!$('#words').hidden)transcript()};
-$('#close').onclick=closeBook;$('#leaves').oninput=e=>showLeaf(volume,e.target.value-1);
-$('#left').onclick=()=>pageBy(-1);$('#right').onclick=()=>pageBy(1);
-paperList.onchange=e=>showLeaf(+e.target.value,0);
-addEventListener('resize',()=>{if(!bookPanel.hidden)moveImg()});
-document.fonts.ready.then(()=>{if($('#bench'))fitRoom()});

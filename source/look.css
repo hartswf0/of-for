@@ -14,7 +14,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 svg,img{display:block;max-width:100%}
 [aria-hidden=true]{pointer-events:none}
 #stage{position:fixed;inset:0;overflow:hidden;isolation:isolate}
-#grain,#world,#labels,#inside,#paper{position:absolute;width:100%;height:100%;inset:0}
+#grain,#world,#labels,#inside{position:absolute;width:100%;height:100%;inset:0}
 #world{z-index:-2}
 #grain{z-index:20;mix-blend-mode:multiply;opacity:.69;pointer-events:none}
 #labels{pointer-events:none}
@@ -102,19 +102,6 @@ output{color:var(--red)}
 .drawing{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .drag{position:absolute;z-index:1;top:0;left:0;touch-action:none;cursor:grab}
 .drag:active{cursor:grabbing}
-#paper{z-index:8;background:var(--paper);display:flex;flex-direction:column}
-#folio{flex:1;min-height:0;order:1;position:relative;display:grid;place-items:center;overflow:hidden}
-#folio img{width:100%;height:100%;position:absolute;object-fit:contain;cursor:zoom-in;transform-origin:0 0;touch-action:none;user-select:none}
-#folio img.big{cursor:grab}
-#words{overflow:auto;position:absolute;inset:0 max(5%,(100vw - 720px)/2);line-height:1.5;padding:22px 0}
-#reading,#turn{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2.8vw,55px);padding:6px 4%;font-size:18px}
-#reading select{max-width:44%;min-width:0;color:var(--red)}
-#turn{order:2}
-#turn input{max-width:400px;min-width:50px;flex:1}
-#turn button{font-size:24px;width:44px}
-#reading>*{white-space:nowrap}
-#savepdf{color:var(--sea);text-decoration:none;font-size:21px}
-#leaf{white-space:nowrap;font-size:17px}
 .locked{overflow:hidden}
 .vanish{visibility:hidden}
 #toast{position:absolute;bottom:11%;width:100%;text-align:center;font-size:16px}
@@ -144,8 +131,6 @@ output{color:var(--red)}
  #mapLegend b{font:11px ui-monospace,monospace;color:var(--red)}
  #stage.planning #labels button:after{display:none}
  #stage.planning #labels button{width:27px;min-height:27px;font-size:14px}
- #reading{gap:10px;justify-content:space-between;font-size:16px}
- #reading select{flex:1}
 }
 @media(max-height:620px) and (orientation:portrait){
  #workspace{inset:48px 6.5% 50px}#bench{gap:5px}#tag{height:34px;font-size:13px}#visual{max-height:calc(100% - 34px)}
@@ -190,9 +175,6 @@ output{color:var(--red)}
 #tag button{font-style:italic;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--line);text-underline-offset:4px}
 @media(max-aspect-ratio:1/1){#step{bottom:1.25svh;max-width:95vw}#building{font-size:16px}#step button{min-height:38px}}
 @media(max-height:565px){#step{bottom:2px}#step button{min-height:34px}}
-#detail{position:absolute;outline:2px solid var(--signal);outline-offset:1px;animation:trace 2.4s both}
-@keyframes trace{0%,21%{opacity:0}34%,68%{opacity:1}100%{opacity:.15}}
-@media(prefers-reduced-motion:reduce){#detail{animation:none;opacity:.45}}
 #caption{top:8.5%;width:90%;left:5%}
 #caption p{font-size:clamp(22px,min(3.34vw,5.25svh),61px);max-width:34ch;line-height:1.09}
 #cover{top:6.9%}
@@ -277,7 +259,6 @@ output{color:var(--red)}
 .lesson #readingDesk{line-height:1.37}
 .lesson #readingDesk h2{font-size:1.68em;line-height:1.1}
 .lesson #tag{font-size:max(16px,.8em)}
-#words{overscroll-behavior:contain;font-size:clamp(19px,2.1vw,24px)}
 #words h2{font-size:1.65em;line-height:1.1;margin:.35em 0 .8em}
 #words .fromBook{color:var(--sea);font-size:.9em;font-style:italic}
 #words blockquote{margin:.42em 0 1.2em;padding:0 0 0 .8em;border-left:2px solid var(--signal)}

@@ -225,9 +225,10 @@ function boot(){
  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',resize);
  addEventListener('keydown',e=>{
   if(directory.open||phoneView.open)return;
-  if(e.key==='Escape'){if(!bookPanel.hidden)closeBook();else if(mapOn)toggleMap(false);return}
+  if(!bookPanel.hidden)return;
+  if(e.key==='Escape'){if(mapOn)toggleMap(false);return}
   if(e.target.closest('textarea,input,select,[contenteditable]'))return;
-  if(!bookPanel.hidden){if(['ArrowLeft','ArrowRight'].includes(e.key))pageBy(e.key==='ArrowLeft'?-1:1);return}
+
   if(e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.key.toLowerCase()==='m')toggleMap(!mapOn);
   if(e.key.toLowerCase()==='i'&&!mapOn)openIndex();
@@ -253,6 +254,7 @@ function boot(){
  resize();render();document.fonts.ready.then(tick);
  // Link directly to an interview without changing the normal scroll entry.
  function visitInterview(){
+  if(visitReport())return;
   const stop={'#crossing':14,'#the-line':16,'#homecoming':18}[location.hash];
   if(stop){
    if(directory.open)directory.close();

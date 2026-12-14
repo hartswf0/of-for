@@ -13,7 +13,7 @@ Use **Index** or **I** to revisit the two models, read the five clauses or jump 
 ## A route to try
 
 1. At the Landing, move the slider. Remember what the log leaves out.
-2. At the Lamplighter’s house, apply each of the five clauses to the log. In the Reading room, compare the lamp and the mood log. Read the passage on printed page 17. Each of the eight pages has a selected excerpt, a separate interpretation and space for an optional note. Choose Scan to inspect the original.
+2. At the Lamplighter’s house, apply each of the five clauses to the log. In the Reading room, compare the lamp and the mood log. Read the passage on printed page 17. Each of the eight pages has a selected excerpt, a separate interpretation and space for an optional note. Choose **Pages** to inspect the original.
 3. At the Surveyor’s yard, decide who should correct the mismatch. Look at the road on the plan.
 4. In the Print shop, choose a number to enlarge one detail. Tap the detail to see its position on the full phone. Follow it through Mirror lane and the Watchtower.
 5. At the Market, select the app you want to take into the interview. The Interview room will open on that case. Record the answer before you reveal the hypotheses.
@@ -39,9 +39,13 @@ This is a revised collection. The two Studio editions, design notes, Where Do I 
 
 ## Read the papers
 
-[Open the Apple Health interview at the fourth detail](https://hartswf0.github.io/of-for/#interview-1-4). A direct link takes the form `#interview-CASE-PART`, with cases 1–30 and parts 1–5. Tap the detail to see the full phone. The Interview room opens *Reading the Tap* at the selected passage in large type. Choose **Image** to inspect the printed sheet.
+[Open the Apple Health interview at the fourth detail](https://hartswf0.github.io/of-for/#interview-1-4). A direct link takes the form `#interview-CASE-PART`, with cases 1–30 and parts 1–5. Tap the detail to see the full phone. The Interview room opens *Reading the Tap* at the selected passage in large type. Choose **Pages** to inspect the printed sheet.
 
-Select the italic title in any room to read its source. Use the outline to locate the working detail. Tap to zoom, drag to pan, and tap again to fit. The page slider, arrow keys, and horizontal swipe turn pages. The selector lists all 18 volumes. The down arrow saves a PDF. Back or Escape returns to the building. The current case follows you across related studies.
+Open **Index → Papers** to choose any of the 18 reports. [Start with Which Side Changes?](https://hartswf0.github.io/of-for/#report-16-1) Scroll through the whole report. The title at the top switches reports. The index resumes your last position in each paper on this browser when local storage is available. The reader stores the page, position and display settings separately from your notes.
+
+Select the italic title inside a room to read from the relevant page. The first arrow with a vertical bar returns to the start. The other arrows, horizontal swipes and slider move between source pages. Use **A+** to enlarge the type. **Pages** shows the original layout at the corresponding page. Tap a printed page to zoom, drag to pan and tap again to fit. Choose **Read** to return to the reading layout. The download arrow saves the full PDF. **City** or Escape returns to the same spot in the walk.
+
+The reading layout rearranges columns, figures and text for small screens. It includes companion readings for the phone studies. The Geertz essay uses consecutive scans of the original columns. *Colere AI* opens directly in its illustrated slide layout. For exact wording, figures and pagination consult **Pages** or the PDF. Direct links use `#report-VOLUME-PAGE` where both numbers start at 1 in [the source catalog](source/pages.json). The index groups related papers in reading order.
 
 The readings propose hypotheses. A gesture alone cannot establish a person's mood or motive. The opening vignette and the trials are illustrative. Notes stay in memory until you reload or close the site. Use **Save my walk** in the last building to download them.
 
@@ -55,6 +59,7 @@ The readings propose hypotheses. A gesture alone cannot establish a person's moo
 - [plates](plates/) and [bank](bank/) group the images, 40 previous HTML editions, and the short film for loading on demand. [The bundle index](source/bundles.json) maps each item to its file. Earlier editions may link to external sources or companion materials.
 
 - The opening view includes the first illustrations and phone crops. [Street previews](streets/) supply smaller details on demand. The reader loads full sheets and transcripts separately.
+- After a PDF text change, run `python3 source/compose.py` with PyMuPDF installed to rebuild the reading layout. Review the page-specific column and figure boundaries before publishing.
 - To regenerate the previews from the archive and plates, install Pillow with WebP support. Run `python3 source/previews.py` for the street, `python3 source/phones.py` for the large phone details, then `python3 source/build.py`. Normal edits to the story or typography only need the last command.
 
 ## Why the walk starts with a closed road

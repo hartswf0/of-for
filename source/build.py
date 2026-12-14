@@ -16,6 +16,7 @@ def run():
  transcripts=[[p[2] for p in book] for _,book in data('pages')]
  raw=json.dumps(transcripts,ensure_ascii=False)
  o['bundles']['transcripts']='streets/transcripts.js'
+ o['bundles']['typeset']='streets/typeset.js'
  (base/'streets/transcripts.js').write_text('supply("transcripts","'+base64.b64encode(raw.encode()).decode()+'");\n')
  readings=[
   ('Symbols','The flame and the steady gaze belong to a practice the man understands as a way to sense the divine.'),
@@ -27,7 +28,7 @@ def run():
  clauses=''.join(f'<li><span class="num">({j+1})</span><canvas width="368" height="248" class="seal" aria-hidden="true"></canvas><div><strong>{title}</strong>{reading}</div></li>' for j,(title,reading) in enumerate(readings))
  sentence='“A religion is '+ ' '.join(f'<span>({j+1})</span> {clause}' for j,clause in enumerate(o['quote']))+'”'
  s=read('base.html').replace('@APPROACH@',read('approach.html').replace('@CLAUSES@',clauses).replace('@SENTENCE@',sentence)).replace('@TEACH@',read('figures.js')+read('approach.js'))
- for k,v in {'STYLE':read('look.css')+read('approach.css'),'MARK':read('mark.svg'),'MARK2':read('mark.svg').replace('id="o"','id="oo"').replace('id="f"','id="ff"').replace('#o"','#oo"').replace('#f"','#ff"'),'ROMAN':b64('book.woff'),'ITALIC':b64('italic.woff'),'ICO':b64('icon.svg'),'ART':read('art.js')+'\n'+read('engravings.js')+'\n'+read('film.js'),'PLAN':read('plan.js'),'DATA':json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'),'INSTRUMENT':read('rooms.js')+'\n'+read('detail.js'),'STREET':read('street.js'),'CAMERA':read('ribbon.js')+'\n'+read('camera.js'),'LICENSE':read('OFL.txt').replace('--','—')}.items():s=s.replace('@'+k+'@',v)
+ for k,v in {'STYLE':read('look.css')+read('approach.css')+read('reader.css'),'MARK':read('mark.svg'),'MARK2':read('mark.svg').replace('id="o"','id="oo"').replace('id="f"','id="ff"').replace('#o"','#oo"').replace('#f"','#ff"'),'ROMAN':b64('book.woff'),'ITALIC':b64('italic.woff'),'ICO':b64('icon.svg'),'ART':read('art.js')+'\n'+read('engravings.js')+'\n'+read('film.js'),'PLAN':read('plan.js'),'DATA':json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'),'INSTRUMENT':read('rooms.js')+'\n'+read('detail.js')+'\n'+read('reader.js'),'STREET':read('street.js'),'CAMERA':read('ribbon.js')+'\n'+read('camera.js'),'LICENSE':read('OFL.txt').replace('--','—')}.items():s=s.replace('@'+k+'@',v)
  for single in [False,True]:
   name='City.html' if single else 'index.html'
   out=base/name

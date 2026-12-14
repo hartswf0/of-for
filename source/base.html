@@ -2,7 +2,7 @@
 <style>@STYLE@</style></head><body>
 @APPROACH@
 <dialog id="directory" aria-label="City index">
- <div class="listHead"><button data-list="0" aria-pressed="true">Walk · 18</button><button data-list="1" aria-pressed="false">Phones · 30</button><button id="exitIndex" aria-label="Close index">Close ×</button></div>
+ <div class="listHead"><button data-list="0" aria-pressed="true">Walk · 18</button><button data-list="1" aria-pressed="false">Phones · 30</button><button data-list="2" aria-pressed="false">Papers</button><button id="exitIndex" aria-label="Close index">Close ×</button></div>
  <div id="quick"><button data-intro="roadStudy">Model of / for</button><button data-intro="definition">The lamp</button><button data-intro="five">Five clauses</button><button data-intro="transfer">The mood log</button></div>
  <div id="entries"></div>
 </dialog>
@@ -20,13 +20,26 @@
 
 <div id="labels"></div>
 <section id="inside" inert><div id="workspace"></div></section>
-<div id="paper" hidden><div id="folio"><img id="large" alt=""><div id="detail" hidden aria-hidden="true"></div><div id="words" tabindex="0" role="region" aria-label="Reading text" hidden></div></div>
-<div id="reading"><button id="close">← Back</button><select id="vol" aria-label="Paper"></select><button id="text">Text</button><button id="lens">Zoom</button><a download id="savepdf" aria-label="Download PDF">⇩</a></div>
-<div id="turn"><button id="left" aria-label="Previous page">←</button><input id="leaves" aria-label="Paper page" type="range" min="1"><output id="leaf"></output><button id="right" aria-label="Next page">→</button></div>
-</div>
 <nav id="step"><button id="prev" aria-label="Previous building">←</button><button id="building"></button><button id="next" aria-label="Next building">→</button></nav>
 <div id="mapLegend" hidden></div>
 </main>
+<dialog id="paper" aria-label="Report reader" hidden>
+ <header id="reading">
+  <button id="close" aria-label="Back to the city">← City</button>
+  <select id="vol" aria-label="Choose a report"></select>
+  <button id="text">Pages</button>
+  <a download id="savepdf" aria-label="Download full PDF" title="Download full PDF"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 16v5h16v-5"/></svg></a>
+ </header>
+ <div id="folio" role="region" aria-label="Report pages" tabindex="0"><div id="words"></div></div>
+ <footer id="turn">
+  <button id="firstPage" title="Read from the start" aria-label="Read from the start"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v14M17 10H6l5-5m-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  <button id="left" aria-label="Previous page">←</button>
+  <input id="leaves" aria-label="Go to page" type="range" min="1">
+  <output id="leaf" for="leaves" aria-live="off"></output>
+  <button id="right" aria-label="Next page">→</button>
+  <button id="lens" aria-label="Enlarge">A+</button>
+ </footer>
+</dialog>
 <div id="distance" aria-hidden="true"></div>
 <noscript>Turn on JavaScript to walk through the city.</noscript>
 <script>'use strict';

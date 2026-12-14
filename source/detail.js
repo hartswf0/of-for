@@ -95,10 +95,7 @@ function typesetInterview(target,n){
    return '<section data-study="'+j+'"><span>'+ (j+1)+' · '+esc(concepts[j])+'</span><h3>'+esc(part[1])+'</h3>'+
     line('Ask',note[6])+hypotheses(note)+line('Watch for',note[4])+line('Another explanation',note[5])+'</section>'
   }).join('')+line('On another occasion',a.follow)+'<p><a href="'+esc(a.src)+'" target="_blank" rel="noopener">'+esc(a.credit)+' ↗</a></p></article>';
- const selected=target.querySelector('[data-study="'+S.j+'"]');
- if(S.j&&focusSheet.d===13&&focusSheet.b===leaf)target.scrollTop=selected.offsetTop-8;
 }
-
 // Both the diagrams and their illustrated edition share one typeset reading.
 function readEncounter(target,volume,leaf,bookText){
  if(volume===8&&!leaf){

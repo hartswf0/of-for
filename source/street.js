@@ -11,12 +11,16 @@ const indexButtons=[...directory.querySelectorAll('[data-list]')];
 function listView(k){
  indexButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));
  $('#quick').hidden=!!k;
- const list=$('#entries'),rows=k?screens.map(s=>[s.product,s.title]):STOPS.map((st,i)=>[st.site,places[i]]);
+ const list=$('#entries'),rows=k===2?reportOrder.map(reportEntry):k?screens.map(s=>[s.product,s.title]):STOPS.map((st,i)=>[st.site,places[i]]);
  list.innerHTML=rows.map(([name,task],i)=>'<button data-row="'+i+'"><small>'+num(i+1)+'</small><span>'+esc(name)+'<em>'+esc(task)+'</em></span><span>→</span></button>').join('');
  list.scrollTop=0;
  list.onclick=e=>{
   const item=e.target.closest('[data-row]');if(!item)return;
   const i=+item.dataset.row;
+  if(k===2){
+   const id=reportOrder[i];
+   directory.close();openBook(id);return
+  }
   if(k){Object.assign(S,{case:i,j:0,lens:0,side:0,thought:0,pick:-1});room=0}
   directory.close();go(k?5:i+1,true)
  }
