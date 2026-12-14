@@ -98,3 +98,30 @@ function typesetInterview(target,n){
  const selected=target.querySelector('[data-study="'+S.j+'"]');
  if(S.j&&focusSheet.d===13&&focusSheet.b===leaf)target.scrollTop=selected.offsetTop-8;
 }
+
+// Both the diagrams and their illustrated edition share one typeset reading.
+function readEncounter(target,volume,leaf,bookText){
+ if(volume===8&&!leaf){
+  target.innerHTML=header('Where do I stand?')+
+   p('A screen offers a picture of the world. What happens when someone uses that picture to decide how to live?')+
+   p('Each diagram follows two possible readings of the same display.')+
+   bookText[7].map((line,i)=>'<p class="fromBook">'+esc(line.split(' WHERE')[0])+'</p>'+p(esc(line.split('STAND? ')[1].split(' THE ENCOUNTER')[0]))).join('')+
+   p('After Clifford Geertz, “Religion as a Cultural System” · PDF pp. 1–2, 6–8. Illustrative scenarios.');
+  return
+ }
+ const j=leaf-(volume===8?1:0),line=bookText[7][j];
+ const [name,question,mark,before,first,second,ask]=line.split(/ WHERE DO I STAND\? | THE ENCOUNTER MODEL OF MODEL FOR What does it mean\? What might I do\? | BEFORE CHECKING | READING A | READING B | ASK /);
+ const section=(label,text)=>'<p class="fromBook">'+label+'</p><p class="encounter">'+esc(text)+'</p>';
+ const signs=['Slightly unpleasant','62 / 100','43rd on the climb','No posts from Sam','Three top results','3.0 stars','$45 suggested','No new matches'];
+ const notes=['A label I chose','Readiness estimate','Segment rank','A ranked feed','Local search order','Restaurant rating','Nearby asking prices','This week’s results'];
+ const pair=reading=>{
+  const end=reading.lastIndexOf('”')+1;
+  return section('Model of',reading.slice(0,end))+section('Model for',reading.slice(end))
+ };
+ target.innerHTML='<small>'+esc(name)+'</small>'+header(esc(question))+
+  (volume===8?'<canvas aria-hidden="true" class="readingPlate"></canvas>'+p(esc(bookText[8][leaf].split(line)[0].split(name.split(' / ')[1]+' ').pop())):'')+
+  section(notes[j],signs[j]||mark)+section('Before checking',before)+
+  '<hr><strong>Reading A</strong>'+pair(first)+'<hr><strong>Reading B</strong>'+pair(second)+section('Ask',ask)+
+  '<i>Fictional scenario and illustrative interface values</i>';
+ if(volume===8)cut(target.querySelector('canvas'),900,400,()=>talePlate(j),1.5)
+}

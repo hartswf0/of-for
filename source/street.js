@@ -47,17 +47,17 @@ function episode(i){
  [n,a.question,a.notes[j][0],a.notes[j][1]],
  [n,a.heads[S.side],a.notes[j][S.side*2],a.notes[j][S.side*2+1]],
  [n,a.heads[1],a.notes[j][2],a.notes[j][3]],
- [12,'At the market I stop for a lesson. My three-day streak is at stake.','Pleased with my streak','Keep the flame alive'],
+ [11,'I check my calendar. I missed a day. Was I too busy to make an entry?','Uneasy about the gap','Remember what happened'],
  [n,'I show the screen to a stranger. What did they see in the same mark?','Curious about their choice','Hear their own words'],
  [24,'Five people share the same clip of the square. How many saw it happen?','Alarmed by repetition','Find the first account'],
  [0,'I ask an assistant about the harbor. It only knows ‘'+scales[S.score].toLowerCase()+'.’','Wary of easy answers','Tell the rest of the story'],
- [25,'Our table is booked for twelve. I count ten chairs in the hall.','Worried about two guests','Get everyone a seat'],
+ [25,'My sister is coming back for supper. Twelve of us, ten chairs.','Worried about two guests','Get everyone a seat'],
  [19,'I tap before nine. If my request arrives after nine, am I late?','Anxious about the ferry','Get to the pier on time'],
- [18,'The map shows where I crossed yesterday. Is the plank still there?','Cautious at the water’s edge','Cross the gap safely'],
- [7,'The seller calls the tractor ‘good.’ In the yard I find a loose axle.','Doubtful about the picture','Test what makes it roll'],
- [6,'Five stars look convincing. What did the reviewer see?','Torn between two accounts','Compare the evidence'],
- [17,'I read 45 percent. Which page changed my mind?','Nostalgic for an earlier view','Revisit the first version'],
- [1,'At home I open the log. What would I say if my sister called?','Ready to talk','Tell her both feelings']
+ [18,'I take the shortcut to meet her. The red line crosses the water. Can I?','Cautious at the water’s edge','Cross the gap safely'],
+ [7,'A tractor blocks the lane. Its driver is gone. Can I push it aside?','Doubtful about the picture','Test what makes it roll'],
+ [6,'In a film of the pier, the plank slides back by itself. Did I miss something?','Torn between two accounts','Compare the evidence'],
+ [17,'I trace the way home on an old street plan. Who drew the first line?','Nostalgic for an earlier view','Revisit the first version'],
+ [1,'My sister steps off the ferry. “Do you remember the day I left?”','Ready to talk','Tell her both feelings']
  ][i];
  if(i===1&&encounters.includes(n)&&n!==0){let k=encounters.indexOf(n);return [n,story[k],a.notes[0][0],a.notes[0][1]]}
  if(i===4&&S.detour)return [18,road(),S.detour===1?'Relieved to have a route':'Glad the road is open','Reach the print shop'];

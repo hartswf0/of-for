@@ -6,7 +6,7 @@ OF/FOR is an interactive essay about how a symbol can describe a world and guide
 
 Download and extract the repository or clone it. Open **index.html** in a current browser. Everything on the street works offline. External credit links in archived editions need internet access.
 
-Scroll to follow the red line. Tap a phone or its sign to enter the building. Tap the building name inside to return to the street. The arrows move between a street and its room. Reduced motion skips the intervening camera movement.
+Scroll to follow the red line. Choose **Play** to let the walk move at reading speed. Touch the page, turn the wheel, or use a control to take over. Choose **Play** again to continue from there. Playback leaves your answers, your notes and the state of the crossing alone. Tap a phone or its sign to enter the building. Tap the building name inside to return to the street. The arrows move between a street and its room. Reduced motion skips the intervening camera movement.
 
 Use **Index** or **I** to revisit the two models, read the five clauses or jump straight to any of the 18 rooms or 30 phone cases. Use **Map** or **M** to choose a street. Escape closes the plan, index or paper.
 
@@ -23,6 +23,20 @@ Use **Index** or **I** to revisit the two models, read the five clauses or jump 
 9. Visit the City archive to save a previous edition. At Home, save a text copy of your notes before closing or reloading the city.
 
 
+## One scene, two accounts
+
+In [the crossing](https://hartswf0.github.io/of-for/#crossing), drag the plank into the gap. You can also tap it or use **Fit the plank**. Cross, then lift it. The red line is still an accurate record of the walk. What would happen if someone used it to find a way home?
+
+In [the Proofing room](https://hartswf0.github.io/of-for/#the-line), move through the same scene by time. The film puts the plank back. The walk remembers what you did. Return to the pier to check the difference. [Home](https://hartswf0.github.io/of-for/#homecoming) returns to the opening image with your label and the story it left out.
+
+## Picture sources
+
+The city, figures, lamp, ferry, crossing, tractor and encounters are Canvas drawings. See [engravings.js](source/engravings.js), [figures.js](source/figures.js), [art.js](source/art.js), [plan.js](source/plan.js) and [street.js](source/street.js). The phone details are crops of archived interface studies. The Geertz scan, quotations, archived screenshots and study diagrams remain documentary material. Individual imagery pictured inside third-party screenshots has no independent authorship record here.
+
+This is a revised collection. The two Studio editions, design notes, Where Do I Stand?, Colere AI and the illustrated critique have replacement plates. The early comparisons are reconstructions. The lecture keeps the historical prompts and replaces the generated picture grids with constructed figures and reading questions. The saved HTML editions use replacement art where the earlier illustrations appeared. Their historical file lists may still name older materials.
+
+[The Line](streetwalk.mp4) replaces the earlier walkthrough and the film in the saved editions. The browser and the MP4 share [the scene and captions](source/film.js). The MP4 uses 486 frames from `theLine(frame / 18)`. The room draws `lineScene(t)` directly and sets the words as live text. [Playback](source/ribbon.js) uses the same scroll position as the reader. No video loads on entry.
+
 ## Read the papers
 
 [Open the Apple Health interview at the fourth detail](https://hartswf0.github.io/of-for/#interview-1-4). A direct link takes the form `#interview-CASE-PART`, with cases 1–30 and parts 1–5. Tap the detail to see the full phone. The Interview room opens *Reading the Tap* at the selected passage in large type. Choose **Image** to inspect the printed sheet.
@@ -33,15 +47,15 @@ The readings propose hypotheses. A gesture alone cannot establish a person's moo
 
 ## Run and edit
 
-- [Watch the previous 28-second walkthrough](streetwalk.mp4).
+- [Watch The Line, a 27-second film drawn in code](streetwalk.mp4).
 - The root [index.html](index.html) works from disk and on a static web server. To serve the repository locally, run `python3 -m http.server 8000` in its root and visit `http://localhost:8000/`.
 - Edit [the opening](source/approach.html), [the route](source/approach.js), [the lamp, clause illustrations and ferry](source/figures.js), [the five readings](source/build.py), [the street plan](source/plan.js), [the storefronts and story](source/street.js), [the camera](source/camera.js), [the rooms](source/rooms.js) or [the typography and layout](source/look.css). Run `python3 source/build.py` to rebuild the root page.
 - Run `python3 source/build.py --single` to generate an optional offline City.html. It embeds the page images and archived editions. Keep the full repository for the downloadable PDFs.
-- The [books](books/) directory contains 18 PDFs. Colere AI uses a compressed web copy. Interface Pattern Atlas and Reading the Tap use lossless image compression. The reader uses 272 page reproductions made from the original papers.
+- The [books](books/) directory contains 18 PDFs. Colere AI uses a compressed web copy. Interface Pattern Atlas and Reading the Tap use lossless image compression. The reader uses 272 page reproductions of the current editions.
 - [plates](plates/) and [bank](bank/) group the images, 40 previous HTML editions, and the short film for loading on demand. [The bundle index](source/bundles.json) maps each item to its file. Earlier editions may link to external sources or companion materials.
 
 - The opening view includes the first illustrations and phone crops. [Street previews](streets/) supply smaller details on demand. The reader loads full sheets and transcripts separately.
-- To regenerate the previews from the original archive and plates, install Pillow with WebP support. Run `python3 source/previews.py` for the street, `python3 source/phones.py` for the large phone details, then `python3 source/build.py`. Normal edits to the story or typography only need the last command.
+- To regenerate the previews from the archive and plates, install Pillow with WebP support. Run `python3 source/previews.py` for the street, `python3 source/phones.py` for the large phone details, then `python3 source/build.py`. Normal edits to the story or typography only need the last command.
 
 ## Why the walk starts with a closed road
 

@@ -165,3 +165,21 @@
  #transfer .questions p{text-align:left;padding:.66em 0;border:0;border-top:1px solid var(--line);text-wrap:pretty;font-size:19px}
  #transfer .questions i{display:inline;margin-right:.45em;font-size:1.12em}
 }
+
+#pace{font:inherit;font-size:18px;min-height:44px;min-width:60px;gap:5px}
+#pace svg{width:14px;fill:var(--red)}
+#pace[hidden]{display:none}
+@media(max-width:420px){
+ #compass{left:9%;right:9%;gap:10px}
+ #pace,#showIndex,#overview{font-size:17px}
+ #overview svg{width:19px}
+ #opening #cover{top:max(72px,10%)}
+}
+@media(max-width:355px){
+ #compass{gap:8px}
+ #overview svg{display:none}
+ #home svg{width:59px}
+}
+#words .readingPlate{width:100%;height:auto;display:block;margin-bottom:1em}
+#words .fromBook{margin-top:1.1em}
+#words .encounter{margin-bottom:.76em}

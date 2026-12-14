@@ -128,7 +128,7 @@ function drawSeal(el,i){
   end()
  })
 }
-function waveFromPier(x,y,s,reverse=false){
+function waveFromPier(x,y,s,reverse=false,phase=0){
  at(x,y,s);
  if(reverse)c.scale(-1,1);
  for(let dir of [-1,1]){
@@ -136,7 +136,7 @@ function waveFromPier(x,y,s,reverse=false){
  }
  path('M-10 -49Q-6 -57 6 -52L13 -23L-11 -23Z',reverse?teal:red,deep,2);
  line(-7,-47,-12,-27,ink,4);line(6,-48,17,-54,ink,5);
- line(17,-54,21,-68,ink,4);oval(21,-70,2.9,stone,ink,1.3,4);
+ const wrist=21+6*sin(phase);line(17,-54,wrist,-68,ink,4);oval(wrist,-70,2.9,stone,ink,1.3,4);
  oval(0,-60,8,stone,ink,1.7,9);
  path('M-8 -52Q-17 -71 -1 -71Q10 -72 10 -63L-3 -63L-5 -52Z',deep,ink);
  oval(5,-60,1.4,deep);if(!reverse){box(-16,-47,9,20,teal,deep,2);line(-16,-42,-6,-42,stone)}
@@ -154,8 +154,8 @@ function ferryBoat(){
   line(-86,-52,75,-52,deep,1.6);
   oval(49,-38,14,red,ink);oval(49,-38,8,paper,deep);
 }
-function crossing(){
- cut($('#goodbye'),900,356,()=>{
+function crossing(target=$('#goodbye'),progress=.50){
+ cut(target,900,356,()=>{
   seed=183;
   at(514,131);
   for(let k=0;k<60;k++){
@@ -178,16 +178,16 @@ function crossing(){
    line(x,y,x+l,y+rand(-1.5,1.5),abs(x-500)<rand(2,(y-125)*.54)?pick([stone,red,pale]):pick([deep,mint,teal,pale,sea]),rand(.6,2))
   }
   for(let j=0;j<16;j++){
-   let x=520+rand(-38,64),y=224+rand(7,22);line(x,y,x+rand(39,127),y+1,paper,1.4)
+   let x=416+208*progress+rand(-38,64),y=224+rand(7,22);line(x,y,x+rand(39,127),y+1,paper,1.4)
   }
-  at(586,217);
+  at(482+208*progress,217+2*sin(progress*12));
   ferryBoat();
   end();
   for(let x=0;x<411;x+=55)box(x,241,13,39,ink);
   wall(0,228,405,23,stone);
   for(let x=0;x<398;x+=22)line(x,228,x+7,251,deep,.85);
   for(let x of [58,197,379]){wall(x,204,14,60,deep);oval(x+7,204,7,stone,ink,1,4)}
-  waveFromPier(310,227,1.5);
+  waveFromPier(310,227,1.5,false,progress*30);
   path('M0 228H309',null,paper,7);
   path('M0 228H309',null,red,3.6);
   const g=c.createLinearGradient(0,266,0,340);

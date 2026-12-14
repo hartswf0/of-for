@@ -49,11 +49,11 @@ async function showPlate(img,id,n){
  }
 }
 function paperName(k){
- return ({0:'Colere AI',1:'You Were on Time',2:'The illustrated critique',3:'Studio · revised',4:'Geertz',5:'The five clauses',6:'Model of / Model for',7:'Eight Diagrams',8:'Where Do I Stand?',9:'Geertz on Screen',10:'Two Readings',11:'Five Operations',12:'Pattern Atlas',13:'Reading the Tap',14:'Who Confirms Whom?',15:'Which Side Changes?',16:'Design notes',17:'Studio · original'})[k]
+ return ({0:'Colere AI',1:'You Were on Time',2:'The illustrated critique',3:'Studio · revised',4:'Geertz',5:'The five clauses',6:'Model of / Model for',7:'Eight Diagrams',8:'Where Do I Stand?',9:'Geertz on Screen',10:'Two Readings',11:'Five Operations',12:'Pattern Atlas',13:'Reading the Tap',14:'Who Confirms Whom?',15:'Which Side Changes?',16:'Design notes',17:'Studio · earlier'})[k]
 }
 const S=state,scales=['Very unpleasant','Unpleasant','Slightly unpleasant','Neutral','Slightly pleasant','Pleasant','Very pleasant'],encounters=[0,2,3,4,5,6,7,8];
 const versions=STOPS.flatMap((s,i)=>s.web.map((v,k)=>[v==='movie'?'OF-FOR-The-Line.mp4':v,s.site+' · '+s.ed[k]]));
-Object.assign(S,{case:0,j:0,side:0,mode:0,thought:0,lens:0,group:0,pick:-1,ai:0,voice:0,fix:0,arrive:3,time:0,bridge:0,cross:0,axle:0,drive:0,edit:0,revision:0,history:0,notes:{},recall:0,see:0,request:0});
+Object.assign(S,{case:0,j:0,side:0,mode:0,thought:0,lens:0,group:0,pick:-1,ai:0,voice:0,fix:0,arrive:3,time:0,bridge:0,cross:0,axle:0,drive:0,edit:0,film:0,revision:0,history:0,notes:{},recall:0,see:0,request:0});
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const choices=(key,options,label,sel=S[key])=>'<select data-key="'+key+'" aria-label="'+label+'">'+options.map((op,k)=>'<option value="'+k+'" '+(sel===k?'selected':'')+'>'+esc(op)+'</option>').join('')+'</select>';
 const pair=(a,b)=>'<div class="of"><b>Model of</b>'+esc(a)+'</div><div class="for"><b>Model for</b>'+esc(b)+'</div>';
@@ -71,7 +71,7 @@ const road=()=>['The road is still closed.','The map takes us around the closure
 const receipt=()=>['The server received the file at '+when(S.arrive)+'.','You pressed Submit at 8:59.'][S.time]+' '+(S.time||S.arrive<=1?'On time.':'Late. The portal asks for an extension.');
 let focusSheet,docImage;
 const studies=['Memory','Readiness','Achievement','Belonging','Place','Taste','Value','Desirability'];
-const story=['At the harbor I said goodbye to my sister. I felt proud and sad. Which feeling will the log keep?','I woke up rested. The ring says I should take it easy.','I slowed down to wait for a friend. The leaderboard counts every second.','I stopped seeing a friend’s posts. Have we grown apart?','I ask where people eat. I see the places that already have reviews.','I loved the meal. Then I saw two stars.','I look at the asking prices before I list my bike.','A quiet inbox tells me how many replies I received. Who saw the profile?'];
+const story=['At the harbor I said goodbye to my sister. I felt proud and sad. Which feeling will the log keep?','I woke up rested. The ring says I should take it easy.','I slowed down to wait for a friend. The leaderboard counts every second.','I stopped seeing a friend’s posts. Have we grown apart?','I ask where people eat. I see the places that already have reviews.','I loved the meal. Then I saw three stars.','I look at the asking prices before I list my chair.','A quiet inbox tells me how many replies I received. Who saw the profile?'];
 const changes=['Tomorrow I might call it a bad day.','I look for signs of fatigue I missed.','Next time I might leave my friend behind.','I stop calling a friend I miss.','My visit adds another review to the busiest place.','I hesitate to recommend the restaurant.','My price becomes the next seller’s evidence.','I rewrite my profile for an audience I can’t see.'];
 const concepts=['A system of symbols','Moods and motivations','An order of existence','An aura of factuality','What feels uniquely realistic'];
 function logReading(j){
@@ -167,7 +167,7 @@ function present(i){
  }
  case 11:{
   set(0,9,[.24,.02,.76,.593],'A fish suspended in water');
-  txt=header('Who supplied the evidence?')+p('A fictional assistant sees one label from the harbor scale. It reads “'+scales[S.score]+'.”')+row('mode',['Report','Advise','Ask'])+rsp(['“You logged '+scales[S.score].toLowerCase()+'.”','“You should spend '+(S.score<3?'less':'more')+' time by the water.”','“What else happened that day?”'][S.mode])+p(['The answer repeats the record.','Where did the assistant learn that the harbor caused the feeling?','The question leaves room for the story the scale lost.'][S.mode]);break
+  txt=header('What can’t the assistant see?')+p('The fish lives in water. Jo’s words live in a story. All the assistant gets is one label, “'+scales[S.score]+'.”')+row('mode',['Report','Advise','Ask'])+rsp(['“You logged '+scales[S.score].toLowerCase()+'.”','“You should spend '+(S.score<3?'less':'more')+' time by the water.”','“What else happened that day?”'][S.mode])+p(['The answer repeats the record.','Where did the assistant learn that the harbor caused the feeling?','The question leaves room for the story the scale lost.'][S.mode]);break
  }
  case 12:{
   set(15,0,[.065,.225,.932,.487],'Ten blue chairs and two empty positions. The record says twelve.');
@@ -178,37 +178,53 @@ function present(i){
   txt=header('You pressed at 8:59.')+p('The rule says “Press Submit by 9:00.” Change the network delay.')+'<label>Arrival · <output id="arrival"></output>'+range('arrive',6,'Time of receipt')+'</label>'+row('time',['Use arrival','Use press'])+'<p id="verdict" class="response"></p>';break
  }
  case 14:{
-  set(3,1,[.05,.56,.96,.80],'Two piers, a sailor and a loose plank');
-  over='<button id="plank" class="drag" aria-label="'+(S.bridge?'Lift the plank':'Fit the plank')+'" style="top:7%;left:64%;width:36%;height:62%"></button>';
-  txt=header('Can Jo cross?')+p(S.bridge?'The plank connects the piers.':S.cross?'Jo made the trip. The line remains. Would you follow it now?':'Drag the loose plank between the piers.')+'<div class="actions">'+press('bridge',+!S.bridge,S.bridge?'Lift the plank':'Fit the plank')+(S.bridge?press('cross',S.cross===1?2:1,S.cross===1?'Walk back':'Cross'):'')+(S.cross?press('resetspan',0,'Reset'):'')+'</div>'+rsp(S.cross?'The red line records a walk. A builder could use it to replace the span.':'A drawing of a crossing can’t hold a traveler.');
+  set(3,1,[.05,.56,.96,.80],'Jo at the gap between the piers');
+  over='<button id="plank" class="drag" aria-label="'+(S.bridge?'Lift the plank':'Fit the plank')+'" style="top:68%;left:69%;width:31%;height:32%"></button>';
+  txt=header('Can Jo cross?')+p(S.bridge?(S.cross?'Jo reached the other side. What happens if you lift the plank?':'The plank connects the piers. Try the crossing.'):S.cross?'Jo made the trip. The line remains. Would you follow it now?':'Drag the loose plank between the piers.')+'<div class="actions">'+press('bridge',+!S.bridge,S.bridge?'Lift the plank':'Fit the plank')+(S.bridge?press('cross',S.cross===1?2:1,S.cross===1?'Walk back':'Cross'):'')+(S.cross?press('resetspan',0,'Reset'):'')+'</div>'+rsp(S.cross?'The red line records a walk. A builder could use it to replace the span.':'A drawing of a crossing can’t hold a traveler.');
   extra='<button data-book="17" data-page="1">First edition</button>';break
  }
  case 15:{
   set(3,2,S.axle?[.097,.131,.884,.506]:[.06,.551,.955,.802],S.axle?'Tractor with rear axle':'Tractor and loose rear axle');
-  over=zone('axle',+!S.axle,S.axle?.04:.631,.12,.36,.79,S.axle?'Remove axle':'Fit axle');
+  over=zone('axle',+!S.axle,S.axle?(S.drive?.35:.18):.55,.32,S.axle?.25:.42,.62,S.axle?'Remove axle':'Fit axle');
   txt=header('Does the tractor roll?')+p('The seat is empty. Does that explain why the rear wheels don’t turn?')+'<div class="actions">'+press('axle',+!S.axle,S.axle?'Remove axle':'Fit axle')+press('drive',1,'Push')+'</div>'+rsp(S.drive?(S.axle?'It rolls with the seat empty. The axle made the difference.':'The back drags. The wheels lie beside the tractor.'):'Try a push before and after you fit the axle.');
   extra='<button data-book="16" data-page="0">Design notes</button>';break
  }
  case 16:{
   const item=DATA.critique[S.edit];
   set(2,S.edit+1,[.054,.209,.481,.569],'Earlier and revised designs for '+item[1]);
+  if(S.edit===0){
+   desc='The crossing in the film and on your walk';
+   txt=choices('edit',DATA.critique.map(x=>x[1]),'Prototype')+header('Who put the plank back?')+
+    '<div class="gauge">'+range('film',270,'Move through the film')+'<output id="timecode"></output></div>'+
+    '<p id="lineWords"></p>'+rsp(S.cross&&!S.bridge?'On your walk, Jo crossed. You took the plank away. The film puts it back.':S.bridge?'You put the plank in place. In the film it moves by itself.': 'On your walk the gap is open. In the film it closes. Who did the work?')+
+    '<div class="actions"><button data-go="14">Return to the pier</button>'+press('revision',+!S.revision,S.revision?'Close critique':'Read critique')+'</div>'+
+    (S.revision?p(item[5])+p(item[6])+p(item[7]):'');break
+  }
   over=[0,1].map((v,k)=>zone('revision',v,k*.517,0,.482,1,k?'Revised':'Earlier')).join('');
   txt=choices('edit',DATA.critique.map(x=>x[1]),'Prototype')+header(item[2])+row('revision',['Earlier','Revised','Test'])+'<p class="fine">'+esc(item[5+S.revision])+'</p>';break
  }
  case 17:{
   d=-1;desc='The complete street plan';label='Explore the plan';
-  txt=header('Who chose this route?')+p('These eighteen stops tell the story of my walk. If I start at a different door, what changes?')+'<div class="actions"><button data-map>Choose a building</button></div><p class="fine">Archive · 40 interactive editions and one film</p>'+choices('history',versions.map(v=>v[1]),'Archived edition')+'<div class="actions"><button id="download">Save original</button></div><output id="progress"></output>';break
+  txt=header('Who chose this route?')+p('These eighteen stops tell the story of my walk. If I start at a different door, what changes?')+'<div class="actions"><button data-map>Choose a building</button></div><p class="fine">Archive · 40 interactive editions and one film</p>'+choices('history',versions.map(v=>v[1]),'Archived edition')+'<div class="actions"><button id="download">Save edition</button></div><output id="progress"></output>';break
  }
  case 18:{
-  d=-1;desc='Your street plan';label='Return to the map';
-  txt=header('What did the map leave out?')+p('My log says “'+scales[S.score]+'.” I tell my sister I was proud of her. I tell her I missed her, too.')+rsp(road())+p('If this mark were wrong, who would have to change what?')+memo('home','My answer','The mark changes when … I change when …')+'<div class="actions"><button id="notes">Save my walk</button><button data-go="0">Walk again</button></div>';break
+  d=-1;desc='Jo sees her sister again at the harbor';label='Return to the map';
+  txt=header('What did the log leave out?')+p('I almost read her the entry. “'+scales[S.score]+'.”')+rsp(S.cross&&!S.bridge?'I remember the gap. My line was true when I crossed. Then the plank came up.':S.cross?'I remember the line I left across the water. It shows where I walked. It can’t tell her why.':S.detour?road():'She waits. I put the phone in my pocket.')+p('“I was so proud of you,” I tell her. “And I missed you before the boat even left.”')+memo('home','What would you tell her?','I remember …')+'<div class="actions"><button id="notes">Save my walk</button><button data-go="0">Walk again</button></div>';break
  }}
  focusSheet={d,b,crop};
  let [x,y,r,h]=crop,[iw,ih]=d>=0?pages[d][1][b]:[PW,PH];
- const ratio=i===3?900/292:i===4?912/200:(r-x)*iw/((h-y)*ih);
+ const inFilm=i===16&&!S.edit;
+ const ratio=inFilm||[1,14,15,18].includes(i)?900/400:i===3?900/292:i===4?912/200:(r-x)*iw/((h-y)*ih);
  const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></svg>';
  $('#workspace').innerHTML='<div id="bench"><div id="artifact"><div id="visual" class="'+(inked?'tint':'')+'" style="--ratio:'+ratio+'"><div id="artpiece"><button class="picture" aria-label="'+esc(desc)+' · '+(d>=0?'See full paper':'Explore city')+'"><canvas></canvas></button>'+over+'</div></div><div id="tag"><button id="showPaper">'+icon+(label||paperName(d)+' · p. '+(b+1))+'</button>'+extra+'</div></div><div id="readingDesk">'+txt+'</div></div>';
  // Reuse the two scenes from the opening. The source is available on demand.
+ if(inFilm||[1,14,15,18].includes(i)){
+  if(i===18)passTime=performance.now();
+
+  docImage=null;fitRoom();liveText();paintSheet();
+  if(i===14)wireBridge();
+  return
+ }
  if(i===3||i===4){
   docImage=null;
   const canvas=$('.picture canvas'),g=canvas.getContext('2d');
@@ -227,15 +243,14 @@ function present(i){
   const original=()=>{img.partial=false;showPlate(img,d,b)};
   const place=data=>{
    if(img!==docImage)return;
-   img.partial=i!==12&&i!==14;
+   img.partial=i!==12;
    img.onerror=()=>{img.onerror=null;original()};
    img.src='data:image/webp;base64,'+data
   };
   if(bank.has(key))place(bank.get(key));else loadPart(key).then(place).catch(original)
  }else paintSheet();
  fitRoom();liveText();
- if(i===14)wireBridge();
- if(i===15&&S.axle&&S.drive&&!reduced.matches)$('#artpiece').animate([{transform:'translateX(-7%)'},{transform:'translateX(6%)'},{transform:'translateX(0)'}],{duration:760});
+
 }
 function fitRoom(){
  const f=$('#bench');if(!f||f.classList.contains('study'))return;
@@ -249,7 +264,7 @@ function fitRoom(){
  art.style.flex='none';art.style.height=(w/aspect+reserve)+'px';art.style.maxHeight='none';
  v.style.maxHeight=w/aspect+'px';
  a.style.width=w+'px';a.style.height=w/aspect+'px';
- if($('#plank'))Object.assign($('#plank').style,S.bridge?{left:'18%',top:'43%',width:'21%',height:'43%'}:{});
+ if($('#plank'))Object.assign($('#plank').style,S.bridge?{left:'36%',top:'54%',width:'28%',height:'31%'}:{});
 }
 function liveText(){
  if($('#mood')){
@@ -258,8 +273,21 @@ function liveText(){
  }
  if($('#arrival')){$('#arrival').textContent=when(S.arrive);$('#verdict').textContent=receipt()}
 }
-let ghost=null,passTime=0;
+let ghost=null,passTime=-Infinity,liveFrame=0;
+function playLine(tenths){
+ const slider=$('[data-slide="film"]');
+ if(!slider)return;
+ S.film=tenths;slider.value=tenths;
+ const t=tenths/10,[,time,title,caption]=lineWords(t);
+ $('#timecode').textContent='0:'+num(floor(t))+' / 0:27';
+ slider.setAttribute('aria-valuetext',floor(t)+' seconds. '+title);
+ const words=$('#lineWords'),sentence=(time==='OF / FOR'?'':time+'. ')+title+(t<3.7?'. ':' ')+caption;
+ if(words.textContent!==sentence)words.textContent=sentence;
+ cut($('.picture canvas'),900,400,()=>lineScene(t),min(2,max(1,D)))
+}
 function paintSheet(){
+ if(room===16&&!S.edit)return playLine(S.film);
+ if([1,14,15,18].includes(room))return liveScene();
  const el=$('.picture canvas'),im=docImage;if(!el||!im?.width)return;
  const {d,crop:[x,y,r,h]}=focusSheet;
  const sx=im.partial?0:x*im.width,sy=im.partial?0:y*im.height,sw=im.partial?im.width:(r-x)*im.width,sh=im.partial?im.height:(h-y)*im.height;
@@ -271,11 +299,6 @@ function paintSheet(){
   g.scale(el.width/PW,el.height/PH);
   for(let j=1;j<=18;j++)for(let l=0;l<60;l++)pathline(...sectionPoint(j,l/60),...sectionPoint(j,(l+1)/60),red,5);
   return
- }
- if(room===1&&focusSheet.b===1){
-  const w=el.width,h=el.height;
-  g.lineWidth=w*.004;g.strokeStyle='#fff4db';g.beginPath();g.moveTo(.58*w,.84*h);g.lineTo(.92*w,.84*h);g.stroke();
-  g.beginPath();g.fillStyle='#fa4918';g.arc(w*(.58+S.score*.34/6),.84*h,w*.015,0,TAU);g.stroke();g.fill();
  }
  if(room===12){
   g.scale(im.width/480,im.height/652.8);g.translate(-x*480,134-y*652.8);
@@ -293,37 +316,53 @@ function paintSheet(){
   g.font='32px Press';g.fillStyle=ink;
   g.fillStyle=rust;g.fillText(when(S.arrive),ix-34,174);g.beginPath();g.arc(ix,105,11,0,7);g.fill()
  }
- if(room===14){
-  
-  g.scale(im.width/510,im.height/662);g.translate(-x*510,361-y*662);
-  const cut=(a,b,w,h,u,v,w2,h2)=>g.drawImage(im,a*im.width/510,(b+361)*im.height/662,w*im.width/510,h*im.height/662,u,v,w2,h2);
-  rect(319,50,165,72,'#fff1d9');
-  if(!S.bridge&&!ghost)cut(325,51,160,69,325,51,160,69);
-  else{
-   g.save();g.translate(...(ghost||[162,123]));g.rotate(.39);g.scale(.38,.39);cut(325,51,160,69,-80,-34,160,69);g.restore()
+}
+// Draw from the same state as the captions. No footage supplies a missing part.
+function liveScene(){
+ cancelAnimationFrame(liveFrame);
+ const el=$('.picture canvas'),i=room;
+ if(!el)return;
+ const q=reduced.matches?1:clamp((performance.now()-passTime)/(i===14?1350:i===18?2750:940));
+ const u=q*q*(3-2*q);
+ cut(el,900,400,()=>{
+  if(i===14){
+   const pos=S.cross===1?u:S.cross===2?1-u:0;
+   causeway(S.bridge,pos,S.cross===2?1:pos,ghost,u)
+  }else if(i===15)mill(S.axle,S.drive?u:0);
+  else if(i===18){
+   printSky(161);ripples(161,239);
+   at(838-143*u,212+3*sin(u*10),1.1);ferryBoat();end();
+   quay(-16,940,298);line(0,296,427,296,red,6);
+   waveFromPier(427,298,2.2,false,u*16);waveFromPier(520,298,2.2,true,u*16+2)
+  }else{
+   talePlate(focusSheet.b-1,.87);
+   if(focusSheet.b===1){
+    line(374,270,829,270,paper,11);line(374,270,829,270,red,5);
+    oval(374+455*S.score/6,270,14,red,paper,5)
+   }
   }
-  if(S.cross){
-   let q=clamp((performance.now()-passTime)/860);if(reduced.matches)q=1;
-   const f=S.cross===1?q:1-q;
-   pathline(116,118,116+f*90,118+f*14,red,2.4);
-   if(S.cross===2)pathline(116,118,206,132,red,2.4);
-   g.beginPath();g.fillStyle=rust;g.arc(116+f*90,116+14*f,5,0,7);g.fill();
-   g.save();g.translate(116+f*90,117+f*14);g.scale(S.cross===1?.57:-.57,.57);
-   const tmp=c;c=g;walker(0,0,q*35,.86,red);c=tmp;g.restore();
-   if(q<1)requestAnimationFrame(()=>{if(room===14)paintSheet()})
-  }
- }
+ },min(2,max(1,D)));
+ if(q<1&&(i===14&&S.cross||i===15&&S.drive||i===18))liveFrame=requestAnimationFrame(()=>{if(room===i)liveScene()})
 }
 function wireBridge(){
- let el=$('#plank'),orig;
- el.onpointerdown=e=>{if(S.bridge)return;el.setPointerCapture(e.pointerId);orig=[e.clientX,e.clientY]};
- el.onpointermove=e=>{
-  if(!orig||hypot(orig[0]-e.clientX,orig[1]-e.clientY)<5)return;
-  const r=$('#artpiece').getBoundingClientRect();ghost=[25.5+464*(e.clientX-r.left)/r.width,9.8+159*(e.clientY-r.top)/r.height];paintSheet()
+ const el=$('#plank');let orig,dragged=false;
+ el.onpointerdown=e=>{
+  dragged=false;
+  if(S.bridge||!e.isPrimary)return;
+  el.setPointerCapture(e.pointerId);orig=[e.clientX,e.clientY]
  };
- el.onpointerup=e=>{if(!ghost)return;let hit=hypot(ghost[0]-162,ghost[1]-123)<67;ghost=orig=null;if(hit)S.bridge=1;present(14)};
- el.onpointercancel=()=>{ghost=orig=null;paintSheet()};
- el.onclick=()=>change('bridge',+!S.bridge);
+ el.onpointermove=e=>{
+  if(!orig||!el.hasPointerCapture(e.pointerId)||hypot(e.clientX-orig[0],e.clientY-orig[1])<4&&!dragged)return;
+  const r=$('#artpiece').getBoundingClientRect();
+  dragged=true;ghost=[900*(e.clientX-r.left)/r.width,400*(e.clientY-r.top)/r.height];liveScene()
+ };
+ el.onpointerup=()=>{
+  orig=null;if(!ghost)return;
+  const hit=hypot(ghost[0]-450,ghost[1]-280)<131;
+  ghost=null;if(hit)change('bridge',1);else liveScene()
+ };
+ el.onpointercancel=()=>{ghost=orig=null;liveScene()};
+ el.onclick=e=>{if(!dragged||!e.detail)change('bridge',+!S.bridge)}
 }
 function change(key,v){
  const saved=document.activeElement;
@@ -333,8 +372,9 @@ function change(key,v){
  if(key==='pick'){const [n,j]=patterns[S.group].locs[v];S.case=n-1;S.j=j-1}
  if(key==='case'||key==='j'||key==='pick'){S.thought=0;if(key==='case')S.pick=-1}
  if(key==='fix')S.request=0;
- if(key==='cross')passTime=performance.now();
- if(key==='resetspan')S.cross=S.bridge=0;
+ if(key==='cross'||key==='drive')passTime=performance.now();
+ if(key==='bridge'||key==='axle')passTime=-Infinity;
+ if(key==='resetspan'){S.cross=S.bridge=0;passTime=-Infinity}
  if(key==='axle')S.drive=0;
  if(key==='edit')S.revision=0;
  present(room);tick();
@@ -381,7 +421,7 @@ surface.onclick=async e=>{
  }
  if(book!=null)return openBook(+book,+page);
  if(t.id==='showPaper'||t.matches('.picture')&&!t.closest('.study')){let {d,b}=focusSheet;if(d<0){
-  if(t.matches('.picture')&&e.detail){
+  if(room!==18&&t.matches('.picture')&&e.detail){
    const bounds=t.getBoundingClientRect(),x=PW*(e.clientX-bounds.left)/bounds.width,y=PH*(e.clientY-bounds.top)/bounds.height;
    let nearest=1;
    for(let k=2;k<=18;k++)if(hypot(cityPath[k][0]-x,cityPath[k][1]-y-75)<hypot(cityPath[nearest][0]-x,cityPath[nearest][1]-y-75))nearest=k;
@@ -397,7 +437,7 @@ function openBook(id,n){
  lastBookTarget=document.activeElement;bookPanel.hidden=false;lock();$('#words').hidden=true;$('#words').textContent='';
  $('#labels').inert=true;$('#inside').inert=true;$('#step').inert=true;$('#compass').inert=true;
  showLeaf(id,n);$('#close').focus({preventScroll:true});
- if(!shot||reduced.matches||room===3||room===4||id!==from.d||n!==from.b)return;
+ if(!shot||sheetImg.hidden||reduced.matches||room===3||room===4||id!==from.d||n!==from.b)return;
  const [w,h]=pages[id][1][n],area=folio.getBoundingClientRect(),fit=min(area.width/w,area.height/h);
  const [x,y,r,k]=from.crop;
  const pw=shot.width/(r-x),ph=shot.height/(k-y);
@@ -405,7 +445,7 @@ function openBook(id,n){
  sheetImg.animate([{transform:'translate('+tx+'px,'+ty+'px) scale('+z+')'},{transform:'none'}],{duration:530,easing:'cubic-bezier(.22,.67,.27,1)'});
 }
 function showLeaf(id,n){
- const startReading=(id===4||id===13&&n>0)&&(volume!==id||!$('#words').hasChildNodes());
+ const startReading=(id===4||id===7||id===8||id===13&&n>0)&&(volume!==id||!$('#words').hasChildNodes());
  volume=id;leaf=clamp(n,0,pages[id][1].length-1);
  let [w,h,text]=pages[id][1][leaf],len=pages[id][1].length;
  paperList.value=id;
@@ -413,7 +453,7 @@ function showLeaf(id,n){
  $('#leaves').setAttribute('aria-valuetext',id===4?'Printed page '+(leaf+16):'Page '+(leaf+1));$('#leaves').max=len;$('#leaves').value=leaf+1;$('#turn').hidden=len===1;
  $('#leaf').textContent=id===4?'p. '+(leaf+16)+' / 23':(leaf+1)+' / '+len;$('#left').disabled=!leaf;$('#right').disabled=leaf===len-1;
  $('#savepdf').hidden=one;$('#savepdf').href=baseDir+'books/'+pages[id][0];
- $('#text').hidden=id!==4&&(!text||[7,8].includes(id));
+ $('#text').hidden=id!==4&&!text;
  if(startReading)$('#words').hidden=false;
  if($('#text').hidden)$('#words').hidden=true;
  $('#words').textContent='';$('#words').scrollTop=0;setView();
@@ -493,7 +533,9 @@ async function transcript(){
  target.textContent='Loading text…';
  try{
   bookText??=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(await loadPart('transcripts')),v=>v.charCodeAt(0))));
-  if(selected===volume&&!(volume===13&&leaf>0))target.textContent=bookText[volume][leaf]
+  if(selected!==volume||volume===13&&leaf>0)return;
+  if(volume===7||volume===8)return readEncounter(target,volume,leaf,bookText);
+  target.textContent=bookText[volume][leaf]
  }catch{if(selected===volume&&!(volume===13&&leaf>0))target.textContent='Text unavailable. Select Image to return to the page.'}
 }
 $('#lens').onclick=()=>magnify();$('#text').onclick=()=>{$('#words').hidden=!$('#words').hidden;setView();if(!$('#words').hidden)transcript()};

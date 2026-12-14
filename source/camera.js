@@ -49,6 +49,7 @@ function preload(i){
 }
 function render(){
  raf=0;
+ updateDeparture();
  const before=onApproach()&&!mapOn,delta=before?startPosition()-scrollY:0;
  introduction.inert=mapOn||!bookPanel.hidden;
  staging.hidden=delta>=H;
@@ -101,7 +102,7 @@ function render(){
   const a=ramp(open,.06,.97),w=mix(57*streetScale(),W,a),h=mix(97*streetScale(),H,a);
   const cx=W*.5,cy=H*mix(.602,.5,a);
   c.save();c.globalAlpha=ramp(open,.06,.39);c.drawImage(interior(i),cx-w/2,cy-h/2,w,h);end();
-  if(i&&room!==i){room=i;ghost=null;present(i)}
+  if(i&&room!==i){room=i;ghost=null;passTime=-Infinity;present(i)}
   screen.style.transform='translate3d(0,'+(cy-H/2)+'px,0) scale('+w/W+','+h/H+')';
   screen.style.opacity=ramp(open,.33,.82)
  }
@@ -179,11 +180,7 @@ function interior(i){
    end()
   }
   box(0,H-w*.48,W,w*.48,ink);line(0,H-w*.54,W,H-w*.54,teal,2);
-  // Carved ornament above the work, keyed to the current house.
-  at(W*.5,min(27,H*.037),1);for(let j=-1;j<=1;j+=2){
-   line(13*j,0,62*j,0,teal,.8);oval(14*j,0,2,teal)
-  }
-  poly([-5,0,0,-7,5,0,0,7],red,ink,.6);end()
+
  });
  return scene
 }
@@ -192,7 +189,7 @@ function tick(){if(!raf)raf=requestAnimationFrame(render)}
 function lock(){document.documentElement.classList.toggle('locked',mapOn||directory.open||phoneView.open||!bookPanel.hidden)}
 function toggleMap(v){
  if(!bookPanel.hidden||mapOn===v)return;
- mapOn=v;$('#stage').classList.toggle('planning',v);lock();tick()
+ mapOn=v;$('#pace').hidden=v;$('#stage').classList.toggle('planning',v);lock();tick()
 }
 function go(n,instant=false){
  n=clamp(n,0,18);const wide=mapOn;
@@ -209,7 +206,7 @@ function boot(){
  $('#overview').onclick=()=>toggleMap(!mapOn);home.onclick=()=>go(0);
  $('#prev').onclick=()=>stepTo(-1);$('#next').onclick=()=>stepTo(1);
  $('#building').onclick=()=>go(current-(readyForWork?.5:0));portal.onclick=()=>go(current);
- teach();
+ teach();bindPace();
  // Settle only if the reader stops between views. Leave scroll and touch native.
  let settle=0,touching=false,lastPosition=0,direction=1;
  function onScroll(){
@@ -217,10 +214,10 @@ function boot(){
   const now=routePos();
   if(abs(now-lastPosition)>.0001)direction=now>lastPosition?1:-1;
   lastPosition=now;
-  if(onApproach()||touching||mapOn||directory.open||phoneView.open||!bookPanel.hidden||reduced.matches)return;
+  if(rolling||onApproach()||touching||mapOn||directory.open||phoneView.open||!bookPanel.hidden||reduced.matches)return;
   settle=setTimeout(()=>{
    const pos=routePos(),near=round(pos*2)/2;
-   if(!onApproach()&&!touching&&!mapOn&&!directory.open&&bookPanel.hidden&&abs(pos-near)>.106)go((direction>0?Math.ceil(pos*2):floor(pos*2))/2)
+   if(!rolling&&!onApproach()&&!touching&&!mapOn&&!directory.open&&bookPanel.hidden&&abs(pos-near)>.106)go((direction>0?Math.ceil(pos*2):floor(pos*2))/2)
   },280)
  }
  addEventListener('touchstart',()=>{touching=true;clearTimeout(settle)},{passive:true});
@@ -256,6 +253,14 @@ function boot(){
  resize();render();document.fonts.ready.then(tick);
  // Link directly to an interview without changing the normal scroll entry.
  function visitInterview(){
+  const stop={'#crossing':14,'#the-line':16,'#homecoming':18}[location.hash];
+  if(stop){
+   if(directory.open)directory.close();
+   if(phoneView.open)phoneView.close();
+   if(!bookPanel.hidden)closeBook();
+   if(stop===16)S.edit=0;
+   room=0;go(stop,true);return
+  }
   const found=/^#interview-(\d+)-([1-5])$/.exec(location.hash);
   if(!found||!screens[+found[1]-1])return;
   if(phoneView.open)phoneView.close();
